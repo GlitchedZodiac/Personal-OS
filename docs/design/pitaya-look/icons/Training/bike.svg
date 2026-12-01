@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Bike</title>
+  <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M6.1 18.1 9.68 10.12l3.94 7.65 4.49-7.65H9.68m10.1 7.98-2.6-11.7h-2.46M9.8 10.1l-.97-2.23"/>
+  <path fill="none" stroke="currentColor" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round" d="M6.63 7.73h4.23"/>
+  <circle cx="5.75" cy="17.25" r="4.13" fill="none" stroke="currentColor" stroke-width="1.9"/>
+  <circle cx="18.75" cy="17.25" r="3.95" fill="none" stroke="currentColor" stroke-width="1.9"/>
+</svg>

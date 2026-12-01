@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Done</title>
+  <defs><mask id="pitaya-done" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><g fill="black"><path fill="none" stroke="black" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round" d="m7.04 12.34 3.3 3.37 6.81-7.18"/></g></mask></defs><g mask="url(#pitaya-done)"><circle cx="12" cy="12" r="9.95"/></g>
+</svg>

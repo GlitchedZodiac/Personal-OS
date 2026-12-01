@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Pull-up bar</title>
+  <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M2 3.23h20"/>
+  <circle cx="12" cy="6.63" r="1.87"/>
+  <path fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="m5.12 3.9.64 5.29 4.19 1.56m8.87-6.85-.68 5.29-4.2 1.56"/>
+  <path d="M10.21 9.31c.7-.32 2.88-.32 3.58 0 .88.42 1.16 1.16 1.07 2.18l-.46 4.14-1.01 2.69 2.18 2.21c.97.99-.24 2.38-1.32 1.62l-3.05-2.14c-.6-.43-.75-1.03-.56-1.71l.38-1.3h-.66l-1.29 3.73c-.48 1.39-2.48.84-2.13-.61l1.33-5.01-.22-3.63c-.06-1 .22-1.79 1.16-2.17Z"/>
+</svg>

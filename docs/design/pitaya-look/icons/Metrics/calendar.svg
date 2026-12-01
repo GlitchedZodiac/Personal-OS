@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Calendar</title>
+  <defs><mask id="pitaya-calendar" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><g fill="black"><rect x="4.48" y="9.52" width="15.04" height="9.65" rx="1.13"/></g></mask></defs><g mask="url(#pitaya-calendar)"><rect x="2.06" y="4.54" width="19.88" height="17.06" rx="2.64"/></g>
+  <path fill="none" stroke="currentColor" stroke-width="2.17" stroke-linecap="round" stroke-linejoin="round" d="M7.3 2.52v4.22m9.4-4.22v4.22"/>
+  <rect x="6.56" y="11.56" width="4.24" height="3.73" rx="0.52"/>
+</svg>

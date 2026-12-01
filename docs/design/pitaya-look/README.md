@@ -1,6 +1,60 @@
 # Pitaya Look — the design round, slice 1: Train
 
-**Status: fifth pass (Train led by workouts, in the round 3 identity), waiting for Michael's reaction. Nothing is built from it yet.**
+**Status: the look is approved (1 December 2026) and the icon set is adopted. Next, in Michael's order: the watch (features and look), then the app in one sweep. Nothing is built from any of it yet.**
+
+## Where the look stands — 1 December 2026
+
+**Decided, in the brand kit** (https://claude.ai/artifact/6e2pxDUCNvMPtT581Hc2ic):
+fonts (Space Grotesk and Inter), colour (dragonfruit with plum and coral),
+the dragonfruit as the only mark, 43 solid icons, charts (rings, glowing
+draggable lines), quiet motion with pop for three moments, a voice with no
+slogans, Day first, and 25 identity choices (poster numbers, big buttons,
+crisp floating cards, one bold card and the ring on every screen).
+
+**Drawn, on the canvas** (https://claude.ai/artifact/5i5E5Fd3d8hb3W9EdGaXJq):
+
+| Board | What it settles |
+|---|---|
+| Train (Day, Night, and while a workout runs) | The pattern for every screen: bold card with the ring, a row of what happened, three tiles. |
+| All records · Jump rope | Detail pages one tap down. |
+| Routines · a routine's own page | The phone as a library of routines made by voice, through Claude or from a video. |
+| The session | One whole session: what he did, his body, one line of improvement. |
+| Live from the watch | The phone mirrors a workout; it no longer runs one. |
+| The three moments | Where the app is allowed to pop. |
+| Icon library | The 43 icons. |
+
+**Ruled by Michael along the way:** Journal is cut; the phone's own live
+workout is removed in favour of the mirror; the by-hand routine builder is
+removed; pop wins for the three moments; lines, not bars; the look is
+approved as the pattern.
+
+**Queued as features** (`docs/deferred-items.md`): routines made of mixed
+parts, matching a Freestyle to a routine, the live mirror, Claude choosing
+icons, the "you've been away" nudge, sound and haptics.
+
+### Recommendations before the sweep
+
+1. **Draw the other tabs before porting them.** Only Train is drawn. Today,
+   Food, Body, Spirit and Settings, and the MCP v2 screens (day ledger and
+   targets, corrections and undo, the exercise library, added fields) have
+   no drawing in this look, and the repo's rule is that an undrawn screen is
+   not invented. One short round per tab, reusing Train's parts.
+2. **Ship the first sweep in Day only.** Night is drawn for Train alone and
+   the Night values of plum and coral are provisional. Today a phone in dark
+   mode opens Night by default and unconverted screens are unreadable in
+   places. Make Day the default (his pick) and hold Night back until it is
+   drawn everywhere.
+3. **Keep the look and the features in separate releases.** The reface can
+   ship on what the app already does, plus the removals he ruled. Mixed
+   routines, the mirror and matching need new data and a watch build; tying
+   them to the reface makes one change too big to check.
+4. **Port in the plan's order:** values first (`app/globals.css`, then the
+   kit in `components/ui`), then screens, with the design gate ratcheting
+   down. The icons come from `icons/` in this folder.
+5. **Three small things to settle while porting:** which lifts are the
+   "main" twelve on All records; whether a save gets a tick or a chime; and
+   that oxygen and temperature are shown as the day's reading, because that
+   is what is stored.
 
 The round is designed in the session, on a Design canvas. The brief is
 [`../pitaya-look-design-prompt.md`](../pitaya-look-design-prompt.md).
@@ -342,6 +396,18 @@ look and no licence to track. His call.
 Once he has picked: the chosen icons and the crisp corner and shadow values
 go into the brand kit, then Settings is drawn.
 
+**Outcome, 1 December 2026.** Michael had ChatGPT draw its own versions and
+chose them: "it's much better - use the ones chat gpt made for our icons".
+The 43 files are in [`icons/`](icons/) and in the brand kit, and every board
+on the canvas now uses them. The 47 drawings above are retired (they remain
+in the canvas's version history). The set also settles the lettered rows:
+walk is a shoe, hike is mountains, the treadmill is the machine, jump rope
+is the rope, machines is a cable machine, and tendon rehab is band training.
+The rule question is settled the same way: these were drawn for Pitaya, not
+taken from a general library, so `CLAUDE.md`'s port gate stands as written.
+The corner and shadow values are in the kit. Settings waits: he moved the
+watch ahead of it.
+
 ## Third pass — the chart language (2026-11-14)
 
 Michael's reaction to the five tiles: right content, but the bars "look
@@ -418,10 +484,8 @@ Changed by the fifth pass:
 
 ## For Michael to rule on
 
-1. **Icons:** which letter for Walk, Hike, Treadmill, Jump rope, Machines and
-   Tendon rehab, and any drawing he wants redone.
-2. **Icons: our own set, or a downloaded library** as the base?
-3. **Drop "● Record"** on Trails. It does nothing but say recording lives on the watch.
+1. **Drop "● Record"** on Trails. It does nothing but say recording lives on the watch.
+2. The five recommendations under "Where the look stands", above.
 
 Settled since the first list: the look is approved as the pattern for the
 rest of the app (2026-11-14, icons first); the five highlights stand; quiet motion with

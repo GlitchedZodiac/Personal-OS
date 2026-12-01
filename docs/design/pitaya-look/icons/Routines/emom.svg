@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>EMOM, timed</title>
+  <rect x="8.86" y="1.28" width="6.28" height="2.22" rx="0.85"/>
+  <rect x="10.97" y="2.53" width="2.06" height="2.93" rx="0.35"/>
+  <path fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="m18.04 6.97 1.63-1.56"/>
+  <circle cx="12" cy="13.58" r="7.71" fill="none" stroke="currentColor" stroke-width="2.51"/>
+  <path d="M11.93 7.94c1.68 0 3.11.6 4.15 1.69l-3.39 4.49c-.26.37-.63.5-1.04.37-.37-.1-.63-.46-.63-.91V8.94c0-.65.29-1 .91-1Z"/>
+</svg>

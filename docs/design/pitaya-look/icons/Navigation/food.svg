@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Food</title>
+  <path d="M2.45 10.28h19.1c.47 0 .77.29.72.76-.44 4.5-3.27 7.72-7.55 8.54l-.22 1.12c-.08.41-.37.63-.8.63h-3.4c-.44 0-.73-.22-.81-.63l-.2-1.12c-4.3-.83-7.11-4.04-7.56-8.54-.05-.47.26-.76.72-.76Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" d="M7.59 7.47c-1.01-1.95 1.66-2.62.74-4.65m4.27 4.65c-1.03-1.95 1.65-2.62.74-4.65"/>
+</svg>

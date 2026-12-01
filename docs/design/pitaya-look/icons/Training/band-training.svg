@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Band training</title>
+  <g transform="translate(1.08 1.08) scale(.91) rotate(-29 12 12)">
+  <path fill="none" stroke="currentColor" stroke-width="1.81" stroke-linecap="round" stroke-linejoin="round" d="M7.91 12c2.01.03 1.4-3.13 3.04-3.13 2.13 0 .09 6.12 2.17 6.12 1.6 0 1.21-2.99 3.16-2.99"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.81" stroke-linecap="round" stroke-linejoin="round" d="m2.36 7.88 4.62 2.71c1.08.62 1.08 2.2 0 2.82l-4.62 2.71m19.28-8.24-4.62 2.71c-1.08.62-1.08 2.2 0 2.82l4.62 2.71"/>
+  <rect x="0.84" y="6.57" width="2.76" height="10.86" rx="1.12"/>
+  <rect x="20.4" y="6.57" width="2.76" height="10.86" rx="1.12"/>
+  </g>
+</svg>

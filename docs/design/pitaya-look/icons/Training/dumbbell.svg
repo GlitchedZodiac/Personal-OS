@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Dumbbell</title>
+  <g transform="rotate(-34 12 12)">
+  <rect x="5" y="10.65" width="14" height="2.7" rx="0.8"/>
+  <path d="m1.25 8.1 1.43-1.62h3.77l1.38 1.62v7.78L6.45 17.5H2.68l-1.43-1.62Zm14.92 0 1.4-1.62h3.75l1.43 1.62v7.78l-1.43 1.62h-3.75l-1.4-1.62Z"/>
+  </g>
+</svg>

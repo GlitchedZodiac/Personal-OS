@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>On the watch</title>
+  <path d="M8.1 1.47h7.8l.88 3.63H7.19Zm-.91 17.43h9.59l-.88 3.63H8.1Z"/>
+  <defs><mask id="pitaya-watch" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><g fill="black"><path fill="none" stroke="black" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" d="M11.82 8.76v3.27l2.57 1.39"/></g></mask></defs><g mask="url(#pitaya-watch)"><rect x="4.02" y="5.98" width="15.39" height="12.04" rx="3.43"/></g>
+  <rect x="19.34" y="9.17" width="1.63" height="3.31" rx="0.6"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Body weight</title>
+  <defs><mask id="pitaya-scale" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><g fill="black"><path d="M5.93 7.22c3.44-2.65 8.64-2.65 12.13 0l-2.83 4.95c-1.7-.84-4.84-.84-6.53 0Z"/></g></mask></defs><g mask="url(#pitaya-scale)"><rect x="2.34" y="2.62" width="19.32" height="18.95" rx="3.64"/></g>
+  <path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="m11.73 10.92 2.15-3.38"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Treadmill</title>
+  <path fill-rule="evenodd" d="m3.2 16.8 15.27-1.34c2.1-.19 3.65.94 3.72 2.74.07 1.80-1.15 3.11-3.08 3.11H3.69C2.05 21.31.9 20.43.9 19.1c0-1.22.82-2.18 2.3-2.3Zm15.75.49a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m13.57 16.51 3.92-10.37M16.27 9.5h-4.93l-1.8-1.22"/>
+  <path d="M16.5 3.25h5.4c.76 0 1.15.81.66 1.4l-1.12 1.38c-.26.32-.60.48-.98.48h-4.24c-.61 0-1.04-.62-.79-1.17l.65-1.43c.26-.5.35-.66.42-.66Z"/>
+</svg>
