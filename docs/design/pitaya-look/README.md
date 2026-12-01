@@ -2,6 +2,8 @@
 
 **Status: the look is approved (1 December 2026) and the icon set is adopted. Next, in Michael's order: the watch (features and look), then the app in one sweep. Nothing is built from any of it yet.**
 
+**The watch round has its own page: [`watch-round.md`](watch-round.md).**
+
 ## Where the look stands — 1 December 2026
 
 **Decided, in the brand kit** (https://claude.ai/artifact/6e2pxDUCNvMPtT581Hc2ic):
