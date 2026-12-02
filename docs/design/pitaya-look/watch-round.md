@@ -1,11 +1,11 @@
 # Pitaya Look — the watch round
 
 **Status: started 1 December 2026. Michael picked direction B, "colour
-first", the same day. Fifteen boards are drawn in it, including walking and
-hiking on the map. On 2 December he named the three figures he cares about
-most (calories, heart rate and steps) and they were put on every workout
-face, and the heart became one shared piece on all of them. Nothing is
-built.**
+first", the same day. Twenty-three boards are drawn in it, including walking
+and hiking on the map. On 2 December he named the three figures he cares
+about most (calories, heart rate and steps) and they were put on every
+workout face, the heart became one shared piece on all of them, and jump
+rope and weights each got a face of their own. Nothing is built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -128,7 +128,7 @@ frosted version back.
 - Space Grotesk for numbers and names, Inter for labels.
 - The adopted icons from [`icons/`](icons/).
 
-## Drawn in B: fifteen boards
+## Drawn in B: twenty-three boards
 
 All at twice the size of his watch. The clocks tick in Play, and the links
 between screens work there.
@@ -171,6 +171,10 @@ between screens work there.
   chat: "with the moving heart rate obvioulsy". **The heart is now one piece
   on every workout face: the beating heart, the number, the moving heartbeat
   line, and the zone.** See "The heart piece" below.
+- Asked which faces to draw next, he picked "Jump rope + weights". Eight
+  boards, under "Jump rope" and "Weights" below. The watch code for both
+  was read first; where each ability went is in "Where today's abilities
+  went".
 
 **Before a workout**
 
@@ -216,6 +220,24 @@ Stated plainly, because the canvas is a picture:
   with a short tone, and Silent Mode keeps the tap and drops the tone. That
   is stated from the platform, not tested on his watch.
 
+**Jump rope**
+
+| Screen | What it shows |
+|---|---|
+| Rope, set it up | Intervals or Continuous, then three tiles: jump, rest, rounds. Tap one and − and + change it, five seconds a tap, or one round. Between the two buttons the watch works out the total ("20:00 total", "10:00 jumping"). Then Start. Continuous shows "No intervals. Jump until you end it." and Start. All of it works in Play. |
+| A round | "Round 7 of 20" at the top, the seconds left inside the ring, the word "Jump" with "30 / 30" under it, the heart piece and calories, and a strip of twenty marks, one for each round. In Play it runs: the jump, then the rest, then the next round. |
+| The rest | The same face gone darker. The ring is soft, the word is "Rest", and the line under it names the round that is next. In the last three seconds the ring turns pale coral and pulses, and the line counts "Jump in 3". |
+| No intervals | The time the rope has been turning inside the ring, "Jumping", "until you end it", the heart piece and calories. No strip. |
+| After: your own count | A keypad for the jumps he counted, the number above it, and one white key to save. In Play the keys work. |
+
+**Weights**
+
+| Screen | What it shows |
+|---|---|
+| Log a set | The move, with a mic beside it. The dial: the weight as the big number, with the weights either side of it above and below, so it reads as a wheel the crown turns, 2.5 kg a click. Reps with − and +. One line that says how far he is from his best. The heart piece, calories and sets. Log set, the white button. In Play, scrolling over the weight turns the dial, and Log set counts. |
+| A new best | The moment after logging a weight he has not lifted before: the number glows, a white tag reads "New best · was 42.5 kg", and Log set steps back until the tag goes. |
+| Pick the move | Opened from the move's name. "My moves" first, the chosen one outlined and ticked, then "Kettlebell". Every row is full height. |
+
 **After**
 
 | Screen | What it shows |
@@ -234,6 +256,8 @@ Stated plainly, because the canvas is a picture:
 | A walk, a hike, on the map | The heart piece | Under the time | A cell |
 | The climb in 3D | The heart piece, laid flat | Bottom line | Bottom line |
 | Heart | The heart piece at full size | A cell | A cell |
+| Jump rope, every state | The heart piece | Cell | Not on it. Steps do not apply to a rope. |
+| Weights, both states | The heart piece. New on this face. | Cell. New on this face. | Not on it. Sets take the third cell. |
 | The summary | The average | Yes | Yes. New after a routine. |
 | Home | No | This week's total | No |
 | A routine before it starts; end, pause, lock; "Which routine was this?" | No | No | No |
@@ -266,7 +290,7 @@ heart-rate number, the moving heartbeat line, and the zone written "Z1" to
 
 | Face | How it sits |
 |---|---|
-| Rounds, EMOM (both states), Freestyle | A cell: heart and number on top, line and zone under. |
+| Rounds, EMOM (both states), Freestyle, jump rope, weights | A cell: heart and number on top, line and zone under. |
 | A walk, a hike, on the map | The same cell, last in the row of four. |
 | The climb in 3D | Laid flat on the one-line strip: heart, number, line, zone. |
 | Heart | The same piece at full size: the big number, the big line, "Zone 2". |
@@ -312,10 +336,17 @@ On 2 December the eight changed boards were checked the same way. The
 beating heart was confirmed by comparing screenshots taken a fraction of a
 second apart: the heart is a different size in each. Later that day the
 seven boards that carry the heart piece were checked the same way, and the
-moving line was confirmed by the same comparison.
+moving line was confirmed by the same comparison. The eight jump rope and
+weights boards were then checked in Play: the set-up adds up (40 seconds of
+rest and 19 rounds gave "22:10 total", "9:30 jumping"), the round runs into
+the rest and the three-second count, Continuous starts the face with no
+intervals, the keypad types and saves, scrolling turns the weight dial, a
+heavier set shows the new best for about three seconds, and the Rope tile
+on Home opens the set-up.
 
-**Drawn by hand, not from the icon set:** pause, stop, lock, play and the
-back arrow. The adopted set has none of them. They are plain shapes for now
+**Drawn by hand, not from the icon set:** pause, stop, lock, play, the
+back arrow, plus, minus, the delete key and the down arrow beside the move.
+The adopted set has none of them. They are plain shapes for now
 and need his OK, or a pass in the same style as the other 43.
 
 ## Where today's abilities went
@@ -430,14 +461,71 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
 | A smaller layout for 41 mm | Not drawn. |
 | — | New: the time on the map face; the heartbeat line; height now; "to the top" and "to go" with a saved trail; the 3D climb. All queued. |
 
+**Jump rope** (read before drawing, from `JumpRopeViews.swift`,
+`JumpCounter.swift`, the rope engine in `AppModel.swift` and the rope card
+in `SummaryView.swift`; today a rope session has three pages: the face,
+effort, controls)
+
+| Today | In the drawing |
+|---|---|
+| Set-up: Intervals or Continuous | Kept. |
+| Set-up: three rows (work, rest, rounds), each with its own − and + | Changed: three tiles and one pair of − and + that acts on the tile he tapped. It fits one screen with Start in view; today it scrolls. It costs one more tap to change rest or rounds. His to react to. |
+| Five seconds a tap; work from 10 seconds to 10 minutes, rest from 0, up to 99 rounds, and 0 rounds meaning no end | Kept, same limits. No end reads "open", and the total reads "until you end". |
+| The line "20:00 total · 10:00 jumping" | Kept, between − and +. |
+| "WORK" as the name of the jumping time | Changed: "jump", the word the face uses. His to confirm. |
+| The set-up is remembered between sessions | Kept. Nothing to draw. |
+| Start, then a 3 · 2 · 1 countdown | Start kept. The countdown is not drawn, as on a routine. |
+| Face header: "ROPE · 30/30" and a zone chip | Changed: the header carries the round, "30 / 30" is under the word, and the zone is in the heart piece. |
+| JUMP or REST as a word, pink for work and mint for rest | The word is kept. Changed: instead of two colours the whole face goes darker at rest and the ring goes soft. There is no mint in this direction. His to react to. |
+| The round, "7 / 20", or "round 7" when there is no end | Kept in the header for a set number of rounds. **With no end set it is not drawn. Open.** |
+| The seconds left as the big number | Kept, inside the ring. |
+| A bar that fills through the round or the rest | Kept, as the ring. |
+| — | New: the strip of rounds, one mark each. |
+| Heart rate and calories | Kept: the heart piece and a calories cell. |
+| A tap on the wrist at 3, 2 and 1 before the rope starts again | Kept. New with it: the ring pulses and the line reads "Jump in 3". |
+| Each round is marked in Apple Health, and the session ends itself after the last round | Kept. Nothing to draw. |
+| Continuous: "JUMPING" and the time the rope has turned | Kept. The ring there sweeps once a minute, as decoration. |
+| PAUSED, in grey | **Not drawn. Open.** |
+| Wrist down: the same face, greyed | **Not drawn. Open.** |
+| The effort page; end, pause, lock | Not redrawn. The drawn "end, pause, lock" board stands for the third page. |
+| **The watch's own jump count**, from wrist motion, on trial: sent to the phone beside his count and never shown on the watch | Unchanged: not on the face. Showing it live is his call, item 10 below. |
+| After: "Add jump count" on the summary opens a keypad whose keys are 31 points tall | Kept, with keys at the 38-point floor. The save key lights only when there is a number, and five digits is the most, both as today. |
+| After: the rope card (jump time, jumps), rounds as the fourth figure, the rope records | Not drawn. They are in the summary's scroll, which is open. |
+
+**Weights** (read before drawing, from `SetLoggerPage.swift`,
+`LiveWorkoutView.swift` and `logSet` in `AppModel.swift`; today a free
+weights session is the kettlebell free session with plate steps, has four
+pages (metrics, the set logger, effort, controls) and opens on the logger)
+
+| Today | In the drawing |
+|---|---|
+| The move's name as a chip that opens the picker | Kept, as a full-width row so long names fit. |
+| The picker: My moves, Kettlebell, More, with the chosen one ticked | Kept. "More" is below the fold on the board. Rows are at the 38-point floor; today they are under it. |
+| The mic, to say the set | Kept, beside the move. |
+| The chip that opens what he has said, and the flash of what was heard | Voice; not drawn. Open. |
+| The weight, turned with the crown, with a click at each stop | Kept. Changed: drawn as a wheel with the weights either side showing. The label "KG · CROWN" is gone; the wheel and "kg" stand for it. Whether that still says "turn the crown" is his to judge. |
+| Plate steps of 2.5 kg up to 200 kg in a weights session; his bell rack in a kettlebell free session | Kept. The board shows plate steps. A weight such as "102.5" is wider than the one drawn and would shrink a little to fit. Not drawn. |
+| Reps with − and +, from 1 to 99 | Kept. |
+| Log set, the main button | Kept, the one white button. |
+| The line under the button: "4 kg shy of your best", "set 4 · 3,120 kg today", "new best — 32 kg" | Kept, the same three states, moved up under the dial. |
+| A new best: a banner "PR · Swing 32 kg — was 28" that slides up for 2.6 seconds with sparks and a tap on the wrist; Log set steps back while it shows; a tap dismisses it | Kept as a white tag in the line's place, "New best · was 42.5 kg", with the number glowing and Log set stepping back. The move's name and the sparks are not on it, and "PR" is written "New best". His to react to. |
+| The metrics page: the session clock, heart rate, the zone bar, calories, sets | Heart rate, the zone, calories and sets are now on the logger. **The session clock and the zone bar are not.** The metrics page is not redrawn and stays as it is. Whether it is still needed is his call, item 12 below. |
+| "KB SESSION" as the header, also in a weights session | Changed: "Weights", with the dumbbell. |
+| The effort page; end, pause, lock, repeat set | Not redrawn. Repeat set is on the drawn controls board. |
+| Wrist down | **Not drawn. Open.** |
+| — | New on the logger: the heart piece, calories and sets (his rule of 2 December). |
+
 ## Not drawn yet
 
 - The rest between rounds, and the 3 · 2 · 1 countdown.
 - The routine list behind the Routines tile.
 - **A face of its own for each kind** (his ask, 1 December: "something to
-  determine the difference"). Next: jump rope (the count and the rounds) and
-  weights (logging a set, and the weight dial). Treadmill and trail run
-  after them. The beating heart with its line travels across all of them.
+  determine the difference"). Jump rope and weights are drawn
+  (2 December). Next: treadmill and trail run. The heart piece travels
+  across all of them.
+- Jump rope: paused, wrist down, and intervals with no end set. Weights:
+  wrist down, a three-digit weight on the wheel, and the kettlebell free
+  session with his bell rack on the dial.
 - **The look-around map** (his ask, 1 December: "zoom out and see the map
   around me"). Proposed: tap the map and it opens full screen, the crown
   zooms, a drag moves it, one button brings it back to him. The workout
@@ -466,8 +554,15 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
 5. Steps on the kettlebell faces (Rounds and EMOM)? Today the watch leaves
    them out on purpose. They are drawn on Freestyle and the summary.
 6. The look-around map: draw it?
-7. Jump rope and weights faces next?
+7. Jump rope and weights faces next? **Done 2 December: he picked them.**
 8. The walk shoe as the sign for steps, or a steps icon of its own.
 9. The zone tag ("Z1" to "Z5") inside the heart piece: keep it, or drop it.
    **Ruled 2 December: "Keep it".** The zone stays in the piece on every
    workout face.
+10. Jump rope: show the watch's own jump count on the face while he jumps,
+    marked as a guess? Today it is on trial and stays off the watch.
+11. Jump rope set-up: three tiles and one pair of − and +, as drawn, or a
+    row each as today, which scrolls.
+12. Weights: is the session clock wanted on the logger, and is the metrics
+    page still needed now that heart, calories and sets are on the logger?
+13. Treadmill and trail run faces next?
