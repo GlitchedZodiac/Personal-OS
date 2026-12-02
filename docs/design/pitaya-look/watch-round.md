@@ -4,7 +4,8 @@
 first", the same day. Fifteen boards are drawn in it, including walking and
 hiking on the map. On 2 December he named the three figures he cares about
 most (calories, heart rate and steps) and they were put on every workout
-face. Nothing is built.**
+face, and the heart became one shared piece on all of them. Nothing is
+built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -164,6 +165,12 @@ between screens work there.
   is in "The three figures" below.
 - He asked whether he could "zoom out and see the map around me". Answered
   and proposed, not drawn. See "Not drawn yet".
+- On the heart cell of the walk face: "is there any reason why this one
+  shouldn't just be the global one for zones for every surface andworkout? I
+  feel like this is the more accurate and clean representation", then in
+  chat: "with the moving heart rate obvioulsy". **The heart is now one piece
+  on every workout face: the beating heart, the number, the moving heartbeat
+  line, and the zone.** See "The heart piece" below.
 
 **Before a workout**
 
@@ -177,10 +184,10 @@ between screens work there.
 
 | Screen | What it shows |
 |---|---|
-| Rounds | The round at the top, the clock inside the ring with the weight under it, the move, its reps and which move of the round it is, heart rate with the zone, calories beside it, and a white Done button that steps to the next move (it works in Play). |
-| An EMOM minute, then a walk | The minute of the EMOM, the seconds left inside the ring, the move with reps and weight, heart rate and calories as two chips, and a two-part bar showing where he is in the whole routine: "EMOM 20" then "Walk 20". This is the mixed-part routine he asked for. |
-| EMOM, the last five seconds | The seconds become one big number counting 5 to 1, the ring turns pale coral and pulses once a second, heart rate and calories stay on their chips, and the line under the move reads "Next: Row". The watch ticks and taps the wrist each second. In Play the EMOM board reaches this after about 18 seconds. |
-| Freestyle | The clock in the ring with the zone, then heart rate, calories and steps as three chips, End, and a white mic button to say what he is doing. |
+| Rounds | The round at the top, the clock inside the ring with the weight under it, the move, its reps and which move of the round it is, the heart piece (heart rate, moving line, zone), calories beside it, and a white Done button that steps to the next move (it works in Play). |
+| An EMOM minute, then a walk | The minute of the EMOM, the seconds left inside the ring, the move with reps and weight, the heart piece and calories as two cells, and a two-part bar showing where he is in the whole routine: "EMOM 20" then "Walk 20". This is the mixed-part routine he asked for. |
+| EMOM, the last five seconds | The seconds become one big number counting 5 to 1, the ring turns pale coral and pulses once a second, the heart piece and calories stay where they are, and the line under the move reads "Next: Row". The watch ticks and taps the wrist each second. In Play the EMOM board reaches this after about 18 seconds. |
+| Freestyle | The clock in the ring, then the heart piece (which carries the zone), calories and steps as three cells, End, and a white mic button to say what he is doing. |
 | End, pause, lock | Reached by a swipe. Four big tiles: End, Pause, Lock, Repeat set. |
 | Wrist down | Black. A thin ring, the clock, the weight, the move and the reps, then heart rate and calories in grey. The heart does not beat here. |
 
@@ -188,9 +195,9 @@ between screens work there.
 
 | Screen | What it shows |
 |---|---|
-| A walk, on the map | The map tilted away from him, streets and a park, his walk as a pink line with a ring where he started and a pulsing dot where he is. Over it: "Walk", a GPS dot, distance as the big number, the time with calories under it, then pace, climb, steps, and heart rate with a small heartbeat line. |
-| A hike, on the map | The same face on hill country: contour rings, forest, a river, his track in pink, and the saved trail ahead as white dashes up to a flag at the top. The time with calories under it, then pace, climb ("+312 m up"), steps and heart. |
-| The climb in 3D | One swipe over. His track drawn as a ribbon that rises with the height he has gained, standing on a grid, turning slowly so the depth reads. Bright where he has walked, dashed to the flag. Under it: climb so far, height now, and with a saved trail "190 m to the top" and "2.1 km to go". One line at the bottom: heart rate, calories, steps. |
+| A walk, on the map | The map tilted away from him, streets and a park, his walk as a pink line with a ring where he started and a pulsing dot where he is. Over it: "Walk", a GPS dot, distance as the big number, the time with calories under it, then pace, climb, steps, and the heart piece. |
+| A hike, on the map | The same face on hill country: contour rings, forest, a river, his track in pink, and the saved trail ahead as white dashes up to a flag at the top. The time with calories under it, then pace, climb ("+312 m up"), steps and the heart piece. |
+| The climb in 3D | One swipe over. His track drawn as a ribbon that rises with the height he has gained, standing on a grid, turning slowly so the depth reads. Bright where he has walked, dashed to the flag. Under it: climb so far, height now, and with a saved trail "190 m to the top" and "2.1 km to go". One line at the bottom: the heart piece laid flat, calories, steps. |
 | Heart | One more swipe. A beating heart, heart rate as the big number, a heartbeat line moving at the pace of his heart, his zone with the time spent in it, calories and steps. |
 
 Stated plainly, because the canvas is a picture:
@@ -220,13 +227,13 @@ Stated plainly, because the canvas is a picture:
 
 | Face | Heart rate | Calories | Steps |
 |---|---|---|---|
-| Rounds | Chip, beating | Chip. New on this face. | Not on it. His call. |
-| EMOM, both states | Chip, beating | Chip. New on this face. | Not on it. His call. |
-| Freestyle | Chip, beating | Chip | Chip. New, see below. |
+| Rounds | The heart piece | Cell. New on this face. | Not on it. His call. |
+| EMOM, both states | The heart piece | Cell. New on this face. | Not on it. His call. |
+| Freestyle | The heart piece | Cell | Cell. New, see below. |
 | Wrist down | Grey, still. New. | Grey. New. | Not on it |
-| A walk, a hike, on the map | A cell, with the heartbeat line | Under the time | A cell |
-| The climb in 3D | Bottom line | Bottom line | Bottom line |
-| Heart | The big number | A cell | A cell |
+| A walk, a hike, on the map | The heart piece | Under the time | A cell |
+| The climb in 3D | The heart piece, laid flat | Bottom line | Bottom line |
+| Heart | The heart piece at full size | A cell | A cell |
 | The summary | The average | Yes | Yes. New after a routine. |
 | Home | No | This week's total | No |
 | A routine before it starts; end, pause, lock; "Which routine was this?" | No | No | No |
@@ -250,6 +257,40 @@ What the watch does today, read from the code on 2 December:
   gets drawn in the same style.
 - Steps above 9,999 are written short ("12.4k") where the space is narrow.
 
+**The heart piece** (his rule, 2 December: one heart display for every
+surface and every workout)
+
+The same parts in the same order everywhere: the beating heart, the
+heart-rate number, the moving heartbeat line, and the zone written "Z1" to
+"Z5".
+
+| Face | How it sits |
+|---|---|
+| Rounds, EMOM (both states), Freestyle | A cell: heart and number on top, line and zone under. |
+| A walk, a hike, on the map | The same cell, last in the row of four. |
+| The climb in 3D | Laid flat on the one-line strip: heart, number, line, zone. |
+| Heart | The same piece at full size: the big number, the big line, "Zone 2". |
+| Wrist down | The still form: heart and number in grey. No line, no zone. |
+
+- **The zone tag is an addition. His to keep or drop.** The cell he pointed
+  at had no zone. The piece replaced the "Zone 4" label on Rounds and the
+  "Zone 3" inside the Freestyle ring, so the zone moved into the piece
+  rather than leaving those faces. On EMOM and on the walk and hike faces
+  the tag is new. "Z4" is how the watch writes the zone today
+  (`ZoneChipStack`, `Components.swift`): in the header of the metrics page,
+  on the jump rope face and on the effort page. The routine runner shows no
+  zone today (`SequenceViews.swift`).
+- **It is the same reading, not a more accurate one.** The line is drawn
+  from the heart-rate number and moves in time with it. It is not a trace of
+  the heartbeat and must never be described as one.
+- **Wrist down.** The dimmed screen redraws once a second, so the line
+  cannot move there. The piece falls back to the still number.
+- **Battery.** The line now moves on every workout face. Its cost on the
+  watch is not measured. The heart already beats on these faces today
+  (`BeatingHeart`), so this is more drawing, not a new sensor.
+- **To build it:** one shared view beside `BeatingHeart` that takes heart
+  rate and zone, used by every workout face. Design only for now.
+
 **Held to the repo's watch floor** (`CLAUDE.md`, "Watch legibility floor")
 
 - Every tap area is at least 38 points. Two were not when first drawn and
@@ -268,7 +309,9 @@ map tilts and the heartbeat line moves. **Not checked** on a watch, at
 moving line both cost battery; that is a build question, not answered here.
 On 2 December the eight changed boards were checked the same way. The
 beating heart was confirmed by comparing screenshots taken a fraction of a
-second apart: the heart is a different size in each.
+second apart: the heart is a different size in each. Later that day the
+seven boards that carry the heart piece were checked the same way, and the
+moving line was confirmed by the same comparison.
 
 **Drawn by hand, not from the icon set:** pause, stop, lock, play and the
 back arrow. The adopted set has none of them. They are plain shapes for now
@@ -316,8 +359,9 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 |---|---|
 | Tap-through runner: round, step, reps, move, weight, heart rate, **Done** | Kept. Done was missing from the first drawing and was added after this read. |
 | **Rest between rounds**: a ring, the seconds, what is next, **Skip** | Open. Not drawn. |
-| EMOM: the minute, the seconds, the move, heart rate | Kept. Heart rate moved from under the seconds to a chip (2 December). |
+| EMOM: the minute, the seconds, the move, heart rate | Kept. Heart rate moved from under the seconds to the heart piece (2 December). |
 | — | New: calories on the Rounds and EMOM faces (2 December). |
+| — | New: the moving heartbeat line and the zone ("Z4") on the Rounds and EMOM faces, inside the heart piece (2 December). The routine runner shows no zone today. |
 | EMOM: a "next" line under the move | Changed: "Next: Row" shows in the last five seconds only. Whether it should show all minute is open. |
 | — | New: the five-second countdown with a tick and a tap (queued in `docs/deferred-items.md`). |
 | EMOM: mark a move done early, by Double Tap only | His Series 8 has no Double Tap, so he cannot reach this today. Open. |
@@ -335,7 +379,8 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | Today | In the drawing |
 |---|---|
 | End, the mic | Kept. |
-| Heart rate as the big number, in the zone's colour | Changed: the clock is the big number, heart rate is a chip. His to react to. |
+| Heart rate as the big number, in the zone's colour | Changed: the clock is the big number, heart rate is in the heart piece. The zone's colour on the number is not drawn. His to react to. |
+| The zone he is in, as a chip with the zone's name | Changed: "Z3" inside the heart piece (2 December). **The zone's name is not shown. Open.** |
 | **The log chip** ("3 logged ›") that opens what he has said, with undo | **Open. Not drawn.** |
 | The banner after speaking, with Undo | Voice; not drawn. |
 | A second page with the effort chart | Not drawn. |
@@ -378,7 +423,7 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
 | Trail stats: **average pace** | **Open. The drawn faces show one pace and do not say whether it is now or average.** |
 | Trail stats: heart rate, calories, steps | Kept: one line under the 3D climb (2 December). Also on the map face and the heart page. |
 | Trail stats: the zone 2 card ("1:24 in zone 2 · 63% of the hike") | Kept, on the heart page. |
-| Trail stats header: a zone chip | Moved to the heart page. |
+| Trail stats header: a zone chip | Kept: the zone is in the heart piece on the map face and the climb (2 December). Also on the heart page. |
 | The heart beats at his heart rate, glows from zone 3, changes colour in zone 5, and freezes when the screen dims | Beating kept. The zone states and the dimmed state are not drawn. Open. |
 | The metrics page and the effort page | Not redrawn; they stay as they are. Whether the heart page replaces the effort page is his call. |
 | A smaller layout for 41 mm | Not drawn. |
@@ -392,8 +437,6 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
   determine the difference"). Next: jump rope (the count and the rounds) and
   weights (logging a set, and the weight dial). Treadmill and trail run
   after them. The beating heart with its line travels across all of them.
-- The heartbeat line on the indoor faces (Rounds, EMOM, Freestyle). The
-  heart beats on them now; the moving line is outdoors only.
 - **The look-around map** (his ask, 1 December: "zoom out and see the map
   around me"). Proposed: tap the map and it opens full screen, the crown
   zooms, a drag moves it, one button brings it back to him. The workout
@@ -424,3 +467,6 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
 6. The look-around map: draw it?
 7. Jump rope and weights faces next?
 8. The walk shoe as the sign for steps, or a steps icon of its own.
+9. The zone tag ("Z1" to "Z5") inside the heart piece: keep it, or drop it.
+   Dropping it takes the zone off Rounds, EMOM, Freestyle, the map faces and
+   the climb. It stays on the heart page.
