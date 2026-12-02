@@ -272,7 +272,8 @@ heart-rate number, the moving heartbeat line, and the zone written "Z1" to
 | Heart | The same piece at full size: the big number, the big line, "Zone 2". |
 | Wrist down | The still form: heart and number in grey. No line, no zone. |
 
-- **The zone tag is an addition. His to keep or drop.** The cell he pointed
+- **The zone tag stays. Michael's ruling, 2 December: "Keep it".** It was
+  an addition: the cell he pointed
   at had no zone. The piece replaced the "Zone 4" label on Rounds and the
   "Zone 3" inside the Freestyle ring, so the zone moved into the piece
   rather than leaving those faces. On EMOM and on the walk and hike faces
@@ -468,5 +469,5 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
 7. Jump rope and weights faces next?
 8. The walk shoe as the sign for steps, or a steps icon of its own.
 9. The zone tag ("Z1" to "Z5") inside the heart piece: keep it, or drop it.
-   Dropping it takes the zone off Rounds, EMOM, Freestyle, the map faces and
-   the climb. It stays on the heart page.
+   **Ruled 2 December: "Keep it".** The zone stays in the piece on every
+   workout face.
