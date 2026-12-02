@@ -2,7 +2,9 @@
 
 **Status: started 1 December 2026. Michael picked direction B, "colour
 first", the same day. Fifteen boards are drawn in it, including walking and
-hiking on the map. Nothing is built.**
+hiking on the map. On 2 December he named the three figures he cares about
+most (calories, heart rate and steps) and they were put on every workout
+face. Nothing is built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -145,6 +147,24 @@ between screens work there.
   have counting elevation and some sense of 3D view", and a heart with "a
   heartbeat monitor": four boards, in the Outdoors section below.
 
+**Changed on 2 December from Michael's notes**
+
+- On the heart in the Rounds heart-rate chip: "this is what I also think
+  should be animated". The heart now beats on Rounds, EMOM and Freestyle, as
+  it already did on the outdoor boards. The watch does this today
+  (`BeatingHeart`, `Components.swift`); the first drawing had it frozen. It
+  stays still on the wrist-down board, as it does on the watch when the
+  screen dims.
+- "calorie burn should be on every screen btw somewhere - this along my
+  heart and steps are what I care most about so generally without taking out
+  the other useful informtion we need them to be presentwhere applicable".
+  **The rule for this round: heart rate and calories are on every workout
+  face. Steps are on every face where he travels on foot, on Freestyle and
+  on the summary. Nothing leaves a face to make room.** Where each one sits
+  is in "The three figures" below.
+- He asked whether he could "zoom out and see the map around me". Answered
+  and proposed, not drawn. See "Not drawn yet".
+
 **Before a workout**
 
 | Screen | What it shows |
@@ -157,20 +177,20 @@ between screens work there.
 
 | Screen | What it shows |
 |---|---|
-| Rounds | The round at the top, the clock inside the ring with the weight under it, the move, its reps and which move of the round it is, heart rate with the zone, and a white Done button that steps to the next move (it works in Play). |
-| An EMOM minute, then a walk | The minute of the EMOM, the seconds left inside the ring with heart rate under it, the move with reps and weight, and a two-part bar showing where he is in the whole routine: "EMOM 20" then "Walk 20". This is the mixed-part routine he asked for. |
-| EMOM, the last five seconds | The seconds become one big number counting 5 to 1, the ring turns pale coral and pulses once a second, heart rate steps aside, and the line under the move reads "Next: Row". The watch ticks and taps the wrist each second. In Play the EMOM board reaches this after about 18 seconds. |
-| Freestyle | The clock in the ring with the zone, heart rate and calories, End, and a white mic button to say what he is doing. |
+| Rounds | The round at the top, the clock inside the ring with the weight under it, the move, its reps and which move of the round it is, heart rate with the zone, calories beside it, and a white Done button that steps to the next move (it works in Play). |
+| An EMOM minute, then a walk | The minute of the EMOM, the seconds left inside the ring, the move with reps and weight, heart rate and calories as two chips, and a two-part bar showing where he is in the whole routine: "EMOM 20" then "Walk 20". This is the mixed-part routine he asked for. |
+| EMOM, the last five seconds | The seconds become one big number counting 5 to 1, the ring turns pale coral and pulses once a second, heart rate and calories stay on their chips, and the line under the move reads "Next: Row". The watch ticks and taps the wrist each second. In Play the EMOM board reaches this after about 18 seconds. |
+| Freestyle | The clock in the ring with the zone, then heart rate, calories and steps as three chips, End, and a white mic button to say what he is doing. |
 | End, pause, lock | Reached by a swipe. Four big tiles: End, Pause, Lock, Repeat set. |
-| Wrist down | Black. A thin ring, the clock, the weight, the move and the reps. Nothing else. |
+| Wrist down | Black. A thin ring, the clock, the weight, the move and the reps, then heart rate and calories in grey. The heart does not beat here. |
 
 **Outdoors: walking and hiking**
 
 | Screen | What it shows |
 |---|---|
-| A walk, on the map | The map tilted away from him, streets and a park, his walk as a pink line with a ring where he started and a pulsing dot where he is. Over it: "Walk", a GPS dot, distance as the big number, the time, then pace, steps, and heart rate with a small heartbeat line. |
-| A hike, on the map | The same face on hill country: contour rings, forest, a river, his track in pink, and the saved trail ahead as white dashes up to a flag at the top. Pace, climb ("+312 m up") and heart. |
-| The climb in 3D | One swipe over. His track drawn as a ribbon that rises with the height he has gained, standing on a grid, turning slowly so the depth reads. Bright where he has walked, dashed to the flag. Under it: climb so far, height now, and with a saved trail "190 m to the top" and "2.1 km to go". |
+| A walk, on the map | The map tilted away from him, streets and a park, his walk as a pink line with a ring where he started and a pulsing dot where he is. Over it: "Walk", a GPS dot, distance as the big number, the time with calories under it, then pace, climb, steps, and heart rate with a small heartbeat line. |
+| A hike, on the map | The same face on hill country: contour rings, forest, a river, his track in pink, and the saved trail ahead as white dashes up to a flag at the top. The time with calories under it, then pace, climb ("+312 m up"), steps and heart. |
+| The climb in 3D | One swipe over. His track drawn as a ribbon that rises with the height he has gained, standing on a grid, turning slowly so the depth reads. Bright where he has walked, dashed to the flag. Under it: climb so far, height now, and with a saved trail "190 m to the top" and "2.1 km to go". One line at the bottom: heart rate, calories, steps. |
 | Heart | One more swipe. A beating heart, heart rate as the big number, a heartbeat line moving at the pace of his heart, his zone with the time spent in it, calories and steps. |
 
 Stated plainly, because the canvas is a picture:
@@ -193,8 +213,42 @@ Stated plainly, because the canvas is a picture:
 
 | Screen | What it shows |
 |---|---|
-| The summary | "Saved", minutes in the ring split hard and easy, calories, average heart rate, one line of change against last week ("+6% lifted vs last week"), the five zones as a bar that fits its card, and Done. |
+| The summary | "Saved", minutes in the ring split hard and easy, calories, average heart rate, steps, one line of change against last week ("+6% lifted vs last week"), the five zones as a bar that fits its card, and Done. |
 | Which routine was this? | After a Freestyle: the two most likely routines, "Say a new one", and "None, keep it as Freestyle". |
+
+**The three figures** (his rule, 2 December: calories, heart rate, steps)
+
+| Face | Heart rate | Calories | Steps |
+|---|---|---|---|
+| Rounds | Chip, beating | Chip. New on this face. | Not on it. His call. |
+| EMOM, both states | Chip, beating | Chip. New on this face. | Not on it. His call. |
+| Freestyle | Chip, beating | Chip | Chip. New, see below. |
+| Wrist down | Grey, still. New. | Grey. New. | Not on it |
+| A walk, a hike, on the map | A cell, with the heartbeat line | Under the time | A cell |
+| The climb in 3D | Bottom line | Bottom line | Bottom line |
+| Heart | The big number | A cell | A cell |
+| The summary | The average | Yes | Yes. New after a routine. |
+| Home | No | This week's total | No |
+| A routine before it starts; end, pause, lock; "Which routine was this?" | No | No | No |
+
+What the watch does today, read from the code on 2 December:
+
+- **Calories are measured in every workout** (`WorkoutRecorder.activeCalories`)
+  but the routine runner does not show them (`SequenceViews.swift`). Putting
+  them on Rounds and EMOM is a display change.
+- **Live steps run only for walk, treadmill, run and hike.** The step counter
+  starts for those kinds alone (`WorkoutRecorder.swift`,
+  `WorkoutKind.countsSteps`). An earlier round chose that on purpose: "a
+  kettlebell session shows effort numbers instead". So steps on Freestyle,
+  and steps on the summary after a routine, need the step counter turned on
+  for those kinds. Its battery cost is not measured.
+- **Wrist down today** shows the round, the clock and the move, updated once
+  a second. Heart rate and calories there are new. Once a second is enough
+  for two numbers.
+- **There is no steps icon in the adopted set.** The walk shoe stands in for
+  steps on Freestyle, the climb and the summary. His to OK, or a steps icon
+  gets drawn in the same style.
+- Steps above 9,999 are written short ("12.4k") where the space is narrow.
 
 **Held to the repo's watch floor** (`CLAUDE.md`, "Watch legibility floor")
 
@@ -212,6 +266,9 @@ rounded corners, Home scrolls to Settings, the EMOM countdown appears, the
 map tilts and the heartbeat line moves. **Not checked** on a watch, at
 41 mm, in sunlight, or for battery. A slowly turning 3D drawing and a
 moving line both cost battery; that is a build question, not answered here.
+On 2 December the eight changed boards were checked the same way. The
+beating heart was confirmed by comparing screenshots taken a fraction of a
+second apart: the heart is a different size in each.
 
 **Drawn by hand, not from the icon set:** pause, stop, lock, play and the
 back arrow. The adopted set has none of them. They are plain shapes for now
@@ -259,7 +316,8 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 |---|---|
 | Tap-through runner: round, step, reps, move, weight, heart rate, **Done** | Kept. Done was missing from the first drawing and was added after this read. |
 | **Rest between rounds**: a ring, the seconds, what is next, **Skip** | Open. Not drawn. |
-| EMOM: the minute, the seconds, the move, heart rate | Kept. |
+| EMOM: the minute, the seconds, the move, heart rate | Kept. Heart rate moved from under the seconds to a chip (2 December). |
+| — | New: calories on the Rounds and EMOM faces (2 December). |
 | EMOM: a "next" line under the move | Changed: "Next: Row" shows in the last five seconds only. Whether it should show all minute is open. |
 | — | New: the five-second countdown with a tick and a tap (queued in `docs/deferred-items.md`). |
 | EMOM: mark a move done early, by Double Tap only | His Series 8 has no Double Tap, so he cannot reach this today. Open. |
@@ -282,6 +340,7 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | The banner after speaking, with Undo | Voice; not drawn. |
 | A second page with the effort chart | Not drawn. |
 | No pause | The drawn swipe page would add Pause to Freestyle. New; his to confirm. |
+| — | New: steps (2 December). The watch does not count steps in a Freestyle today. |
 
 **After**
 
@@ -290,6 +349,7 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | **Review first: Save workout, or Discard (with a confirm)** | **Open. The drawing shows the screen after saving.** |
 | "Saved" and Done | Kept. |
 | Time, calories, average heart rate | Kept. |
+| Steps, only after a walk, treadmill, run or hike, below the first screen | Changed: on the first screen (2 December). After a routine it needs the step counter on. |
 | Each figure against the last run of the same routine | Changed: one line against last week, as he asked for on the phone. Open. |
 | The zones bar | Kept, and it now fits its card. |
 | Streak, and the sync line (syncing, synced, queued, error) | Open. Not drawn. |
@@ -309,14 +369,14 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
 | Black fades at the top and bottom of the map | Changed: berry. |
 | Header: the kind, or "PAUSED"; a GPS pill reading GPS, SEARCHING or NO GPS | Kind and GPS dot kept. **The paused, searching and no-signal states are not drawn. Open.** |
 | Distance as the big number | Kept. |
-| Calories beside the distance | Moved to the heart page. |
-| Four figures in a row: pace now, climb, steps, heart rate | Three on each face. Hike: pace, climb, heart; steps moved to the heart page. Walk: pace, steps, heart; **climb is not on the walk face. Open.** |
+| Calories beside the distance | Kept, under the time (2 December). Also on the heart page. |
+| Four figures in a row: pace now, climb, steps, heart rate | Kept: all four, on both faces (2 December). |
 | The climb figure flashes at every 100 m gained | A moment; not drawn. |
 | Wrist down or offline: contour lines, the route, distance and pace | **Not drawn. Open.** |
 | Trail stats page: a small box with three contour lines and the live track, and "ACQUIRING" before the first fix | Changed: the 3D climb replaces the box. The acquiring state is not drawn. Open. |
 | Trail stats: distance and climb as the two big numbers | Climb is the big number on the 3D page; distance is on the map face. |
 | Trail stats: **average pace** | **Open. The drawn faces show one pace and do not say whether it is now or average.** |
-| Trail stats: heart rate, calories, steps | Heart rate on every face; calories and steps on the heart page. |
+| Trail stats: heart rate, calories, steps | Kept: one line under the 3D climb (2 December). Also on the map face and the heart page. |
 | Trail stats: the zone 2 card ("1:24 in zone 2 · 63% of the hike") | Kept, on the heart page. |
 | Trail stats header: a zone chip | Moved to the heart page. |
 | The heart beats at his heart rate, glows from zone 3, changes colour in zone 5, and freezes when the screen dims | Beating kept. The zone states and the dimmed state are not drawn. Open. |
@@ -332,7 +392,15 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
   determine the difference"). Next: jump rope (the count and the rounds) and
   weights (logging a set, and the weight dial). Treadmill and trail run
   after them. The beating heart with its line travels across all of them.
-- The heartbeat line on the indoor faces (Rounds, EMOM, Freestyle).
+- The heartbeat line on the indoor faces (Rounds, EMOM, Freestyle). The
+  heart beats on them now; the moving line is outdoors only.
+- **The look-around map** (his ask, 1 December: "zoom out and see the map
+  around me"). Proposed: tap the map and it opens full screen, the crown
+  zooms, a drag moves it, one button brings it back to him. The workout
+  keeps recording. Today the map is locked on purpose (`LiveMapPage.swift`,
+  `interactionModes: []`) and the crown turns the workout's pages, which is
+  why it needs a full-screen mode of its own. Whether the wider map loads
+  with no signal is not tested. Waiting on his yes.
 - Outdoors: paused, searching and no signal; wrist down; the hike menu.
 - Voice: the mic, the log, the confirm cards, and making a routine by voice.
 - Save or discard, the rest of the summary, recovery, "save this track?".
@@ -351,3 +419,8 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
 2. Deeper berry panels, as drawn, or the frosted white he first saw.
 3. The "soon" tiles for Spirit and Sleep: gone, as drawn?
 4. Freestyle: the clock as the big number, as drawn, or heart rate as today.
+5. Steps on the kettlebell faces (Rounds and EMOM)? Today the watch leaves
+   them out on purpose. They are drawn on Freestyle and the summary.
+6. The look-around map: draw it?
+7. Jump rope and weights faces next?
+8. The walk shoe as the sign for steps, or a steps icon of its own.
