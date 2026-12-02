@@ -5,7 +5,8 @@ first", the same day. Twenty-three boards are drawn in it, including walking
 and hiking on the map. On 2 December he named the three figures he cares
 about most (calories, heart rate and steps) and they were put on every
 workout face, the heart became one shared piece on all of them, and jump
-rope and weights each got a face of their own. Nothing is built.**
+rope and weights each got a face of their own, and the watch's own jump
+count went on the rope face. Nothing is built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -225,10 +226,37 @@ Stated plainly, because the canvas is a picture:
 | Screen | What it shows |
 |---|---|
 | Rope, set it up | Intervals or Continuous, then three tiles: jump, rest, rounds. Tap one and − and + change it, five seconds a tap, or one round. Between the two buttons the watch works out the total ("20:00 total", "10:00 jumping"). Then Start. Continuous shows "No intervals. Jump until you end it." and Start. All of it works in Play. |
-| A round | "Round 7 of 20" at the top, the seconds left inside the ring, the word "Jump" with "30 / 30" under it, the heart piece and calories, and a strip of twenty marks, one for each round. In Play it runs: the jump, then the rest, then the next round. |
-| The rest | The same face gone darker. The ring is soft, the word is "Rest", and the line under it names the round that is next. In the last three seconds the ring turns pale coral and pulses, and the line counts "Jump in 3". |
-| No intervals | The time the rope has been turning inside the ring, "Jumping", "until you end it", the heart piece and calories. No strip. |
+| A round | "Round 7 of 20" at the top, the seconds left inside the ring, the word "Jump" with "30 / 30" under it, the heart piece, calories and the watch's jump count ("~452 jumps"), and a strip of twenty marks, one for each round. In Play it runs: the jump, then the rest, then the next round, and the count climbs while he jumps. |
+| The rest | The same face gone darker. The ring is soft, the word is "Rest", and the line under it names the round that is next. In the last three seconds the ring turns pale coral and pulses, and the line counts "Jump in 3". The jump count holds still. |
+| No intervals | The time the rope has been turning inside the ring, "Jumping", "until you end it", the heart piece, calories and the jump count. No strip. |
 | After: your own count | A keypad for the jumps he counted, the number above it, and one white key to save. In Play the keys work. |
+
+**The jump count on the face** (his ruling, 2 December: "Show it")
+
+- **Where it is:** the third cell beside the heart piece and calories.
+  The number with "~" in front, and "jumps" under it. The "~" says it
+  is the watch's guess, which is how the question was put to him
+  ("marked as a guess").
+- **What the number is**, read from `JumpCounter.swift`: turns of the
+  rope, felt at the wrist. It counts only while a round is running, so
+  it holds still at rest. The code's own list of where it goes wrong:
+  trips and restarts, double unders (two turns for one jump), footwork
+  that changes the wrist's rhythm, and the first and last second of a
+  round.
+- **It is still on trial.** The phone's trial card is unchanged, the
+  watch's number is still kept apart from the count he types, and it is
+  never used for a record or a total.
+- **What showing it costs the trial.** The trial checks the watch
+  against the number he types afterwards. Once he can see the watch's
+  number while he jumps, the number he types may simply be that one,
+  and the check gets weaker. Said to him on 2 December; his to weigh.
+- **For the build:** today the counter hands its number over only when
+  the session ends (`stop()`). Showing it live needs a way to read the
+  running total during a round, about once a second. On a device with
+  no motion sensor there is no number and the cell would be left out;
+  that state is not drawn.
+- Four digits fit the cell. That is worked out from the drawn sizes,
+  not shown on a board. Past 9,999 is not drawn.
 
 **Weights**
 
@@ -256,7 +284,7 @@ Stated plainly, because the canvas is a picture:
 | A walk, a hike, on the map | The heart piece | Under the time | A cell |
 | The climb in 3D | The heart piece, laid flat | Bottom line | Bottom line |
 | Heart | The heart piece at full size | A cell | A cell |
-| Jump rope, every state | The heart piece | Cell | Not on it. Steps do not apply to a rope. |
+| Jump rope, every state | The heart piece | Cell | Not on it. Steps do not apply to a rope; the jump count takes the third cell. |
 | Weights, both states | The heart piece. New on this face. | Cell. New on this face. | Not on it. Sets take the third cell. |
 | The summary | The average | Yes | Yes. New after a routine. |
 | Home | No | This week's total | No |
@@ -342,7 +370,10 @@ rest and 19 rounds gave "22:10 total", "9:30 jumping"), the round runs into
 the rest and the three-second count, Continuous starts the face with no
 intervals, the keypad types and saves, scrolling turns the weight dial, a
 heavier set shows the new best for about three seconds, and the Rope tile
-on Home opens the set-up.
+on Home opens the set-up. The three rope faces were checked again with
+the jump count on them: it climbs while the round runs (452, then 462 a
+few seconds on), holds at 490 through the rest, and reads 938 on the face
+with no intervals.
 
 **Drawn by hand, not from the icon set:** pause, stop, lock, play, the
 back arrow, plus, minus, the delete key and the down arrow beside the move.
@@ -488,7 +519,7 @@ effort, controls)
 | PAUSED, in grey | **Not drawn. Open.** |
 | Wrist down: the same face, greyed | **Not drawn. Open.** |
 | The effort page; end, pause, lock | Not redrawn. The drawn "end, pause, lock" board stands for the third page. |
-| **The watch's own jump count**, from wrist motion, on trial: sent to the phone beside his count and never shown on the watch | Unchanged: not on the face. Showing it live is his call, item 10 below. |
+| **The watch's own jump count**, from wrist motion, on trial: sent to the phone beside his count and never shown on the watch | **Changed, his ruling of 2 December ("Show it"):** on the face while he jumps, in a third cell, marked "~" as the watch's guess. Still on trial, still kept apart from his own count, still never used for a record. See "The jump count on the face". |
 | After: "Add jump count" on the summary opens a keypad whose keys are 31 points tall | Kept, with keys at the 38-point floor. The save key lights only when there is a number, and five digits is the most, both as today. |
 | After: the rope card (jump time, jumps), rounds as the fourth figure, the rope records | Not drawn. They are in the summary's scroll, which is open. |
 
@@ -523,7 +554,8 @@ pages (metrics, the set logger, effort, controls) and opens on the logger)
   determine the difference"). Jump rope and weights are drawn
   (2 December). Next: treadmill and trail run. The heart piece travels
   across all of them.
-- Jump rope: paused, wrist down, and intervals with no end set. Weights:
+- Jump rope: paused, wrist down, intervals with no end set, a jump count
+  past 9,999, and the face on a device with no motion sensor. Weights:
   wrist down, a three-digit weight on the wheel, and the kettlebell free
   session with his bell rack on the dial.
 - **The look-around map** (his ask, 1 December: "zoom out and see the map
@@ -561,8 +593,15 @@ pages (metrics, the set logger, effort, controls) and opens on the logger)
    workout face.
 10. Jump rope: show the watch's own jump count on the face while he jumps,
     marked as a guess? Today it is on trial and stays off the watch.
+    **Ruled 2 December: "Show it".** It is on the three rope faces as
+    "~452 jumps".
 11. Jump rope set-up: three tiles and one pair of − and +, as drawn, or a
     row each as today, which scrolls.
 12. Weights: is the session clock wanted on the logger, and is the metrics
     page still needed now that heart, calories and sets are on the logger?
 13. Treadmill and trail run faces next?
+14. Jump rope: the pad for his own count starts empty, as drawn, or
+    starts from the watch's number? Recommended: empty, so the trial
+    still has his count to check the watch against.
+15. Jump rope: "~" in front of the number as the mark for the watch's
+    guess. His to confirm, or another mark.
