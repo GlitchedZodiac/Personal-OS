@@ -1,7 +1,8 @@
 # Pitaya Look — the watch round
 
 **Status: started 1 December 2026. Michael picked direction B, "colour
-first", the same day. Nine screens are drawn in it. Nothing is built.**
+first", the same day. Fifteen boards are drawn in it, including walking and
+hiking on the map. Nothing is built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -124,16 +125,32 @@ frosted version back.
 - Space Grotesk for numbers and names, Inter for labels.
 - The adopted icons from [`icons/`](icons/).
 
-## Drawn in B: nine screens
+## Drawn in B: fifteen boards
 
 All at twice the size of his watch. The clocks tick in Play, and the links
 between screens work there.
+
+**Changed on 1 December from Michael's notes on the canvas**
+
+- "some of these kind of begin to overflow - like treadmill for example":
+  Home went from three tiles in a row to two, and it scrolls. The cause was
+  the watch's own type rule, not only the tile width. `Theme.r3TypeSize`
+  (`ios/Shared/Theme.swift`) enlarges any text drawn under 24 px to about
+  12 points, so small labels shipped bigger than drawn. **Every board now
+  uses 24 px as its smallest text**, which is the size the watch shows.
+- "lets add noise and vibrating to Emoms to alert that the minute is almost
+  up - a countdown from 5": drawn as its own board. The feature is queued in
+  `docs/deferred-items.md`.
+- He asked for walking and hiking with "real map surfaces like we already
+  have counting elevation and some sense of 3D view", and a heart with "a
+  heartbeat monitor": four boards, in the Outdoors section below.
 
 **Before a workout**
 
 | Screen | What it shows |
 |---|---|
-| Home | The ring with workouts this week, calories and active time beside it, then six tiles with icon and name: Routines, Freestyle, Walk, Rope, Treadmill, Hike. Fits without scrolling. |
+| Home | The ring with workouts this week, calories and active time beside it, then tiles two in a row with icon and name: Routines, Freestyle, Walk, Rope, Hike, Treadmill, Trail run, Weights, and a Settings row under them. Four tiles show at rest; it scrolls for the others, and the tiles fade as they pass under the clock. |
+| Home, scrolled down | The same screen at the bottom of its scroll, so the last tiles and Settings can be seen without Play. |
 | A routine, before it starts | Its name, rounds and length, a strip of the weight for each round (16, 20, 24 kg), the moves, a "Raise ready" chip naming which lifts go up, and Start. |
 
 **During**
@@ -142,9 +159,35 @@ between screens work there.
 |---|---|
 | Rounds | The round at the top, the clock inside the ring with the weight under it, the move, its reps and which move of the round it is, heart rate with the zone, and a white Done button that steps to the next move (it works in Play). |
 | An EMOM minute, then a walk | The minute of the EMOM, the seconds left inside the ring with heart rate under it, the move with reps and weight, and a two-part bar showing where he is in the whole routine: "EMOM 20" then "Walk 20". This is the mixed-part routine he asked for. |
+| EMOM, the last five seconds | The seconds become one big number counting 5 to 1, the ring turns pale coral and pulses once a second, heart rate steps aside, and the line under the move reads "Next: Row". The watch ticks and taps the wrist each second. In Play the EMOM board reaches this after about 18 seconds. |
 | Freestyle | The clock in the ring with the zone, heart rate and calories, End, and a white mic button to say what he is doing. |
 | End, pause, lock | Reached by a swipe. Four big tiles: End, Pause, Lock, Repeat set. |
 | Wrist down | Black. A thin ring, the clock, the weight, the move and the reps. Nothing else. |
+
+**Outdoors: walking and hiking**
+
+| Screen | What it shows |
+|---|---|
+| A walk, on the map | The map tilted away from him, streets and a park, his walk as a pink line with a ring where he started and a pulsing dot where he is. Over it: "Walk", a GPS dot, distance as the big number, the time, then pace, steps, and heart rate with a small heartbeat line. |
+| A hike, on the map | The same face on hill country: contour rings, forest, a river, his track in pink, and the saved trail ahead as white dashes up to a flag at the top. Pace, climb ("+312 m up") and heart. |
+| The climb in 3D | One swipe over. His track drawn as a ribbon that rises with the height he has gained, standing on a grid, turning slowly so the depth reads. Bright where he has walked, dashed to the flag. Under it: climb so far, height now, and with a saved trail "190 m to the top" and "2.1 km to go". |
+| Heart | One more swipe. A beating heart, heart rate as the big number, a heartbeat line moving at the pace of his heart, his zone with the time spent in it, calories and steps. |
+
+Stated plainly, because the canvas is a picture:
+
+- **The map on the boards is a drawing that stands in for Apple's map**, the
+  one the watch already shows. The track, the saved trail, the GPS dot and
+  the figures are the real parts.
+- **Tilt.** Apple's map can be shown tilted on a watch. Whether it then
+  draws real hills in 3D on a watch is not tested. Today's map is set flat
+  on purpose (`LiveMapPage.swift`, `.standard(elevation: .flat)`).
+- **The 3D climb needs no map.** It can be drawn from the GPS and height
+  samples the watch already records, so it would work with no signal.
+- **The heartbeat line is an animation paced by heart rate.** It is not a
+  medical trace and must never be described as one.
+- **Sound and tap in the EMOM countdown:** on a watch a tap normally comes
+  with a short tone, and Silent Mode keeps the tap and drops the tone. That
+  is stated from the platform, not tested on his watch.
 
 **After**
 
@@ -159,12 +202,16 @@ between screens work there.
   were fixed before this was written: the choices on "Which routine was
   this?" (31 points) and the back control on the routine screen (14 points,
   now 32, the floor for a control in the header).
-- The smallest text is 8.5 points, the word under the ring on Home; labels
-  are 10 points and up. The floor is 7.
+- The smallest text is 24 px on the canvas, which is 12 points on the
+  watch. The floor is 7. Nothing is drawn smaller, because the watch would
+  enlarge it anyway and the layout would no longer hold.
 
 **Checked** in a browser at half canvas size, which is the watch's real
-size: every screen fits, nothing is cut by the rounded corners. **Not
-checked** on a watch, at 41 mm, in sunlight, or for battery.
+size, and each new board in Play: every screen fits, nothing is cut by the
+rounded corners, Home scrolls to Settings, the EMOM countdown appears, the
+map tilts and the heartbeat line moves. **Not checked** on a watch, at
+41 mm, in sunlight, or for battery. A slowly turning 3D drawing and a
+moving line both cost battery; that is a build question, not answered here.
 
 **Drawn by hand, not from the icon set:** pause, stop, lock, play and the
 back arrow. The adopted set has none of them. They are plain shapes for now
@@ -185,9 +232,9 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | Home → Workouts → a list, two taps to start | Merged: Home is the list, one tap. |
 | Freestyle, Jump rope, Walk, Treadmill, Hike | Kept, a tile each. |
 | Kettlebell routines and Weight Training routines, two rows | Merged into one Routines tile. The list it opens is not drawn. |
-| **Trail run** | **Open. No tile.** |
-| **Free session** (free weights, with plate steps) | **Open. No tile.** |
-| **Settings** link | **Open. Not on the drawn Home.** |
+| Trail run | Kept, a tile (added 1 December; Home scrolls to it). |
+| Free session (free weights, with plate steps) | Kept, a tile named "Weights" (added 1 December). The name is his to confirm. |
+| Settings link | Kept, a row at the bottom of Home (added 1 December). |
 | **Readiness chip** (ready / easy / rough) and its screen: HRV, resting heart rate, sleep | **Open. Not on the drawn Home.** |
 | The Workouts tile's line: "✓ 3:42pm", or "due · the routine" | Open. A routine that is due today is not shown. |
 | Seven day ticks and "3 of 5 this week" | Changed: the ring counts workouts this week. Which days is no longer shown. |
@@ -213,7 +260,8 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | Tap-through runner: round, step, reps, move, weight, heart rate, **Done** | Kept. Done was missing from the first drawing and was added after this read. |
 | **Rest between rounds**: a ring, the seconds, what is next, **Skip** | Open. Not drawn. |
 | EMOM: the minute, the seconds, the move, heart rate | Kept. |
-| EMOM: a "next" line under the move | Open. Not drawn. |
+| EMOM: a "next" line under the move | Changed: "Next: Row" shows in the last five seconds only. Whether it should show all minute is open. |
+| — | New: the five-second countdown with a tick and a tap (queued in `docs/deferred-items.md`). |
 | EMOM: mark a move done early, by Double Tap only | His Series 8 has no Double Tap, so he cannot reach this today. Open. |
 | The flash at each minute, "halfway", and "Still training?" (keep going, or end) | Moments; not drawn. |
 
@@ -249,13 +297,43 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | Recovery (heart rate falling over a minute), "save this track?" | Not drawn. |
 | — | New: "Which routine was this?" after a Freestyle. It comes after Save. |
 
+**Outdoors: walk and hike** (read before drawing, from `LiveMapPage.swift`,
+`TrailPage.swift` and `BeatingHeart` in `Components.swift`; today an outdoor
+workout has five pages: metrics, live map, trail stats, effort, controls)
+
+| Today | In the drawing |
+|---|---|
+| Apple's map, flat, north up, sized so the whole route stays in view | Changed: tilted. Whether the whole route stays in view when tilted, and north up or heading up, are open. |
+| The route as a glowing line, a ring at the start, a pulsing dot at his position | Kept. |
+| The saved trail as a faint dashed line | Kept, as white dashes, with a flag at the top. |
+| Black fades at the top and bottom of the map | Changed: berry. |
+| Header: the kind, or "PAUSED"; a GPS pill reading GPS, SEARCHING or NO GPS | Kind and GPS dot kept. **The paused, searching and no-signal states are not drawn. Open.** |
+| Distance as the big number | Kept. |
+| Calories beside the distance | Moved to the heart page. |
+| Four figures in a row: pace now, climb, steps, heart rate | Three on each face. Hike: pace, climb, heart; steps moved to the heart page. Walk: pace, steps, heart; **climb is not on the walk face. Open.** |
+| The climb figure flashes at every 100 m gained | A moment; not drawn. |
+| Wrist down or offline: contour lines, the route, distance and pace | **Not drawn. Open.** |
+| Trail stats page: a small box with three contour lines and the live track, and "ACQUIRING" before the first fix | Changed: the 3D climb replaces the box. The acquiring state is not drawn. Open. |
+| Trail stats: distance and climb as the two big numbers | Climb is the big number on the 3D page; distance is on the map face. |
+| Trail stats: **average pace** | **Open. The drawn faces show one pace and do not say whether it is now or average.** |
+| Trail stats: heart rate, calories, steps | Heart rate on every face; calories and steps on the heart page. |
+| Trail stats: the zone 2 card ("1:24 in zone 2 · 63% of the hike") | Kept, on the heart page. |
+| Trail stats header: a zone chip | Moved to the heart page. |
+| The heart beats at his heart rate, glows from zone 3, changes colour in zone 5, and freezes when the screen dims | Beating kept. The zone states and the dimmed state are not drawn. Open. |
+| The metrics page and the effort page | Not redrawn; they stay as they are. Whether the heart page replaces the effort page is his call. |
+| A smaller layout for 41 mm | Not drawn. |
+| — | New: the time on the map face; the heartbeat line; height now; "to the top" and "to go" with a saved trail; the 3D climb. All queued. |
+
 ## Not drawn yet
 
 - The rest between rounds, and the 3 · 2 · 1 countdown.
 - The routine list behind the Routines tile.
-- Logging a set, and the weight dial.
-- Outdoors: the map, a saved trail, pace and climb; the hike menu.
-- Jump rope and its setup.
+- **A face of its own for each kind** (his ask, 1 December: "something to
+  determine the difference"). Next: jump rope (the count and the rounds) and
+  weights (logging a set, and the weight dial). Treadmill and trail run
+  after them. The beating heart with its line travels across all of them.
+- The heartbeat line on the indoor faces (Rounds, EMOM, Freestyle).
+- Outdoors: paused, searching and no signal; wrist down; the hike menu.
 - Voice: the mic, the log, the confirm cards, and making a routine by voice.
 - Save or discard, the rest of the summary, recovery, "save this track?".
 - The readiness screen.
@@ -267,10 +345,9 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 
 ## For Michael to rule on
 
-1. **Home.** The watch starts eight kinds of workout and the drawing has six
-   tiles. Trail run and Free weights have no tile, and Settings and the
-   readiness check have no way in. Proposed: Home scrolls, with a third row
-   under the six.
+1. **Home.** Drawn on 1 December with all eight kinds and Settings, two in
+   a row, scrolling. His to confirm: the order of the tiles, and the name
+   "Weights". The readiness check still has no way in.
 2. Deeper berry panels, as drawn, or the frosted white he first saw.
 3. The "soon" tiles for Spirit and Sleep: gone, as drawn?
 4. Freestyle: the clock as the big number, as drawn, or heart rate as today.
