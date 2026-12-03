@@ -196,6 +196,8 @@ between screens work there.
   way to it, is under "Paused" below.
 - Asked whether to keep Resume where it is drawn on each face: "Keep as
   drawn". What gives way to it on each face stands.
+- Asked whether pace, steps and heart rate stay on with the wrist down on
+  the map: "Keep them on". The wrist-down faces stand as drawn.
 
 **Before a workout**
 
@@ -377,7 +379,8 @@ Stated plainly:
   the dial, and every button. They come back when he raises his wrist.
 - **More stays on than today on the map.** Today the watch hides the
   whole row under the distance when dimmed. Here pace, steps and heart
-  rate stay, because of his three figures. His call (item 21).
+  rate stay, because of his three figures. Ruled 3 December: "Keep them
+  on" (item 21). What that costs in battery is still not measured.
 - **The first wrist-down board** (Rounds, drawn 1 December) now shows
   the zone beside the heart rate, to match these.
 - **Not measured:** battery, and wear on the screen from lines that sit
@@ -770,7 +773,7 @@ Wrist down:
 | Jump rope: the ring and the word go grey and the number dims; the header, heart rate and calories stay lit | Changed: the whole face goes to black and thin lines, and all of it stays, in grey. New there: the jump count. The rounds strip leaves. |
 | Weights: nothing changes, the lit face stays | New: a black face with the move, the weight and reps, sets and volume, heart rate and calories. The dial, the stepper, the mic and Log set are not on it. |
 | Treadmill (the metrics page): nothing changes | New: a black face, as in the table above. |
-| The map: contour lines replace the map; the route in deep pink with a ring at the start and at his place; the GPS pill hides; distance in grey with pace beside it; the row of four figures hides | Kept: lines for the map, the route, both rings, no GPS dot. Changed: the route stays tilted and in place instead of being redrawn flat, and steps, heart rate and calories stay on where today the row leaves. Climb leaves, as today. |
+| The map: contour lines replace the map; the route in deep pink with a ring at the start and at his place; the GPS pill hides; distance in grey with pace beside it; the row of four figures hides | Kept: lines for the map, the route, both rings, no GPS dot. Changed: the route stays tilted and in place instead of being redrawn flat, and steps, heart rate and calories stay on where today the row leaves. Ruled 3 December: "Keep them on" (item 21). Climb leaves, as today. |
 | The heart: a still outline. The zone chip becomes an outline | Kept still. Drawn filled grey, as on the 1 December board; the zone is plain grey text. |
 | The effort page: "42 MIN" in place of the ticking clock, hairlines for the zone bands, no figures | The Heart page wrist down is not drawn. Open. |
 | A zone change, a kilometre and a record are held back when dimmed, and a zone change replays on wrist raise | Kept. Nothing to draw. |
@@ -855,7 +858,8 @@ Wrist down:
     page only, as today. **Ruled 3 December: "Yes, add it".** It is on
     the six paused faces.
 21. Wrist down on the treadmill and the map: pace, steps and heart rate
-    stay on, as drawn, or barer, as today.
+    stay on, as drawn, or barer, as today. **Ruled 3 December: "Keep them
+    on".**
 22. Resume on the paused face: what gives way to it. Rounds loses Done
     until he resumes, weights' Log set goes quiet, the rope's "30 / 30"
     leaves, and on the map the near end is covered. As drawn, or another
