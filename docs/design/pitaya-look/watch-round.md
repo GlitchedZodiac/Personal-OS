@@ -194,6 +194,8 @@ between screens work there.
   add it". It is on the six paused faces as the one white button, and it
   stays on the swipe page too. Where it sits on each face, and what gives
   way to it, is under "Paused" below.
+- Asked whether to keep Resume where it is drawn on each face: "Keep as
+  drawn". What gives way to it on each face stands.
 
 **Before a workout**
 
@@ -755,7 +757,7 @@ Paused:
 | The map: "PAUSED" in grey in the header, "KM · HELD", pace as dashes | Kept: "Paused" in the header, "km held", dashes (shorter ones, so they fit at the big size). New: the map loses its colour. |
 | The effort page: "PAUSED", everything at 62%, the trace goes on, dotted | The Heart page paused is not drawn. Open. The 62% is where "faint" comes from. |
 | The metrics page and Freestyle: a "PAUSED" chip in the header | Rounds and the treadmill take the header rule. Freestyle paused is not drawn; it follows the rule. |
-| A routine (rounds, an EMOM, a circuit): nothing on the face changes, so Done still works while paused (`advanceCircuitStep` has no check for it). The engine holds the minute | New: the face says Paused and the ring goes faint. Changed on 3 December: Resume takes Done's place while paused, so a move is marked done after resuming. Open, his to confirm (item 22). Double Tap presses Done today; what it presses while paused is a build question. EMOM paused is not drawn; it follows the rule. |
+| A routine (rounds, an EMOM, a circuit): nothing on the face changes, so Done still works while paused (`advanceCircuitStep` has no check for it). The engine holds the minute | New: the face says Paused and the ring goes faint. Changed on 3 December: Resume takes Done's place while paused, so a move is marked done after resuming. Ruled 3 December: "Keep as drawn" (item 22). Double Tap presses Done today; what it presses while paused is a build question. EMOM paused is not drawn; it follows the rule. |
 | Weights, the set logger: nothing changes | New: "Paused" and the drained colour. A set can still be logged, as today. Changed on 3 December: Resume is the white button and Log set is a quiet one beside it. |
 | Pace reads nothing and calories an hour reads 0 while paused | Pace is kept as dashes. Calories an hour is on no drawn face. Open, as before. |
 | Auto-pause | The switch does nothing today (queued, see above). Not drawn. |
@@ -857,4 +859,4 @@ Wrist down:
 22. Resume on the paused face: what gives way to it. Rounds loses Done
     until he resumes, weights' Log set goes quiet, the rope's "30 / 30"
     leaves, and on the map the near end is covered. As drawn, or another
-    place for it on any of them.
+    place for it on any of them. **Ruled 3 December: "Keep as drawn".**
