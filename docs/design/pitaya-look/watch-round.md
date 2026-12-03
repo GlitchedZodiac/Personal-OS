@@ -1,12 +1,13 @@
 # Pitaya Look — the watch round
 
 **Status: started 1 December 2026. Michael picked direction B, "colour
-first", the same day. Twenty-three boards are drawn in it, including walking
+first", the same day. Twenty-six boards are drawn in it, including walking
 and hiking on the map. On 2 December he named the three figures he cares
 about most (calories, heart rate and steps) and they were put on every
 workout face, the heart became one shared piece on all of them, and jump
-rope and weights each got a face of their own, and the watch's own jump
-count went on the rope face. Nothing is built.**
+rope and weights each got a face of their own, the watch's own jump count
+went on the rope face, and the treadmill and the trail run got theirs, so
+every workout tile on Home now opens a face. Nothing is built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -129,7 +130,7 @@ frosted version back.
 - Space Grotesk for numbers and names, Inter for labels.
 - The adopted icons from [`icons/`](icons/).
 
-## Drawn in B: twenty-three boards
+## Drawn in B: twenty-six boards
 
 All at twice the size of his watch. The clocks tick in Play, and the links
 between screens work there.
@@ -176,6 +177,11 @@ between screens work there.
   boards, under "Jump rope" and "Weights" below. The watch code for both
   was read first; where each ability went is in "Where today's abilities
   went".
+- Asked whether the watch's own jump count should show while he jumps, he
+  ruled "Show it". See "The jump count on the face" below.
+- Asked whether to draw the treadmill and trail run faces next: "Yes, draw
+  them". Three boards, under "Treadmill and trail run" below, with the
+  code read first as before.
 
 **Before a workout**
 
@@ -266,6 +272,25 @@ Stated plainly, because the canvas is a picture:
 | A new best | The moment after logging a weight he has not lifted before: the number glows, a white tag reads "New best · was 42.5 kg", and Log set steps back until the tag goes. |
 | Pick the move | Opened from the move's name. "My moves" first, the chosen one outlined and ticked, then "Kettlebell". Every row is full height. |
 
+**Treadmill and trail run**
+
+| Screen | What it shows |
+|---|---|
+| Treadmill | A belt drawn in depth, moving towards him, with two soft marks landing left and right as his footfalls, and "112 steps a minute" above it. Under it the same layout as a walk: distance as the big number, the time with calories under it, then pace, steps and the heart piece. No GPS dot and no climb, because it is indoors. In Play the belt moves and the numbers run. |
+| A trail run, on the map | The same kind of map as a hike, hill country, with his run as the pink line and a white dot on it at each kilometre. The big number is his pace right now ("6:02", "/km now"), with the time and calories beside it. Then distance, climb, steps and the heart piece. In Play it runs, and the card below drops in when the fifth kilometre is done. |
+| A kilometre done | A white card under the header for about three seconds: "Km 5", the time that kilometre took ("6:04"), and "9 s faster than average" in green with the rising arrow. The watch taps the wrist, as it does today. |
+
+Stated plainly:
+
+- **The belt is an animation.** It is paced by his steps a minute and his
+  pace, which the watch already measures. It is not the machine's speed,
+  and the watch does not know the incline.
+- **Distance and pace on a treadmill are the watch's estimate** from his
+  arm swing, because there is no GPS indoors. They can differ from the
+  treadmill's own display. That is true today as well.
+- **Both keep the pages already drawn:** the heart page one swipe over,
+  and end, pause, lock. The trail run keeps the climb in 3D too.
+
 **After**
 
 | Screen | What it shows |
@@ -286,6 +311,8 @@ Stated plainly, because the canvas is a picture:
 | Heart | The heart piece at full size | A cell | A cell |
 | Jump rope, every state | The heart piece | Cell | Not on it. Steps do not apply to a rope; the jump count takes the third cell. |
 | Weights, both states | The heart piece. New on this face. | Cell. New on this face. | Not on it. Sets take the third cell. |
+| Treadmill | The heart piece | Under the time | A cell |
+| A trail run, on the map; a kilometre done | The heart piece | Under the time | A cell |
 | The summary | The average | Yes | Yes. New after a routine. |
 | Home | No | This week's total | No |
 | A routine before it starts; end, pause, lock; "Which routine was this?" | No | No | No |
@@ -319,7 +346,8 @@ heart-rate number, the moving heartbeat line, and the zone written "Z1" to
 | Face | How it sits |
 |---|---|
 | Rounds, EMOM (both states), Freestyle, jump rope, weights | A cell: heart and number on top, line and zone under. |
-| A walk, a hike, on the map | The same cell, last in the row of four. |
+| A walk, a hike, a trail run, on the map | The same cell, last in the row of four. |
+| Treadmill | The same cell, last in a row of three, a little wider. |
 | The climb in 3D | Laid flat on the one-line strip: heart, number, line, zone. |
 | Heart | The same piece at full size: the big number, the big line, "Zone 2". |
 | Wrist down | The still form: heart and number in grey. No line, no zone. |
@@ -373,7 +401,11 @@ heavier set shows the new best for about three seconds, and the Rope tile
 on Home opens the set-up. The three rope faces were checked again with
 the jump count on them: it climbs while the round runs (452, then 462 a
 few seconds on), holds at 490 through the rest, and reads 938 on the face
-with no intervals.
+with no intervals. The three treadmill and trail run boards were checked in
+Play the same day: the belt and the footfalls move, the treadmill's
+numbers run, the trail run's card drops in when the distance passes
+5.00 km and leaves about three seconds later, and the Treadmill and Trail
+run tiles on Home open their faces.
 
 **Drawn by hand, not from the icon set:** pause, stop, lock, play, the
 back arrow, plus, minus, the delete key and the down arrow beside the move.
@@ -546,18 +578,67 @@ pages (metrics, the set logger, effort, controls) and opens on the logger)
 | Wrist down | **Not drawn. Open.** |
 | — | New on the logger: the heart piece, calories and sets (his rule of 2 December). |
 
+**Treadmill** (read before drawing, from `HomeView.swift`, `MetricsPage`
+in `LiveWorkoutView.swift`, `EffortPage.swift` and `WorkoutRecorder.swift`;
+today a treadmill session starts on one tap and has three pages (metrics,
+effort, controls). It has no face of its own: its metrics page is the one
+every kind shares)
+
+| Today | In the drawing |
+|---|---|
+| One tap on the row starts it, after a 3 · 2 · 1 countdown | Kept: the Treadmill tile opens the face. The countdown is not drawn, as elsewhere. |
+| The row's small line, "indoor · distance & HR" | Not on the tile. Home's small lines are open, as before. |
+| Header "TREADMILL" and a zone chip | Kept: the name, with the treadmill icon. The zone is in the heart piece. |
+| The session clock as the biggest number | Changed: distance is the big number, as on a walk, and the clock sits beside it. His to react to. |
+| Heart rate with the beating heart, and the five-zone bar under it | Heart rate kept, in the heart piece. **The five-zone bar is not on the face.** It is on the effort page today as bands behind the chart. Open. |
+| Calories, distance, steps | Kept, all three. |
+| "PAUSED" in the header | **Not drawn. Open.** |
+| The effort page: heart rate, the ten-minute chart, calories, calories an hour, steps, steps a minute | Not redrawn. The drawn heart page stands for it, as outdoors. Steps a minute moved up to the face. **Calories an hour and the chart are on neither drawn page. Open.** |
+| End, pause, lock | Kept: the drawn board. |
+| Wrist down | **Not drawn. Open.** |
+| Pace is worked out for every kind (`paceNowSecPerKm`), but a treadmill session shows it nowhere | New on the face: pace, in a cell. |
+| — | New: the moving belt and the footfalls. An animation; see "Stated plainly" under the boards. |
+
+**Trail run** (read before drawing, from `HomeView.swift`,
+`LiveMapPage.swift`, `TrailPage.swift`, `SplitBannerOverlay` in
+`MomentOverlays.swift` and `checkSplit` in `WorkoutRecorder.swift`; today
+a trail run has the same five pages as a walk, with "RUN" in the header,
+so everything under "Outdoors: walk and hike" above holds for it too)
+
+| Today | In the drawing |
+|---|---|
+| One tap on the row starts it | Kept: the Trail run tile opens the face. |
+| The row's small line: the last run ("5.2 km · Tue"), or "GPS · HR live" | Not on the tile. Open, as before. |
+| Header "RUN" | Changed: "Trail run", the name on the tile. |
+| Distance as the big number on the map | Changed: his pace right now is the big number, and distance moves to the first cell. This is what sets a run apart from a walk. His to react to. |
+| Pace now, climb, steps, heart rate in a row | Kept: pace is the big number; climb, steps and the heart piece are cells. |
+| Calories beside the distance | Kept, under the time. |
+| No saved trail on a run (only a hike can start from one) | Kept: no dashed line and no flag. |
+| The kilometre banner: "KM 5", the time, "9 s faster than your average" in mint or "slower" in grey, for 2.2 seconds, with a tap on the wrist; not shown when the wrist is down | Kept, as a white card. "your" is dropped so the line fits at the size the watch shows. **A slower kilometre is not drawn.** A walk and a hike have the banner today too and would get the same card. |
+| Average pace, on the trail stats page | The card compares with it. **The figure itself is still on no drawn face. Open, as before.** |
+| The zone 2 card, the effort page, trail stats | As for a walk and a hike: the heart page and the climb in 3D stand for them. |
+| — | New: a white dot on the line at each kilometre. The watch records how long each kilometre took but not where it ended; the build needs the place too. |
+
+Found while reading, and not part of this round: Settings has an
+"Auto-pause" switch marked "outdoor only". It is saved
+(`WatchPrefs.autoPause`), and no code under `ios/` reads it, so an outdoor
+workout does not pause itself today. Queued in `docs/deferred-items.md`.
+
 ## Not drawn yet
 
 - The rest between rounds, and the 3 · 2 · 1 countdown.
 - The routine list behind the Routines tile.
 - **A face of its own for each kind** (his ask, 1 December: "something to
-  determine the difference"). Jump rope and weights are drawn
-  (2 December). Next: treadmill and trail run. The heart piece travels
-  across all of them.
+  determine the difference"). **Done on 2 December:** jump rope, weights,
+  the treadmill and the trail run are drawn, so every kind on Home has a
+  face. The heart piece travels across all of them.
 - Jump rope: paused, wrist down, intervals with no end set, a jump count
   past 9,999, and the face on a device with no motion sensor. Weights:
   wrist down, a three-digit weight on the wheel, and the kettlebell free
   session with his bell rack on the dial.
+- Treadmill: paused and wrist down. Trail run: a slower kilometre on the
+  card, a pace of ten minutes or more (the big number would shrink a
+  little to fit), and wrist down.
 - **The look-around map** (his ask, 1 December: "zoom out and see the map
   around me"). Proposed: tap the map and it opens full screen, the crown
   zooms, a drag moves it, one button brings it back to him. The workout
@@ -599,9 +680,15 @@ pages (metrics, the set logger, effort, controls) and opens on the logger)
     row each as today, which scrolls.
 12. Weights: is the session clock wanted on the logger, and is the metrics
     page still needed now that heart, calories and sets are on the logger?
-13. Treadmill and trail run faces next?
+13. Treadmill and trail run faces next? **Done 2 December: "Yes, draw
+    them".**
 14. Jump rope: the pad for his own count starts empty, as drawn, or
     starts from the watch's number? Recommended: empty, so the trial
     still has his count to check the watch against.
 15. Jump rope: "~" in front of the number as the mark for the watch's
     guess. His to confirm, or another mark.
+16. Trail run: his pace as the big number, as drawn, or distance as on a
+    walk.
+17. Treadmill: distance as the big number, as drawn, or the clock as
+    today. And the moving belt: wanted, or too much.
+18. Trail run: the white dot on the line at each kilometre. Keep it?
