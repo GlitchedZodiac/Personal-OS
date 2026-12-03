@@ -1,13 +1,14 @@
 # Pitaya Look — the watch round
 
 **Status: started 1 December 2026. Michael picked direction B, "colour
-first", the same day. Twenty-six boards are drawn in it, including walking
+first", the same day. Thirty-eight boards are drawn in it, including walking
 and hiking on the map. On 2 December he named the three figures he cares
 about most (calories, heart rate and steps) and they were put on every
 workout face, the heart became one shared piece on all of them, and jump
 rope and weights each got a face of their own, the watch's own jump count
 went on the rope face, and the treadmill and the trail run got theirs, so
-every workout tile on Home now opens a face. Nothing is built.**
+every workout tile on Home now opens a face. The paused and wrist-down
+states were drawn the same day. Nothing is built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -130,7 +131,7 @@ frosted version back.
 - Space Grotesk for numbers and names, Inter for labels.
 - The adopted icons from [`icons/`](icons/).
 
-## Drawn in B: twenty-six boards
+## Drawn in B: thirty-eight boards
 
 All at twice the size of his watch. The clocks tick in Play, and the links
 between screens work there.
@@ -182,6 +183,9 @@ between screens work there.
 - Asked whether to draw the treadmill and trail run faces next: "Yes, draw
   them". Three boards, under "Treadmill and trail run" below, with the
   code read first as before.
+- Asked whether to draw the paused and wrist-down states next: "Yes, draw
+  them". Twelve boards, under "Paused" and "Wrist down" below. How the
+  watch pauses and dims today was read from the code first.
 
 **Before a workout**
 
@@ -199,8 +203,8 @@ between screens work there.
 | An EMOM minute, then a walk | The minute of the EMOM, the seconds left inside the ring, the move with reps and weight, the heart piece and calories as two cells, and a two-part bar showing where he is in the whole routine: "EMOM 20" then "Walk 20". This is the mixed-part routine he asked for. |
 | EMOM, the last five seconds | The seconds become one big number counting 5 to 1, the ring turns pale coral and pulses once a second, the heart piece and calories stay where they are, and the line under the move reads "Next: Row". The watch ticks and taps the wrist each second. In Play the EMOM board reaches this after about 18 seconds. |
 | Freestyle | The clock in the ring, then the heart piece (which carries the zone), calories and steps as three cells, End, and a white mic button to say what he is doing. |
-| End, pause, lock | Reached by a swipe. Four big tiles: End, Pause, Lock, Repeat set. |
-| Wrist down | Black. A thin ring, the clock, the weight, the move and the reps, then heart rate and calories in grey. The heart does not beat here. |
+| End, pause, lock | Reached by a swipe. Four big tiles: End, Pause, Lock, Repeat set. In Play, a tap on Pause turns it into Resume; see "Paused" below. |
+| Wrist down | Black. A thin ring, the clock, the weight, the move and the reps, then heart rate with its zone and calories in grey. The heart does not beat here. |
 
 **Outdoors: walking and hiking**
 
@@ -291,6 +295,64 @@ Stated plainly:
 - **Both keep the pages already drawn:** the heart page one swipe over,
   and end, pause, lock. The trail run keeps the climb in 3D too.
 
+**Paused**
+
+| Screen | What it shows |
+|---|---|
+| Pause turns into Resume | The swipe page once paused. The colour is drained, the header reads "Paused · 12:40", Resume with a play mark is the white button, and End, Lock and Repeat set are quiet tiles. In Play, tap it to go back and forth. |
+| Rounds, paused | "Paused · 2 of 3" at the top. The ring and the clock hold and go faint, calories go faint, the move and its reps stay, the heart piece stays bright and moving, and Done is still white. |
+| Jump rope, paused | "Paused · 7 of 20". The ring holds at the seconds left and goes faint, with "Jump" and "30 / 30" under it; calories, the jump count and the rounds strip go faint; the heart piece stays bright. |
+| Weights, paused | "Paused" at the top and the colour drained. Everything else works as before, so a set can still be logged. Only calories go faint. |
+| Treadmill, paused | The belt stops, the footfalls and "steps a minute" leave, distance reads "km held", pace shows dashes, and the heart piece stays bright. |
+| A walk, paused | The map loses its colour and stops pulsing, distance reads "km held", pace shows dashes, climb and steps go faint, the heart piece stays bright, and the GPS dot stays. |
+| Trail run, paused | As the walk, with dashes as the big number and "/km held" beside them, because pace is the big number on a run. No kilometre card while paused. |
+
+Stated plainly:
+
+- **One rule on every face.** The colour drains from berry to a warm
+  grey, the top left reads "Paused" with a pause mark, and whatever has
+  stopped counting goes faint. Nothing changes place.
+- **The heart piece stays bright and keeps moving.** The watch goes on
+  reading heart rate while paused (`EffortPage.swift` keeps drawing its
+  trace then), so it is the one live thing on the face and he can watch
+  it come down.
+- **Faint is still readable.** It is white at 65%, which works out at
+  4.5 to 1 or better on the drained colour. Worked out from the colours,
+  not measured on a watch.
+- **Pause and Resume stay on the swipe page, as today.** A Resume button
+  on the paused face itself is not drawn. It would be new, and it is his
+  call (item 20).
+- **A face with rounds keeps the count in the header** ("Paused · 2 of
+  3"), so the round is not lost when the word takes its place.
+
+**Wrist down**
+
+| Screen | What it shows |
+|---|---|
+| Jump rope, wrist down | Black. The round at the top, a thin ring with the seconds left and "30 / 30" inside it, "Jump", the watch's jump count, then heart rate with its zone and calories in grey. |
+| Weights, wrist down | Black. The move, then the weight and reps that are set, between two thin lines, then "3 sets · 960 kg today", heart rate with its zone and calories. |
+| Treadmill, wrist down | Black. The belt as still thin lines, distance as the big number, the time and calories, then pace, steps and heart rate with its zone. |
+| A walk, wrist down | Black. The map as thin lines (the streets, the park) with the walk so far as a thin pink line and a ring where he is, all in the same place as with the wrist up. Then distance, the time and calories, pace, steps and heart rate. |
+| Trail run, wrist down | The same, with the hills as thin rings, a pale dot at each kilometre, pace as the big number and distance in the first place under it. |
+
+Stated plainly:
+
+- **Once a second, and nothing moves.** The heart is still, the belt is
+  still, the map does not pulse, and the moving heartbeat line leaves.
+  This is the limit the watch works to today with the wrist down.
+- **Things stay where they were,** so his eye finds them at a glance and
+  nothing jumps when he raises his wrist.
+- **Left out with the wrist down:** metres climbed, steps a minute, the
+  GPS dot, the rounds strip on the rope, the weights above and below on
+  the dial, and every button. They come back when he raises his wrist.
+- **More stays on than today on the map.** Today the watch hides the
+  whole row under the distance when dimmed. Here pace, steps and heart
+  rate stay, because of his three figures. His call (item 21).
+- **The first wrist-down board** (Rounds, drawn 1 December) now shows
+  the zone beside the heart rate, to match these.
+- **Not measured:** battery, and wear on the screen from lines that sit
+  in one place. A build question.
+
 **After**
 
 | Screen | What it shows |
@@ -335,6 +397,11 @@ What the watch does today, read from the code on 2 December:
   steps on Freestyle, the climb and the summary. His to OK, or a steps icon
   gets drawn in the same style.
 - Steps above 9,999 are written short ("12.4k") where the space is narrow.
+- **Paused and wrist down** (2 December). Paused, the heart piece stays
+  bright and calories and steps go faint where they were. Wrist down,
+  heart rate with its zone and calories are grey and still on every face
+  drawn, and steps too on the treadmill, a walk and a trail run. Rounds,
+  jump rope and weights have no steps on the face, so none wrist down.
 
 **The heart piece** (his rule, 2 December: one heart display for every
 surface and every workout)
@@ -365,7 +432,10 @@ heart-rate number, the moving heartbeat line, and the zone written "Z1" to
   from the heart-rate number and moves in time with it. It is not a trace of
   the heartbeat and must never be described as one.
 - **Wrist down.** The dimmed screen redraws once a second, so the line
-  cannot move there. The piece falls back to the still number.
+  cannot move there. The piece falls back to the still number, with the
+  zone beside it as plain grey text.
+- **Paused.** The piece is the one part of the face that stays bright and
+  moving, because heart rate is still being read.
 - **Battery.** The line now moves on every workout face. Its cost on the
   watch is not measured. The heart already beats on these faces today
   (`BeatingHeart`), so this is more drawing, not a new sensor.
@@ -405,7 +475,13 @@ with no intervals. The three treadmill and trail run boards were checked in
 Play the same day: the belt and the footfalls move, the treadmill's
 numbers run, the trail run's card drops in when the distance passes
 5.00 km and leaves about three seconds later, and the Treadmill and Trail
-run tiles on Home open their faces.
+run tiles on Home open their faces. The twelve paused and wrist-down
+boards were checked in Play the same day: each fits, the paused clocks
+and counts hold while the heartbeat line goes on moving (screenshots a
+moment apart show the line in a different place), a tap on Pause on the
+swipe page turns
+it into Resume and back, and the six faces that gained a paused state
+still run as before, with nothing reported on the browser's console.
 
 **Drawn by hand, not from the icon set:** pause, stop, lock, play, the
 back arrow, plus, minus, the delete key and the down arrow beside the move.
@@ -466,7 +542,7 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 
 | Today | In the drawing |
 |---|---|
-| End, Pause or Resume, Lock | Kept. |
+| End, Pause or Resume, Lock | Kept. Changed on 2 December: once paused, Resume is the white button and End is a quiet tile. |
 | Repeat set, in a free weights session only | Kept. Drawn on the one board; it shows only in that kind of session. |
 
 **Freestyle**
@@ -624,6 +700,41 @@ Found while reading, and not part of this round: Settings has an
 (`WatchPrefs.autoPause`), and no code under `ios/` reads it, so an outdoor
 workout does not pause itself today. Queued in `docs/deferred-items.md`.
 
+**Paused and wrist down** (read before drawing, from `ControlsPage` in
+`LiveWorkoutView.swift`, `JumpRopeViews.swift`, `SequenceViews.swift`,
+`FreestyleRunView.swift`, `SetLoggerPage.swift`, `LiveMapPage.swift`,
+`EffortPage.swift`, `MomentOverlays.swift`, `Components.swift`, and the
+pause code in `WorkoutRecorder.swift` and `AppModel.swift`)
+
+Paused:
+
+| Today | In the drawing |
+|---|---|
+| Pause and Resume on the swipe page; Resume shows a play mark and taps the wrist | Kept. Changed: once paused, Resume is the white button and End is a quiet tile. |
+| Jump rope: the ring and the number go grey and the word reads "PAUSED" in place of JUMP or REST | Changed: "Paused" moves to the header with the round ("Paused · 7 of 20"). The ring, the number and the word go faint, and the word still says which part is held. |
+| Jump rope with no intervals: a pause ends the "longest unbroken jump" | Kept. Nothing to draw. That face paused is not drawn. |
+| The map: "PAUSED" in grey in the header, "KM · HELD", pace as dashes | Kept: "Paused" in the header, "km held", dashes (shorter ones, so they fit at the big size). New: the map loses its colour. |
+| The effort page: "PAUSED", everything at 62%, the trace goes on, dotted | The Heart page paused is not drawn. Open. The 62% is where "faint" comes from. |
+| The metrics page and Freestyle: a "PAUSED" chip in the header | Rounds and the treadmill take the header rule. Freestyle paused is not drawn; it follows the rule. |
+| A routine (rounds, an EMOM, a circuit): nothing on the face changes. The engine holds the minute | New: the face says Paused and the ring goes faint. EMOM paused is not drawn; it follows the rule. |
+| Weights, the set logger: nothing changes | New: "Paused" and the drained colour. A set can still be logged, as today. |
+| Pace reads nothing and calories an hour reads 0 while paused | Pace is kept as dashes. Calories an hour is on no drawn face. Open, as before. |
+| Auto-pause | The switch does nothing today (queued, see above). Not drawn. |
+
+Wrist down:
+
+| Today | In the drawing |
+|---|---|
+| EMOM: a thin ring, the session clock in place of the countdown, the round and the bare move name; the "next" line and heart rate leave; the halfway line and the minute's flash are skipped | Drawn on 1 December as "Wrist down" (Rounds), with heart rate and calories added, and the zone on 2 December. EMOM's own wrist-down is not drawn. |
+| Jump rope: the ring and the word go grey and the number dims; the header, heart rate and calories stay lit | Changed: the whole face goes to black and thin lines, and all of it stays, in grey. New there: the jump count. The rounds strip leaves. |
+| Weights: nothing changes, the lit face stays | New: a black face with the move, the weight and reps, sets and volume, heart rate and calories. The dial, the stepper, the mic and Log set are not on it. |
+| Treadmill (the metrics page): nothing changes | New: a black face, as in the table above. |
+| The map: contour lines replace the map; the route in deep pink with a ring at the start and at his place; the GPS pill hides; distance in grey with pace beside it; the row of four figures hides | Kept: lines for the map, the route, both rings, no GPS dot. Changed: the route stays tilted and in place instead of being redrawn flat, and steps, heart rate and calories stay on where today the row leaves. Climb leaves, as today. |
+| The heart: a still outline. The zone chip becomes an outline | Kept still. Drawn filled grey, as on the 1 December board; the zone is plain grey text. |
+| The effort page: "42 MIN" in place of the ticking clock, hairlines for the zone bands, no figures | The Heart page wrist down is not drawn. Open. |
+| A zone change, a kilometre and a record are held back when dimmed, and a zone change replays on wrist raise | Kept. Nothing to draw. |
+| Freestyle: the heart-rate number goes grey, the zone chip becomes an outline, End and the mic stay | Not drawn. Open. |
+
 ## Not drawn yet
 
 - The rest between rounds, and the 3 · 2 · 1 countdown.
@@ -632,13 +743,18 @@ workout does not pause itself today. Queued in `docs/deferred-items.md`.
   determine the difference"). **Done on 2 December:** jump rope, weights,
   the treadmill and the trail run are drawn, so every kind on Home has a
   face. The heart piece travels across all of them.
-- Jump rope: paused, wrist down, intervals with no end set, a jump count
-  past 9,999, and the face on a device with no motion sensor. Weights:
-  wrist down, a three-digit weight on the wheel, and the kettlebell free
-  session with his bell rack on the dial.
-- Treadmill: paused and wrist down. Trail run: a slower kilometre on the
-  card, a pace of ten minutes or more (the big number would shrink a
-  little to fit), and wrist down.
+- Jump rope: intervals with no end set, a jump count past 9,999, and the
+  face on a device with no motion sensor. Weights: a three-digit weight
+  on the wheel, and the kettlebell free session with his bell rack on
+  the dial.
+- Trail run: a slower kilometre on the card, and a pace of ten minutes or
+  more (the big number would shrink a little to fit).
+- **Paused and wrist down** are drawn (2 December) for Rounds, jump rope,
+  weights, the treadmill, a walk and a trail run. Not drawn in those
+  states: EMOM, Freestyle, a hike, the climb in 3D, the Heart page, the
+  rope's rest and its face with no intervals, and the weights screens
+  behind the logger. They follow the rule on the drawn ones. Also not
+  drawn: paused with the wrist down.
 - **The look-around map** (his ask, 1 December: "zoom out and see the map
   around me"). Proposed: tap the map and it opens full screen, the crown
   zooms, a drag moves it, one button brings it back to him. The workout
@@ -646,7 +762,7 @@ workout does not pause itself today. Queued in `docs/deferred-items.md`.
   `interactionModes: []`) and the crown turns the workout's pages, which is
   why it needs a full-screen mode of its own. Whether the wider map loads
   with no signal is not tested. Waiting on his yes.
-- Outdoors: paused, searching and no signal; wrist down; the hike menu.
+- Outdoors: searching and no signal; the hike menu.
 - Voice: the mic, the log, the confirm cards, and making a routine by voice.
 - Save or discard, the rest of the summary, recovery, "save this track?".
 - The readiness screen.
@@ -692,3 +808,9 @@ workout does not pause itself today. Queued in `docs/deferred-items.md`.
 17. Treadmill: distance as the big number, as drawn, or the clock as
     today. And the moving belt: wanted, or too much.
 18. Trail run: the white dot on the line at each kilometre. Keep it?
+19. Paused and wrist-down states next? **Done 2 December: "Yes, draw
+    them".**
+20. Paused: a Resume button on the paused face itself, or on the swipe
+    page only, as today and as drawn.
+21. Wrist down on the treadmill and the map: pace, steps and heart rate
+    stay on, as drawn, or barer, as today.
