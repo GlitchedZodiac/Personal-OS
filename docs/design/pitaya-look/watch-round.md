@@ -1,15 +1,16 @@
 # Pitaya Look — the watch round
 
 **Status: started 1 December 2026. Michael picked direction B, "colour
-first", the same day. Thirty-eight boards are drawn in it, including walking
-and hiking on the map. On 2 December he named the three figures he cares
-about most (calories, heart rate and steps) and they were put on every
-workout face, the heart became one shared piece on all of them, and jump
-rope and weights each got a face of their own, the watch's own jump count
-went on the rope face, and the treadmill and the trail run got theirs, so
-every workout tile on Home now opens a face. The paused and wrist-down
-states were drawn the same day, and on 3 December a Resume button went
-on each paused face by his ruling. Nothing is built.**
+first", the same day. On 2 December he named the three figures he cares
+about most (calories, heart rate and steps) and they went on every workout
+face, the heart became one shared piece, and every workout tile on Home got
+a face of its own; the paused and wrist-down states were drawn, and on
+3 December a Resume button went on each paused face by his ruling. Later on
+3 December, on his word, everything else was drawn in one batch and the
+boards were joined up: 117 boards, and Play on Home walks the whole watch.
+That batch is written up in [`watch-round-rest.md`](watch-round-rest.md).
+Sixty-two new points wait for his ruling (items 23 to 84 below). Nothing is
+built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -531,12 +532,54 @@ back arrow, plus, minus, the delete key and the down arrow beside the move.
 The adopted set has none of them. They are plain shapes for now
 and need his OK, or a pass in the same style as the other 43.
 
+## Drawn on 3 December: the rest of the watch, in one batch
+
+Michael, 3 December 2026: "since we're drawing from a design - cant you just
+draw them all at once in an interactive app alongside the faces like you've
+shown?"
+
+Seventy-nine boards were added the same day, so the canvas holds 117, and
+they are joined up: press Play on Home and a workout can be walked from the
+routine list to the summary and back to Home. The full record is
+[`watch-round-rest.md`](watch-round-rest.md): the boards row by row, how to
+walk them, where every ability of today's watch went, what is new and only
+proposed, what was checked and what was not, and where Play differs from a
+watch.
+
+| Row on the canvas | What it adds |
+|---|---|
+| After: save or discard, recover, save the track | "Finished" with Save workout and Discard, the states of a save, the minute of recovery, "Save this track?" |
+| After: the summary | The summary's scroll, and what jump rope, a Freestyle, an EMOM, no signal and a streak day add to it |
+| The rest of a routine | The routine list, the weight for today, the 3 · 2 · 1 count, the rest between rounds, GO |
+| Moments | A new heart zone, halfway, 100 m climbed, "Still training?", and the proposed "You have been away" |
+| Voice | The mic's four answers on Freestyle, the voice log, the weight and meal cards from Siri, and the proposed routine by voice |
+| Settings, readiness, pairing and the watch face | Readiness, Settings with its sheets and the bell rack, Unpair, the three pairing screens, the widget in its four sizes |
+| Outdoors: the rest | The hike menu, the three GPS states, and the proposed look-around map |
+| Paused: the other faces, and Wrist down: the other faces | EMOM, Freestyle, the hike, the climb, the Heart page, the rope's rest and its face with no intervals; and paused with the wrist down |
+| Awkward cases | Past 9,999 jumps, intervals with no end, no motion sensor, a three-digit weight, the kettlebell free session, a slow kilometre |
+
+**Three boards are proposals, not today's watch:** the look-around map,
+"You have been away" and a routine by voice. Smaller new things are listed
+in the batch's page. All are queued in `docs/deferred-items.md`; none is
+built.
+
+**Checked in a browser:** all 79 boards were looked at, and the main paths
+were walked with real taps (a routine, a walk, jump rope, a Freestyle with
+voice, a hike on a saved trail, weights, the treadmill, a trail run,
+Settings, pairing). What was only seen on its own board and not walked is
+listed in the batch's page. Nothing has been on a watch.
+
+**Left out on purpose:** the 41 mm watch.
+
 ## Where today's abilities went
 
 Read from the watch code on 1 December 2026, screen by screen, after the
 nine boards were drawn. The rule: nothing the watch can do today leaves
 without Michael saying so. "Open" means the drawing does not show it yet and
-it stays in the app until he rules.
+it stays in the app until he rules. Rows that the 3 December batch changed
+say so. The screens read for that batch (voice from Siri, Settings, the bell
+rack, pairing, readiness, the widget, the hike menu, finishing) have their
+tables in [`watch-round-rest.md`](watch-round-rest.md).
 
 **Home** (today: a header, seven day ticks, one Workouts tile, three "soon"
 tiles, a Settings link; the Workouts tile opens a list of eight rows)
@@ -545,11 +588,11 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 |---|---|
 | Home → Workouts → a list, two taps to start | Merged: Home is the list, one tap. |
 | Freestyle, Jump rope, Walk, Treadmill, Hike | Kept, a tile each. |
-| Kettlebell routines and Weight Training routines, two rows | Merged into one Routines tile. The list it opens is not drawn. |
+| Kettlebell routines and Weight Training routines, two rows | Merged into one Routines tile. The list it opens is drawn (3 December): one list, a kind icon on each row. Which of the two a routine belongs to is no longer shown. |
 | Trail run | Kept, a tile (added 1 December; Home scrolls to it). |
 | Free session (free weights, with plate steps) | Kept, a tile named "Weights" (added 1 December). The name is his to confirm. |
 | Settings link | Kept, a row at the bottom of Home (added 1 December). |
-| **Readiness chip** (ready / easy / rough) and its screen: HRV, resting heart rate, sleep | **Open. Not on the drawn Home.** |
+| **Readiness chip** (ready / easy / rough) and its screen: HRV, resting heart rate, sleep | Kept (3 December): a "Ready" chip beside "Train" at the top of Home opens the readiness screen. "Recovered" is drawn; "Take it easy" and "Rough night" are the same card with other words (item 81). Where the chip sits and how it looks are his to confirm (item 1). |
 | The Workouts tile's line: "✓ 3:42pm", or "due · the routine" | Open. A routine that is due today is not shown. |
 | Seven day ticks and "3 of 5 this week" | Changed: the ring counts workouts this week. Which days is no longer shown. |
 | Each row's small line (last run's distance, last rope protocol, counts) | Open. |
@@ -561,9 +604,9 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | Today | In the drawing |
 |---|---|
 | Name, length, kind | Kept. |
-| Every step with its reps, seconds and weight | Changed: the moves are named in one line, without reps. Open. |
-| **Tap a weight to change today's weight with the crown** | **Open. The weight strip is drawn; changing a weight is not.** |
-| Start, then a 3 · 2 · 1 countdown | Start kept. The countdown is not drawn. |
+| Every step with its reps, seconds and weight | Changed: the moves are named in one line, without reps. The routine list’s row carries the recipe ("10 swing · 5 clean and press · every :60"). Open. |
+| **Tap a weight to change today's weight with the crown** | Kept (3 December): each weight on the strip is a pill that opens a weight sheet (one big number with the bell stop above and below it, "kg · crown", Done). Changed: the sheet sets one weight for a round, where today it sets one for each move (item 23). Minus and plus on the sheet are new (item 26). "set kg" for a move with no weight yet is not drawn. |
+| Start, then a 3 · 2 · 1 countdown | Kept. The countdown is drawn (3 December): "Get ready", a ring and 3 · 2 · 1, before every kind of workout. |
 | A one-line hint ("Tap Done after each move") | Not drawn. |
 | — | New: weight per round, and "Raise ready" (both need the features queued in `docs/deferred-items.md`). |
 
@@ -572,14 +615,16 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | Today | In the drawing |
 |---|---|
 | Tap-through runner: round, step, reps, move, weight, heart rate, **Done** | Kept. Done was missing from the first drawing and was added after this read. |
-| **Rest between rounds**: a ring, the seconds, what is next, **Skip** | Open. Not drawn. |
+| **Rest between rounds**: a ring, the seconds, what is next, **Skip** | Kept (3 December): the face’s own ring fills as the rest runs, with "Rest", the time, "Round 3 next" and Skip as the white button, then "GO" for 0.6 s. Changed: white where today is mint; the last three seconds pulse pale coral; the heart piece and calories stay on. The rest keeps counting while paused, as today (item 24). |
 | EMOM: the minute, the seconds, the move, heart rate | Kept. Heart rate moved from under the seconds to the heart piece (2 December). |
 | — | New: calories on the Rounds and EMOM faces (2 December). |
 | — | New: the moving heartbeat line and the zone ("Z4") on the Rounds and EMOM faces, inside the heart piece (2 December). The routine runner shows no zone today. |
 | EMOM: a "next" line under the move | Changed: "Next: Row" shows in the last five seconds only. Whether it should show all minute is open. |
 | — | New: the five-second countdown with a tick and a tap (queued in `docs/deferred-items.md`). |
 | EMOM: mark a move done early, by Double Tap only | His Series 8 has no Double Tap, so he cannot reach this today. Open. |
-| The flash at each minute, "halfway", and "Still training?" (keep going, or end) | Moments; not drawn. |
+| The flash at each minute, "halfway", and "Still training?" (keep going, or end) | Drawn (3 December). The minute’s flash is a pale coral wash on the EMOM face, seen in Play. Halfway is a white card over the top line ("Halfway", "10 down · 10 to go"), where today it is big words and a sweeping diamond (item 32). "Still training?" is a berry veil over the face with Keep going (white) and End workout. |
+| A heart zone change: a glow in the zone’s colour for 0.9 s, no words | Kept, changed (3 December): the glow is white, and the zone in the heart piece becomes a chip reading "Z4 ↑" (item 27). |
+| A hold for time, and a set "to failure" ("MAX" where the reps go) | Not drawn (item 28). |
 
 **End, pause, lock**
 
@@ -595,26 +640,26 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | End, the mic | Kept. |
 | Heart rate as the big number, in the zone's colour | Changed: the clock is the big number, heart rate is in the heart piece. The zone's colour on the number is not drawn. His to react to. |
 | The zone he is in, as a chip with the zone's name | Changed: "Z3" inside the heart piece (2 December). **The zone's name is not shown. Open.** |
-| **The log chip** ("3 logged ›") that opens what he has said, with undo | **Open. Not drawn.** |
-| The banner after speaking, with Undo | Voice; not drawn. |
-| A second page with the effort chart | Not drawn. |
-| No pause | The drawn swipe page would add Pause to Freestyle. New; his to confirm. |
+| **The log chip** ("3 logged ›") that opens what he has said, with undo | Kept (3 December), moved: inside the ring under the clock (item 50). It opens the voice log as a page with a back link, where today it is a sheet. Undo is on the card after speaking; Remove and Put back are in the log. |
+| The banner after speaking, with Undo | Kept (3 December): a white card under the header. "Listening…", "Got it…", then one of four answers: heard (with Undo), not sure ("check · new movement", with Undo), "Didn’t catch that", and "Saved · adds when online" (with Undo). Changed: an icon tells them apart, where today the colour of the text does. "Mic is off" and "Mic unavailable" are the same card with other words and are not drawn. |
+| A second page with the effort chart | Kept as a page (3 December): Freestyle, Heart, Controls. The chart itself is on no drawn page, as elsewhere, and the drawn Heart page shows steps where today’s shows average and peak heart rate for this kind (item 84). |
+| No pause | Changed (3 December): the controls page gives Freestyle End, Pause and Lock, and a paused Freestyle face is drawn with Resume. New; his to confirm (item 68). |
 | — | New: steps (2 December). The watch does not count steps in a Freestyle today. |
 
 **After**
 
 | Today | In the drawing |
 |---|---|
-| **Review first: Save workout, or Discard (with a confirm)** | **Open. The drawing shows the screen after saving.** |
+| **Review first: Save workout, or Discard (with a confirm)** | Kept (3 December): "Finished", a screen of its own, with Save workout (white) and Discard both in view, and "Discard this workout?" with Discard and Keep. Changed: today the review scrolls through every card before saving; the drawn review shows the headline figures, and the cards come after Save (item 70). |
 | "Saved" and Done | Kept. |
 | Time, calories, average heart rate | Kept. |
 | Steps, only after a walk, treadmill, run or hike, below the first screen | Changed: on the first screen (2 December). After a routine it needs the step counter on. |
-| Each figure against the last run of the same routine | Changed: one line against last week, as he asked for on the phone. Open. |
+| Each figure against the last run of the same routine | Kept, moved (3 December): below the first screen, each figure with its change, in white with a plus or minus (item 66). The first screen keeps the one line against last week. |
 | The zones bar | Kept, and it now fits its card. |
-| Streak, and the sync line (syncing, synced, queued, error) | Open. Not drawn. |
-| Rounds, weight lifted, distance, steps, the jump count and its edit, the voice card, record and progression cards, the EMOM minute-by-minute strip | Open. They sit below the first screen today; the scroll is not drawn. |
-| Recovery (heart rate falling over a minute), "save this track?" | Not drawn. |
-| — | New: "Which routine was this?" after a Freestyle. It comes after Save. |
+| Streak, and the sync line (syncing, synced, queued, error) | Kept (3 December): "syncing to Pitaya" with a spinner, "synced to Pitaya" under Done, "offline · queued to sync", a failed save as a white strip with Save shaking, and "· day 12" with three dots for the streak (dots, because the diamond is the old mark). |
+| Rounds, weight lifted, distance, steps, the jump count and its edit, the voice card, record and progression cards, the EMOM minute-by-minute strip | Kept (3 December): the summary scrolls and all of them are below the first screen. Changed: every card that exists shows, where today at most two do (item 59), and "PR" reads "New best". Not drawn: the "drop a bell" wording, "Add jump count" before any count, the summary with no data. |
+| Recovery (heart rate falling over a minute), "save this track?" | Kept (3 December). Recovery: a draining ring, the live heart, a falling line, then "−28 · in 1:00 · quick", with Skip. Save this track: up to two suggestions with how well they match, "New trail…", Skip, then "Track saved". A hike on a saved trail is not asked, as today. |
+| — | New: "Which routine was this?" after a Freestyle. It comes after Save and recovery. Because of it a Freestyle summary now waits for Done, where today it leaves by itself after 1.5 s (item 58). |
 
 **Outdoors: walk and hike** (read before drawing, from `LiveMapPage.swift`,
 `TrailPage.swift` and `BeatingHeart` in `Components.swift`; today an outdoor
@@ -626,21 +671,23 @@ workout has five pages: metrics, live map, trail stats, effort, controls)
 | The route as a glowing line, a ring at the start, a pulsing dot at his position | Kept. |
 | The saved trail as a faint dashed line | Kept, as white dashes, with a flag at the top. |
 | Black fades at the top and bottom of the map | Changed: berry. |
-| Header: the kind, or "PAUSED"; a GPS pill reading GPS, SEARCHING or NO GPS | Kind and GPS dot kept. **The paused, searching and no-signal states are not drawn. Open.** |
+| Header: the kind, or "PAUSED"; a GPS pill reading GPS, SEARCHING or NO GPS | Kept, and all drawn: paused (2 December), "Searching" (no fix yet, and lost on the way) and "No GPS" (3 December). The map stays up in each. There is no weak-signal state today and none is drawn (item 38). |
 | Distance as the big number | Kept. |
 | Calories beside the distance | Kept, under the time (2 December). Also on the heart page. |
 | Four figures in a row: pace now, climb, steps, heart rate | Kept: all four, on both faces (2 December). |
-| The climb figure flashes at every 100 m gained | A moment; not drawn. |
-| Wrist down or offline: contour lines, the route, distance and pace | **Not drawn. Open.** |
+| The climb figure flashes at every 100 m gained | Kept (3 December): the number turns pale coral with a small pop, drawn at about half a second so it can be seen. |
+| Wrist down or offline: contour lines, the route, distance and pace | Drawn: the walk and the trail run on 2 December, the hike and the climb in 3D on 3 December. |
 | Trail stats page: a small box with three contour lines and the live track, and "ACQUIRING" before the first fix | Changed: the 3D climb replaces the box. The acquiring state is not drawn. Open. |
 | Trail stats: distance and climb as the two big numbers | Climb is the big number on the 3D page; distance is on the map face. |
 | Trail stats: **average pace** | **Open. The drawn faces show one pace and do not say whether it is now or average.** |
 | Trail stats: heart rate, calories, steps | Kept: one line under the 3D climb (2 December). Also on the map face and the heart page. |
 | Trail stats: the zone 2 card ("1:24 in zone 2 · 63% of the hike") | Kept, on the heart page. |
 | Trail stats header: a zone chip | Kept: the zone is in the heart piece on the map face and the climb (2 December). Also on the heart page. |
-| The heart beats at his heart rate, glows from zone 3, changes colour in zone 5, and freezes when the screen dims | Beating kept. The zone states and the dimmed state are not drawn. Open. |
+| The heart beats at his heart rate, glows from zone 3, changes colour in zone 5, and freezes when the screen dims | Beating kept, and still with the wrist down (drawn). The glow from zone 3 and the colour change in zone 5 are not drawn. Open. |
 | The metrics page and the effort page | Not redrawn; they stay as they are. Whether the heart page replaces the effort page is his call. |
-| A smaller layout for 41 mm | Not drawn. |
+| A smaller layout for 41 mm | Not drawn. Left out of the 3 December batch on purpose. |
+| Hike opens a menu: an open hike, or one of his saved trails | Kept (3 December): "Open hike" as the white button, then the saved trails; "no saved trails yet" is drawn too. A saved trail skips "Save this track?" at the end, as today. |
+| The map cannot be touched: no pan, no zoom, no tap | Changed, a proposal (3 December): a tap on the walk’s map opens "look around" (items 6 and 36). The face itself still does not pan or zoom. |
 | — | New: the time on the map face; the heartbeat line; height now; "to the top" and "to go" with a saved trail; the 3D climb. All queued. |
 
 **Jump rope** (read before drawing, from `JumpRopeViews.swift`,
@@ -656,23 +703,24 @@ effort, controls)
 | The line "20:00 total · 10:00 jumping" | Kept, between − and +. |
 | "WORK" as the name of the jumping time | Changed: "jump", the word the face uses. His to confirm. |
 | The set-up is remembered between sessions | Kept. Nothing to draw. |
-| Start, then a 3 · 2 · 1 countdown | Start kept. The countdown is not drawn, as on a routine. |
+| Start, then a 3 · 2 · 1 countdown | Kept. The countdown is drawn (3 December). |
 | Face header: "ROPE · 30/30" and a zone chip | Changed: the header carries the round, "30 / 30" is under the word, and the zone is in the heart piece. |
 | JUMP or REST as a word, pink for work and mint for rest | The word is kept. Changed: instead of two colours the whole face goes darker at rest and the ring goes soft. There is no mint in this direction. His to react to. |
-| The round, "7 / 20", or "round 7" when there is no end | Kept in the header for a set number of rounds. **With no end set it is not drawn. Open.** |
-| The seconds left as the big number | Kept, inside the ring. |
+| The round, "7 / 20", or "round 7" when there is no end | Kept. With no end set (3 December) the header reads "Round 7" with no "of", the line reads "30 / 30 until you end it", and the strip of rounds leaves. |
+| The seconds left as the big number | Kept, inside the ring. Changed: minutes and seconds ("0:30", "1:30"), where today it is seconds only (":30", ":90"). Item 43. |
 | A bar that fills through the round or the rest | Kept, as the ring. |
 | — | New: the strip of rounds, one mark each. |
 | Heart rate and calories | Kept: the heart piece and a calories cell. |
 | A tap on the wrist at 3, 2 and 1 before the rope starts again | Kept. New with it: the ring pulses and the line reads "Jump in 3". |
-| Each round is marked in Apple Health, and the session ends itself after the last round | Kept. Nothing to draw. |
+| Each round is marked in Apple Health, and the session ends itself after the last round | Kept. In Play the face goes on to "Finished" by itself when the rounds run out. |
 | Continuous: "JUMPING" and the time the rope has turned | Kept. The ring there sweeps once a minute, as decoration. |
-| PAUSED, in grey | **Not drawn. Open.** |
-| Wrist down: the same face, greyed | **Not drawn. Open.** |
-| The effort page; end, pause, lock | Not redrawn. The drawn "end, pause, lock" board stands for the third page. |
+| PAUSED, in grey | Drawn: paused in a round (2 December), in a rest and with no intervals (3 December). See "Paused and wrist down". |
+| Wrist down: the same face, greyed | Drawn: a round (2 December), a rest and no intervals (3 December). |
+| The effort page; end, pause, lock | The Heart page and the controls page stand for them (3 December: Rope, Heart, Controls). Today’s effort page shows average and peak heart rate for this kind; the drawn Heart page does not (item 84). |
 | **The watch's own jump count**, from wrist motion, on trial: sent to the phone beside his count and never shown on the watch | **Changed, his ruling of 2 December ("Show it"):** on the face while he jumps, in a third cell, marked "~" as the watch's guess. Still on trial, still kept apart from his own count, still never used for a record. See "The jump count on the face". |
+| — | Drawn 3 December: past 9,999 jumps the count reads "~10.1k" (item 41); with no motion sensor the cell is left out with no message, as today (item 45). |
 | After: "Add jump count" on the summary opens a keypad whose keys are 31 points tall | Kept, with keys at the 38-point floor. The save key lights only when there is a number, and five digits is the most, both as today. |
-| After: the rope card (jump time, jumps), rounds as the fourth figure, the rope records | Not drawn. They are in the summary's scroll, which is open. |
+| After: the rope card (jump time, jumps), rounds as the fourth figure, the rope records | Kept (3 December), on the summary after jump rope: jump time, jumps, "Change jump count" (which opens the pad), rounds, the rope record. "Add jump count" before any count is not drawn. |
 
 **Weights** (read before drawing, from `SetLoggerPage.swift`,
 `LiveWorkoutView.swift` and `logSet` in `AppModel.swift`; today a free
@@ -684,17 +732,17 @@ pages (metrics, the set logger, effort, controls) and opens on the logger)
 | The move's name as a chip that opens the picker | Kept, as a full-width row so long names fit. |
 | The picker: My moves, Kettlebell, More, with the chosen one ticked | Kept. "More" is below the fold on the board. Rows are at the 38-point floor; today they are under it. |
 | The mic, to say the set | Kept, beside the move. |
-| The chip that opens what he has said, and the flash of what was heard | Voice; not drawn. Open. |
+| The chip that opens what he has said, and the flash of what was heard | Voice. The card and the log are drawn for Freestyle (3 December) and are the same pieces here; no weights board shows them (item 47). |
 | The weight, turned with the crown, with a click at each stop | Kept. Changed: drawn as a wheel with the weights either side showing. The label "KG · CROWN" is gone; the wheel and "kg" stand for it. Whether that still says "turn the crown" is his to judge. |
-| Plate steps of 2.5 kg up to 200 kg in a weights session; his bell rack in a kettlebell free session | Kept. The board shows plate steps. A weight such as "102.5" is wider than the one drawn and would shrink a little to fit. Not drawn. |
+| Plate steps of 2.5 kg up to 200 kg in a weights session; his bell rack in a kettlebell free session | Kept. Drawn on 3 December: a three-digit weight ("197.5"; from 100 kg the number steps down to 42 px) and the kettlebell free session with his bells on the wheel. That session has no way in today except the "Log a Set" shortcut, and none is drawn (item 44). |
 | Reps with − and +, from 1 to 99 | Kept. |
 | Log set, the main button | Kept, the one white button. |
 | The line under the button: "4 kg shy of your best", "set 4 · 3,120 kg today", "new best — 32 kg" | Kept, the same three states, moved up under the dial. |
 | A new best: a banner "PR · Swing 32 kg — was 28" that slides up for 2.6 seconds with sparks and a tap on the wrist; Log set steps back while it shows; a tap dismisses it | Kept as a white tag in the line's place, "New best · was 42.5 kg", with the number glowing and Log set stepping back. The move's name and the sparks are not on it, and "PR" is written "New best". His to react to. |
 | The metrics page: the session clock, heart rate, the zone bar, calories, sets | Heart rate, the zone, calories and sets are now on the logger. **The session clock and the zone bar are not.** The metrics page is not redrawn and stays as it is. Whether it is still needed is his call, item 12 below. |
 | "KB SESSION" as the header, also in a weights session | Changed: "Weights", with the dumbbell. |
-| The effort page; end, pause, lock, repeat set | Not redrawn. Repeat set is on the drawn controls board. |
-| Wrist down | **Not drawn. Open.** |
+| The effort page; end, pause, lock, repeat set | The Heart page and the controls page stand for them (Weights, Heart, Controls). Repeat set shows on the controls page in a weights session only. |
+| Wrist down | Drawn on 2 December. See "Paused and wrist down". |
 | — | New on the logger: the heart piece, calories and sets (his rule of 2 December). |
 
 **Treadmill** (read before drawing, from `HomeView.swift`, `MetricsPage`
@@ -705,16 +753,16 @@ every kind shares)
 
 | Today | In the drawing |
 |---|---|
-| One tap on the row starts it, after a 3 · 2 · 1 countdown | Kept: the Treadmill tile opens the face. The countdown is not drawn, as elsewhere. |
+| One tap on the row starts it, after a 3 · 2 · 1 countdown | Kept: the Treadmill tile opens the face, after the count (drawn 3 December). |
 | The row's small line, "indoor · distance & HR" | Not on the tile. Home's small lines are open, as before. |
 | Header "TREADMILL" and a zone chip | Kept: the name, with the treadmill icon. The zone is in the heart piece. |
 | The session clock as the biggest number | Changed: distance is the big number, as on a walk, and the clock sits beside it. His to react to. |
 | Heart rate with the beating heart, and the five-zone bar under it | Heart rate kept, in the heart piece. **The five-zone bar is not on the face.** It is on the effort page today as bands behind the chart. Open. |
 | Calories, distance, steps | Kept, all three. |
-| "PAUSED" in the header | **Not drawn. Open.** |
+| "PAUSED" in the header | Drawn on 2 December. |
 | The effort page: heart rate, the ten-minute chart, calories, calories an hour, steps, steps a minute | Not redrawn. The drawn heart page stands for it, as outdoors. Steps a minute moved up to the face. **Calories an hour and the chart are on neither drawn page. Open.** |
 | End, pause, lock | Kept: the drawn board. |
-| Wrist down | **Not drawn. Open.** |
+| Wrist down | Drawn on 2 December. See "Paused and wrist down". |
 | Pace is worked out for every kind (`paceNowSecPerKm`), but a treadmill session shows it nowhere | New on the face: pace, in a cell. |
 | — | New: the moving belt and the footfalls. An animation; see "Stated plainly" under the boards. |
 
@@ -733,7 +781,8 @@ so everything under "Outdoors: walk and hike" above holds for it too)
 | Pace now, climb, steps, heart rate in a row | Kept: pace is the big number; climb, steps and the heart piece are cells. |
 | Calories beside the distance | Kept, under the time. |
 | No saved trail on a run (only a hike can start from one) | Kept: no dashed line and no flag. |
-| The kilometre banner: "KM 5", the time, "9 s faster than your average" in mint or "slower" in grey, for 2.2 seconds, with a tap on the wrist; not shown when the wrist is down | Kept, as a white card. "your" is dropped so the line fits at the size the watch shows. **A slower kilometre is not drawn.** A walk and a hike have the banner today too and would get the same card. |
+| The kilometre banner: "KM 5", the time, "9 s faster than your average" in mint or "slower" in grey, for 2.2 seconds, with a tap on the wrist; not shown when the wrist is down | Kept, as a white card. "your" is dropped so the line fits at the size the watch shows (item 39). A slower kilometre is drawn (3 December): grey, no arrow, "24 s slower than average". A walk and a hike have the banner today too and would get the same card. |
+| A pace of ten minutes a kilometre or more | Drawn 3 December: the big number steps down from 64 to 50 px (item 40). |
 | Average pace, on the trail stats page | The card compares with it. **The figure itself is still on no drawn face. Open, as before.** |
 | The zone 2 card, the effort page, trail stats | As for a walk and a hike: the heart page and the climb in 3D stand for them. |
 | — | New: a white dot on the line at each kilometre. The watch records how long each kilometre took but not where it ended; the build needs the place too. |
@@ -756,11 +805,13 @@ Paused:
 | Pause and Resume on the swipe page; Resume shows a play mark and taps the wrist | Kept. Changed: once paused, Resume is the white button and End is a quiet tile. |
 | No Resume on any workout face; it is one swipe away | New on 3 December, by his ruling ("Yes, add it"): a white Resume button on every paused face. The swipe page keeps its own. A stray touch can now resume; Lock still turns touch off. |
 | Jump rope: the ring and the number go grey and the word reads "PAUSED" in place of JUMP or REST | Changed: "Paused" moves to the header with the round ("Paused · 7 of 20"). The ring and the number go faint. The word still says which part is held; since 3 December it sits inside the ring under the number, and Resume takes its place under the ring. The "30 / 30" line leaves while paused. |
-| Jump rope with no intervals: a pause ends the "longest unbroken jump" | Kept. Nothing to draw. That face paused is not drawn. |
+| Jump rope with no intervals: a pause ends the "longest unbroken jump" | Kept. Nothing to draw. That face paused is drawn (3 December), and so is a pause in a rest. |
 | The map: "PAUSED" in grey in the header, "KM · HELD", pace as dashes | Kept: "Paused" in the header, "km held", dashes (shorter ones, so they fit at the big size). New: the map loses its colour. |
-| The effort page: "PAUSED", everything at 62%, the trace goes on, dotted | The Heart page paused is not drawn. Open. The 62% is where "faint" comes from. |
-| The metrics page and Freestyle: a "PAUSED" chip in the header | Rounds and the treadmill take the header rule. Freestyle paused is not drawn; it follows the rule. |
-| A routine (rounds, an EMOM, a circuit): nothing on the face changes, so Done still works while paused (`advanceCircuitStep` has no check for it). The engine holds the minute | New: the face says Paused and the ring goes faint. Changed on 3 December: Resume takes Done's place while paused, so a move is marked done after resuming. Ruled 3 December: "Keep as drawn" (item 22). Double Tap presses Done today; what it presses while paused is a build question. EMOM paused is not drawn; it follows the rule. |
+| While paused the watch keeps adding GPS distance and can still flash 100 m climbed | Not drawn: the face says the distance is held. A fault in today’s watch (item 31). |
+| The trail page: nothing reacts when paused | New (3 December): the climb in 3D paused, to the paused rule. The hike’s map paused is drawn as the walk’s. |
+| The effort page: "PAUSED", everything at 62%, the trace goes on, dotted | Changed (3 December): on the paused Heart page the heart, the number and the line stay bright and moving, the rest goes faint, and Resume joins the bottom row. Today all of it dims to 62% and the line goes dotted (item 33). |
+| The metrics page and Freestyle: a "PAUSED" chip in the header | Rounds and the treadmill take the header rule. Freestyle paused is drawn (3 December): End, a white Resume, and the mic gone quiet but still working (item 53). |
+| A routine (rounds, an EMOM, a circuit): nothing on the face changes, so Done still works while paused (`advanceCircuitStep` has no check for it). The engine holds the minute | New: the face says Paused and the ring goes faint. Changed on 3 December: Resume takes Done's place while paused, so a move is marked done after resuming. Ruled 3 December: "Keep as drawn" (item 22). Double Tap presses Done today; what it presses while paused is a build question. EMOM paused is drawn (3 December): Resume joins the bottom row. |
 | Weights, the set logger: nothing changes | New: "Paused" and the drained colour. A set can still be logged, as today. Changed on 3 December: Resume is the white button and Log set is a quiet one beside it. |
 | Pace reads nothing and calories an hour reads 0 while paused | Pace is kept as dashes. Calories an hour is on no drawn face. Open, as before. |
 | Auto-pause | The switch does nothing today (queued, see above). Not drawn. |
@@ -769,64 +820,48 @@ Wrist down:
 
 | Today | In the drawing |
 |---|---|
-| EMOM: a thin ring, the session clock in place of the countdown, the round and the bare move name; the "next" line and heart rate leave; the halfway line and the minute's flash are skipped | Drawn on 1 December as "Wrist down" (Rounds), with heart rate and calories added, and the zone on 2 December. EMOM's own wrist-down is not drawn. |
+| EMOM: a thin ring, the session clock in place of the countdown, the round and the bare move name; the "next" line and heart rate leave; the halfway line and the minute's flash are skipped | Drawn on 1 December as "Wrist down" (Rounds), with heart rate and calories added, and the zone on 2 December. EMOM's own wrist-down is drawn (3 December). Changed: the seconds left in the minute stay, where today the session clock takes their place (item 30). |
 | Jump rope: the ring and the word go grey and the number dims; the header, heart rate and calories stay lit | Changed: the whole face goes to black and thin lines, and all of it stays, in grey. New there: the jump count. The rounds strip leaves. |
 | Weights: nothing changes, the lit face stays | New: a black face with the move, the weight and reps, sets and volume, heart rate and calories. The dial, the stepper, the mic and Log set are not on it. |
 | Treadmill (the metrics page): nothing changes | New: a black face, as in the table above. |
 | The map: contour lines replace the map; the route in deep pink with a ring at the start and at his place; the GPS pill hides; distance in grey with pace beside it; the row of four figures hides | Kept: lines for the map, the route, both rings, no GPS dot. Changed: the route stays tilted and in place instead of being redrawn flat, and steps, heart rate and calories stay on where today the row leaves. Ruled 3 December: "Keep them on" (item 21). Climb leaves, as today. |
 | The heart: a still outline. The zone chip becomes an outline | Kept still. Drawn filled grey, as on the 1 December board; the zone is plain grey text. |
-| The effort page: "42 MIN" in place of the ticking clock, hairlines for the zone bands, no figures | The Heart page wrist down is not drawn. Open. |
+| The effort page: "42 MIN" in place of the ticking clock, hairlines for the zone bands, no figures | Drawn (3 December): the heart as a still outline, the number in grey, one thin still line, the zone as grey text. Changed: calories and steps stay on. "42 MIN" has no place: the drawn Heart page carries no session clock. |
 | A zone change, a kilometre and a record are held back when dimmed, and a zone change replays on wrist raise | Kept. Nothing to draw. |
-| Freestyle: the heart-rate number goes grey, the zone chip becomes an outline, End and the mic stay | Not drawn. Open. |
+| Freestyle: the heart-rate number goes grey, the zone chip becomes an outline, End and the mic stay | Changed (3 December) to the wrist-down rule: black, a thin ring with the clock and the count of what was logged, then heart, calories and steps as grey text. End and the mic leave, where today they stay. |
+| — | New (3 December): the hike and the climb in 3D with the wrist down, and Rounds paused with the wrist down (no Resume on it: a touch wakes the screen first). |
 
 ## Not drawn yet
 
-- The rest between rounds, and the 3 · 2 · 1 countdown.
-- The routine list behind the Routines tile.
-- **A face of its own for each kind** (his ask, 1 December: "something to
-  determine the difference"). **Done on 2 December:** jump rope, weights,
-  the treadmill and the trail run are drawn, so every kind on Home has a
-  face. The heart piece travels across all of them.
-- Jump rope: intervals with no end set, a jump count past 9,999, and the
-  face on a device with no motion sensor. Weights: a three-digit weight
-  on the wheel, and the kettlebell free session with his bell rack on
-  the dial.
-- Trail run: a slower kilometre on the card, and a pace of ten minutes or
-  more (the big number would shrink a little to fit).
-- **Paused and wrist down** are drawn (2 December) for Rounds, jump rope,
-  weights, the treadmill, a walk and a trail run. Not drawn in those
-  states: EMOM, Freestyle, a hike, the climb in 3D, the Heart page, the
-  rope's rest and its face with no intervals, and the weights screens
-  behind the logger. They follow the rule on the drawn ones, Resume
-  included. Also not drawn: paused with the wrist down.
-- **The look-around map** (his ask, 1 December: "zoom out and see the map
-  around me"). Proposed: tap the map and it opens full screen, the crown
-  zooms, a drag moves it, one button brings it back to him. The workout
-  keeps recording. Today the map is locked on purpose (`LiveMapPage.swift`,
-  `interactionModes: []`) and the crown turns the workout's pages, which is
-  why it needs a full-screen mode of its own. Whether the wider map loads
-  with no signal is not tested. Waiting on his yes.
-- Outdoors: searching and no signal; the hike menu.
-- Voice: the mic, the log, the confirm cards, and making a routine by voice.
-- Save or discard, the rest of the summary, recovery, "save this track?".
-- The readiness screen.
-- Settings (with the bell rack) and pairing.
-- The four complications.
-- The moments: a zone change, a split, a record, halfway, "Still training?".
-- The "you've been away" reminder.
-- The same screens at 41 mm.
+Almost everything that stood on this list was drawn on 3 December. What is
+left is in [`watch-round-rest.md`](watch-round-rest.md) under "Not drawn".
+The larger pieces:
+
+- The same screens at 41 mm (left out on purpose).
+- The Heart page for the kinds with no steps: average and peak heart rate
+  (item 84). The ten-minute effort chart and calories an hour are still on
+  no page.
+- What was heard, and the log, on the weights face (item 47).
+- A hold for time and a set "to failure" in a routine (item 28).
+- A way in to the kettlebell free session (item 44).
+- The look-around map on a hike and a trail run. It is drawn for a walk.
+- Home: each tile's small line, and the line that says a routine is due.
+- Boards that are the same card with other words: two of the three
+  readiness verdicts, four of the five pairing errors, "Mic is off".
 
 ## For Michael to rule on
 
 1. **Home.** Drawn on 1 December with all eight kinds and Settings, two in
    a row, scrolling. His to confirm: the order of the tiles, and the name
-   "Weights". The readiness check still has no way in.
+   "Weights". The readiness check has had a way in since 3 December: a
+   "Ready" chip beside "Train". Where it sits and how it looks are his.
 2. Deeper berry panels, as drawn, or the frosted white he first saw.
 3. The "soon" tiles for Spirit and Sleep: gone, as drawn?
 4. Freestyle: the clock as the big number, as drawn, or heart rate as today.
 5. Steps on the kettlebell faces (Rounds and EMOM)? Today the watch leaves
    them out on purpose. They are drawn on Freestyle and the summary.
-6. The look-around map: draw it?
+6. The look-around map: draw it? **Drawn on 3 December as a proposal**,
+   for a walk. Whether it is what he meant is item 36.
 7. Jump rope and weights faces next? **Done 2 December: he picked them.**
 8. The walk shoe as the sign for steps, or a steps icon of its own.
 9. The zone tag ("Z1" to "Z5") inside the heart piece: keep it, or drop it.
@@ -864,3 +899,204 @@ Wrist down:
     until he resumes, weights' Log set goes quiet, the rope's "30 / 30"
     leaves, and on the map the near end is covered. As drawn, or another
     place for it on any of them. **Ruled 3 December: "Keep as drawn".**
+
+**Added on 3 December with the batch: items 23 to 84.** Each carries a
+recommendation, and where one says "as drawn" a yes is all it needs. The
+ones marked **His call** are about how he trains or how it should feel:
+23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78 and 82. Four are faults in
+today's watch (31, 46, 62, 63); they are queued for the watch lane and need
+only his yes to fix.
+
+*A routine*
+
+23. **His call.** One weight for a round, or one for each move? Drawn: one
+    weight for a round, set from the routine page. Today each move has its
+    own. Recommended: by round on the watch; a weight for each move stays
+    with the routine as built in the app.
+24. Should a rest stop counting while the workout is paused? Today it runs
+    on and ends by itself, and the drawing does the same. Recommended: it
+    stops.
+25. Show the next round's weight on the rest ("Round 3 next · 24 kg")? Not
+    in today's watch and not drawn. Recommended: yes; the rest is when he
+    changes bells.
+26. Minus and plus on the weight sheet, or the crown only, as today.
+    Recommended: both.
+27. The glow at a zone change is white, with the zone named in the heart
+    piece. Today it takes the zone's colour, and two of those are pinks
+    that vanish on this background. Recommended: white.
+28. **His call.** Do his routines have a hold for time, or a set "to
+    failure"? Today a timed hold shows no timer and "MAX" stands where the
+    reps go. Neither is drawn; if he uses them they need a face.
+29. Not in today's watch and not drawn, only if he wants them: a way to
+    skip the 3 · 2 · 1, and adding time to a rest.
+
+*Paused, wrist down, moments*
+
+30. EMOM with the wrist down: the seconds left in the minute, as drawn, or
+    the total time, as today. Recommended: the seconds left.
+31. Paused outdoors, the face says "km held", but today's watch keeps
+    adding GPS distance and can still flash 100 m climbed. A fault.
+    Recommended: the watch holds both while paused.
+32. **His call.** Halfway through an EMOM is a white card over the top line
+    for two seconds, in place of today's big words across the face. Does
+    it feel right?
+33. The Heart page, paused: the heart, the number and the line stay
+    bright, where today they dim and the line goes dotted. Recommended: as
+    drawn; it is the paused rule.
+34. A hike with the wrist down: the climb figure leaves the map and lives
+    on the climb page, as on a walk. Recommended: as drawn. It fits as a
+    fourth figure if he wants it kept.
+35. On the Heart page with the wrist down the big heart is an outline, as
+    today; the small hearts on the other wrist-down faces are filled grey.
+    His eye.
+
+*Outdoors*
+
+36. **His call.** The look-around map: is a tap on the map the right way
+    in, and is this what he meant? Recommended for the watch: tap to open,
+    the crown zooms, a finger drags, "Back to me" stays, and the minus and
+    plus buttons go (they are there for Play).
+37. With location not allowed, the walk says "No GPS" and never says how to
+    fix it. Recommended: one line the first time, "Allow location on
+    iPhone". Not drawn.
+38. There is no weak-signal state: the label keeps saying GPS while the
+    line quietly stops growing. Recommended: add "Weak" later. Not drawn.
+39. The kilometre card says "24 s slower than average", without "your", so
+    it fits one line. Recommended: keep it short, as on the "faster" card.
+40. From a pace of ten minutes a kilometre the big pace number steps down
+    from 64 to 50 px. Recommended: accept; the other way is a smaller
+    clock and calories beside it.
+
+*Jump rope and weights*
+
+41. Past 9,999 jumps the count reads "~10.1k", as steps do. Recommended:
+    keep. The other way is "~10,131" in a wider cell.
+42. Past 999 calories the flame moves beside "kcal" so the number keeps
+    its size. Drawn on jump rope only. Recommended: yes, and on every face
+    with a calories cell.
+43. The rope's clock reads "0:30" and "1:30"; today's watch reads ":30" and
+    ":90". Drawn that way since 2 December and put to him now.
+    Recommended: minutes and seconds.
+44. **His call.** The kettlebell free session, with his own bells on the
+    wheel, has no way in today except a Siri shortcut. Recommended: a row
+    at the top of the routine list. Its header, "Kettlebell", is his to
+    confirm.
+45. With no motion data the jump count is left off with no word. Should
+    the set-up screen say why, in one line? Recommended: yes. For the
+    build: a refused motion permission is not checked today, so the count
+    would read "~0" all session.
+
+*Voice*
+
+46. On the weight and meal cards "Edit" does not edit, and a reading
+    confirmed with "Log it" never leaves the watch. Faults. Recommended:
+    fix both before the port; until then the honest label is "Cancel".
+47. The weights face has the same mic, card and log as Freestyle and no
+    board shows them. Recommended: one more board, "Weights, what it
+    heard".
+48. **His call.** "A routine by voice" is drawn as: say it, read it back,
+    Start. Is that what he meant, or starting a saved routine by name, or
+    naming a Freestyle afterwards? Recommended: keep this card for a
+    routine that is not saved, and let the list handle the saved ones.
+49. Not in today's watch and not drawn: a mic on Home, his words appearing
+    while he speaks, a confirm card before a spoken set is logged.
+    Recommended: none; logging at once with Undo is faster mid-set.
+50. The count of what was logged sits inside the ring under the clock;
+    today it is a chip in the header. Recommended: keep it in the ring; the
+    header has no room beside "Paused".
+51. A spoken set heavier than his best gets no mark today. Recommended:
+    add "new best" to the card later, as its own piece of work.
+52. The mic is 76 px; today's is about 108. Recommended: keep 76, so End
+    stays wide.
+53. Logging by voice while paused: drawn as possible, with the mic gone
+    quiet so Resume is the one white button. Recommended: as drawn.
+54. Tags and titles are in sentence case ("Check", "Voice log") where today
+    they are capitals. Recommended: as drawn; it matches the look.
+
+*Finishing*
+
+55. End never asks "are you sure". Recommended: keep. The next screen
+    offers Discard, and Lock covers a stray touch.
+56. A session under four minutes with nothing logged disappears with no
+    word (jump rope: under 20 seconds). Recommended: keep; it saves him
+    from junk entries.
+57. "Saved" shows the instant he taps Save, with or without signal.
+    Recommended: keep; the line under it says which ("syncing", "synced",
+    "offline · queued to sync").
+58. A Freestyle summary leaves by itself after a second and a half today.
+    With "Which routine was this?" drawn there, it waits for Done like
+    every other kind. Recommended: as drawn.
+59. Today at most two cards show on the summary (a record, then the
+    next-bell verdict, then recovery, then zones). Drawn: all that exist,
+    and he scrolls. Recommended: as drawn.
+60. Records show only after saving, so a record can no longer change when
+    the save lands. Recommended: as drawn.
+61. The recovery minute starts at End, and its screen shows only if he
+    saves inside that minute. Recommended: keep; later than that the
+    summary's card has it.
+62. Discard removes Pitaya's copy and leaves the workout in Apple Health. A
+    fault. Recommended: Discard removes both.
+63. The "next bell" verdict of one routine can show on the next routine's
+    summary. A fault. Recommended: fix.
+64. The minute-by-minute strip after an EMOM only fills in after "move
+    done early", which needs Double Tap, and its mark for a record in a
+    round can never show. Recommended: drop the mark; the strip waits on
+    the "done early" point, which is already open.
+65. After jump rope with no intervals the summary says "jump time" twice.
+    Recommended: the fourth figure becomes his longest unbroken jump.
+66. The change beside each figure is one colour, up or down. Recommended:
+    as drawn, white with a plus or a minus, no judgement.
+67. The summary's zone bar uses the look's one white ramp, where today it
+    has colours of its own. Recommended: as drawn.
+68. **His call.** Freestyle gets End, Pause and Lock, and a paused face.
+    Today it has End and nothing else. Recommended: yes.
+69. Jump rope never asks "Still training?"; a walk asks whenever his heart
+    rate stays under 95. Recommended: keep for the rope; for walks, his
+    call.
+70. **His call.** Before saving, today's watch already scrolls through
+    every card. Drawn: "Finished" shows the headline figures and the two
+    buttons, and the cards come after Save. Recommended: as drawn.
+71. The recovery card says "after the last set" after a walk too.
+    Recommended: "after you stopped" for anything that is not lifting.
+72. If saving a track fails, the watch goes back to the summary and says
+    nothing. Recommended: one line, "couldn't save the track".
+73. **His call.** "You have been away": the words ("5 days", "Here is one
+    to start with.", "Not now") are a first draft. His tone.
+
+*Settings, pairing, the watch face*
+
+74. **His call.** Two rows in Settings do nothing today: Auto-pause, and
+    kg or lb. Drawn as they are. Recommended: take both out until they
+    work.
+75. **His call.** The widget's "days" number is his food-log streak, and
+    it sits beside training numbers. Recommended: make it training days,
+    or say "food" on it.
+76. The PIN pad has no way back to the welcome screen. Recommended: add
+    one.
+77. Three of the five pairing errors are too long for one line at a
+    readable size. Recommended: shorter words ("No connection", "Server
+    hiccup, try again"). The wording is his.
+78. **His call.** On "Unpair this watch?", which button is the bright one.
+    Drawn: Keep bright, Unpair quiet. The same on "Discard this workout?",
+    drawn with Keep bright.
+79. "Start reps at → routine default" really means 10; it reads no
+    routine. Recommended: make it read the routine, or call it "10".
+80. The bell rack's bars are about 10 points wide to tap. Kept as today.
+    Recommended: the crown picks the bell and a tap anywhere on the rack
+    flips it.
+81. Colours for "Take it easy" and "Rough night": today amber and red.
+    Recommended: coral for both; the words tell them apart.
+82. **His call.** The welcome line on an unpaired watch. Today: "Your
+    training, on your wrist." The brand kit's line is "Serving God's
+    Kingdom With Mind, Body & Spirit". And on readiness, "A verdict, never
+    a coach", which explains the screen (recommended: keep).
+83. The PIN shows in clear as he types. Kept as today; say if it should
+    hide.
+
+*The Heart page*
+
+84. For kettlebell, Freestyle and jump rope today's effort page shows
+    average and peak heart rate where the other kinds show steps. The
+    drawn Heart page has steps only, and it now stands for the effort page
+    of every kind. Recommended: draw that version, with average and peak
+    in place of steps.
