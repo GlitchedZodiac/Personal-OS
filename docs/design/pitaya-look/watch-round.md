@@ -8,7 +8,8 @@ workout face, the heart became one shared piece on all of them, and jump
 rope and weights each got a face of their own, the watch's own jump count
 went on the rope face, and the treadmill and the trail run got theirs, so
 every workout tile on Home now opens a face. The paused and wrist-down
-states were drawn the same day. Nothing is built.**
+states were drawn the same day, and on 3 December a Resume button went
+on each paused face by his ruling. Nothing is built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -187,6 +188,13 @@ between screens work there.
   them". Twelve boards, under "Paused" and "Wrist down" below. How the
   watch pauses and dims today was read from the code first.
 
+**Changed on 3 December from Michael's answer**
+
+- Asked whether to put a Resume button on the paused face itself: "Yes,
+  add it". It is on the six paused faces as the one white button, and it
+  stays on the swipe page too. Where it sits on each face, and what gives
+  way to it, is under "Paused" below.
+
 **Before a workout**
 
 | Screen | What it shows |
@@ -300,18 +308,19 @@ Stated plainly:
 | Screen | What it shows |
 |---|---|
 | Pause turns into Resume | The swipe page once paused. The colour is drained, the header reads "Paused · 12:40", Resume with a play mark is the white button, and End, Lock and Repeat set are quiet tiles. In Play, tap it to go back and forth. |
-| Rounds, paused | "Paused · 2 of 3" at the top. The ring and the clock hold and go faint, calories go faint, the move and its reps stay, the heart piece stays bright and moving, and Done is still white. |
-| Jump rope, paused | "Paused · 7 of 20". The ring holds at the seconds left and goes faint, with "Jump" and "30 / 30" under it; calories, the jump count and the rounds strip go faint; the heart piece stays bright. |
-| Weights, paused | "Paused" at the top and the colour drained. Everything else works as before, so a set can still be logged. Only calories go faint. |
-| Treadmill, paused | The belt stops, the footfalls and "steps a minute" leave, distance reads "km held", pace shows dashes, and the heart piece stays bright. |
-| A walk, paused | The map loses its colour and stops pulsing, distance reads "km held", pace shows dashes, climb and steps go faint, the heart piece stays bright, and the GPS dot stays. |
-| Trail run, paused | As the walk, with dashes as the big number and "/km held" beside them, because pace is the big number on a run. No kilometre card while paused. |
+| Rounds, paused | "Paused · 2 of 3" at the top. The ring and the clock hold and go faint, calories go faint, the move and its reps stay, the heart piece stays bright and moving, and Resume is the white button where Done sits while running. |
+| Jump rope, paused | "Paused · 7 of 20". The ring holds at the seconds left and goes faint, with "Jump" inside it under the number; Resume is the white button under the ring; calories, the jump count and the rounds strip go faint; the heart piece stays bright. |
+| Weights, paused | "Paused" at the top and the colour drained. Resume is the white button at the bottom right, with Log set beside it as a quiet button, so a set can still be logged. Only calories go faint. |
+| Treadmill, paused | The belt stops, the footfalls and "steps a minute" leave, distance reads "km held", pace shows dashes, and the heart piece stays bright. Resume is the white button just above the distance, over the near end of the belt. |
+| A walk, paused | The map loses its colour and stops pulsing, distance reads "km held", pace shows dashes, climb and steps go faint, the heart piece stays bright, and the GPS dot stays. Resume is the white button just above the distance, over the near end of the map. |
+| Trail run, paused | As the walk, with dashes as the big number and "/km held" beside them, because pace is the big number on a run. No kilometre card while paused. Resume sits in the same place as on the walk. |
 
 Stated plainly:
 
 - **One rule on every face.** The colour drains from berry to a warm
   grey, the top left reads "Paused" with a pause mark, and whatever has
-  stopped counting goes faint. Nothing changes place.
+  stopped counting goes faint. Nothing changes place, except where Resume
+  needs the room (below).
 - **The heart piece stays bright and keeps moving.** The watch goes on
   reading heart rate while paused (`EffortPage.swift` keeps drawing its
   trace then), so it is the one live thing on the face and he can watch
@@ -319,9 +328,28 @@ Stated plainly:
 - **Faint is still readable.** It is white at 65%, which works out at
   4.5 to 1 or better on the drained colour. Worked out from the colours,
   not measured on a watch.
-- **Pause and Resume stay on the swipe page, as today.** A Resume button
-  on the paused face itself is not drawn. It would be new, and it is his
-  call (item 20).
+- **Resume is on the paused face** (his ruling, 3 December: "Yes, add
+  it"). It is the one white button there. Pausing stays on the swipe
+  page, and Resume stays there too. In Play a tap on it wakes the face:
+  the colour comes back and the numbers run.
+- **Where it sits, and what gives way to it.** The faces differ, so the
+  place does. Rounds: where Done is, so he resumes first and then marks
+  the move done. Jump rope: under the ring, where "Jump" and "30 / 30"
+  sit while running; "Jump" or "Rest" moves inside the ring and
+  "30 / 30" leaves until he resumes. Weights: bottom right, and Log set
+  moves left and stops being the white button, though it still works.
+  Treadmill, walk and trail run: just above the big number, over the
+  near end of the belt or the map. On the trail run that hides about the
+  first kilometre and a half of the line; his place and the latest
+  stretch stay in view.
+- **It meets the tap floor.** 76 px tall on the canvas, which is 38
+  points on the watch. On Rounds the word is drawn a little smaller
+  (30 px, not 32) to fit Done's slot.
+- **A stray touch can now resume.** Today Resume is a swipe away, which
+  also keeps a sleeve or a bent wrist from pressing it. On the face it
+  can be pressed by accident. Lock on the swipe page turns touch off
+  (`enableWaterLock`, `LiveWorkoutView.swift`) and still covers that.
+  Not tried on a watch.
 - **A face with rounds keeps the count in the header** ("Paused · 2 of
   3"), so the round is not lost when the word takes its place.
 
@@ -482,6 +510,16 @@ moment apart show the line in a different place), a tap on Pause on the
 swipe page turns
 it into Resume and back, and the six faces that gained a paused state
 still run as before, with nothing reported on the browser's console.
+On 3 December the six paused faces were checked in Play with Resume on
+them (canvas version 45): the button fits on each, and a tap on it wakes
+the face. The rope's count ran 0:16, 0:13, 0:08 and its heart rate
+climbed from 152 to 166; Rounds went from 12:40 to 12:44, Done came
+back and stepped to the next move; the treadmill's belt, the walk's map
+and the trail run's map took their colour back and their numbers ran. A
+set was logged on the weights face while it was paused. The rope's rest
+face and its face with no intervals are unchanged, and the browser's
+console reported nothing. Not tried on a watch, so how easily a stray
+touch presses Resume is not measured.
 
 **Drawn by hand, not from the icon set:** pause, stop, lock, play, the
 back arrow, plus, minus, the delete key and the down arrow beside the move.
@@ -711,13 +749,14 @@ Paused:
 | Today | In the drawing |
 |---|---|
 | Pause and Resume on the swipe page; Resume shows a play mark and taps the wrist | Kept. Changed: once paused, Resume is the white button and End is a quiet tile. |
-| Jump rope: the ring and the number go grey and the word reads "PAUSED" in place of JUMP or REST | Changed: "Paused" moves to the header with the round ("Paused · 7 of 20"). The ring, the number and the word go faint, and the word still says which part is held. |
+| No Resume on any workout face; it is one swipe away | New on 3 December, by his ruling ("Yes, add it"): a white Resume button on every paused face. The swipe page keeps its own. A stray touch can now resume; Lock still turns touch off. |
+| Jump rope: the ring and the number go grey and the word reads "PAUSED" in place of JUMP or REST | Changed: "Paused" moves to the header with the round ("Paused · 7 of 20"). The ring and the number go faint. The word still says which part is held; since 3 December it sits inside the ring under the number, and Resume takes its place under the ring. The "30 / 30" line leaves while paused. |
 | Jump rope with no intervals: a pause ends the "longest unbroken jump" | Kept. Nothing to draw. That face paused is not drawn. |
 | The map: "PAUSED" in grey in the header, "KM · HELD", pace as dashes | Kept: "Paused" in the header, "km held", dashes (shorter ones, so they fit at the big size). New: the map loses its colour. |
 | The effort page: "PAUSED", everything at 62%, the trace goes on, dotted | The Heart page paused is not drawn. Open. The 62% is where "faint" comes from. |
 | The metrics page and Freestyle: a "PAUSED" chip in the header | Rounds and the treadmill take the header rule. Freestyle paused is not drawn; it follows the rule. |
-| A routine (rounds, an EMOM, a circuit): nothing on the face changes. The engine holds the minute | New: the face says Paused and the ring goes faint. EMOM paused is not drawn; it follows the rule. |
-| Weights, the set logger: nothing changes | New: "Paused" and the drained colour. A set can still be logged, as today. |
+| A routine (rounds, an EMOM, a circuit): nothing on the face changes, so Done still works while paused (`advanceCircuitStep` has no check for it). The engine holds the minute | New: the face says Paused and the ring goes faint. Changed on 3 December: Resume takes Done's place while paused, so a move is marked done after resuming. Open, his to confirm (item 22). Double Tap presses Done today; what it presses while paused is a build question. EMOM paused is not drawn; it follows the rule. |
+| Weights, the set logger: nothing changes | New: "Paused" and the drained colour. A set can still be logged, as today. Changed on 3 December: Resume is the white button and Log set is a quiet one beside it. |
 | Pace reads nothing and calories an hour reads 0 while paused | Pace is kept as dashes. Calories an hour is on no drawn face. Open, as before. |
 | Auto-pause | The switch does nothing today (queued, see above). Not drawn. |
 
@@ -753,8 +792,8 @@ Wrist down:
   weights, the treadmill, a walk and a trail run. Not drawn in those
   states: EMOM, Freestyle, a hike, the climb in 3D, the Heart page, the
   rope's rest and its face with no intervals, and the weights screens
-  behind the logger. They follow the rule on the drawn ones. Also not
-  drawn: paused with the wrist down.
+  behind the logger. They follow the rule on the drawn ones, Resume
+  included. Also not drawn: paused with the wrist down.
 - **The look-around map** (his ask, 1 December: "zoom out and see the map
   around me"). Proposed: tap the map and it opens full screen, the crown
   zooms, a drag moves it, one button brings it back to him. The workout
@@ -811,6 +850,11 @@ Wrist down:
 19. Paused and wrist-down states next? **Done 2 December: "Yes, draw
     them".**
 20. Paused: a Resume button on the paused face itself, or on the swipe
-    page only, as today and as drawn.
+    page only, as today. **Ruled 3 December: "Yes, add it".** It is on
+    the six paused faces.
 21. Wrist down on the treadmill and the map: pace, steps and heart rate
     stay on, as drawn, or barer, as today.
+22. Resume on the paused face: what gives way to it. Rounds loses Done
+    until he resumes, weights' Log set goes quiet, the rope's "30 / 30"
+    leaves, and on the map the near end is covered. As drawn, or another
+    place for it on any of them.
