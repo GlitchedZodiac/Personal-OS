@@ -9,8 +9,10 @@ a face of its own; the paused and wrist-down states were drawn, and on
 3 December, on his word, everything else was drawn in one batch and the
 boards were joined up: 117 boards, and Play on Home walks the whole watch.
 That batch is written up in [`watch-round-rest.md`](watch-round-rest.md).
-Sixty-two new points wait for his ruling (items 23 to 84 below). Nothing is
-built.**
+Later still, on his word, "Still training?" was redrawn to ask pause or
+stop, and a card for a paused walk that starts moving again was proposed:
+119 boards. Sixty-nine new points wait for his ruling (items 23 to 91
+below). Nothing is built.**
 
 Michael, 1 December 2026: "lets work on the watch surface properly both
 features and visual upgrades so it fits the watch face properly and then
@@ -551,7 +553,7 @@ watch.
 | After: save or discard, recover, save the track | "Finished" with Save workout and Discard, the states of a save, the minute of recovery, "Save this track?" |
 | After: the summary | The summary's scroll, and what jump rope, a Freestyle, an EMOM, no signal and a streak day add to it |
 | The rest of a routine | The routine list, the weight for today, the 3 · 2 · 1 count, the rest between rounds, GO |
-| Moments | A new heart zone, halfway, 100 m climbed, "Still training?", and the proposed "You have been away" |
+| Moments | A new heart zone, halfway, 100 m climbed, "Still training?" (redrawn later the same day, over Rounds and over a walk, with the proposed "Walking again?"), and the proposed "You have been away" |
 | Voice | The mic's four answers on Freestyle, the voice log, the weight and meal cards from Siri, and the proposed routine by voice |
 | Settings, readiness, pairing and the watch face | Readiness, Settings with its sheets and the bell rack, Unpair, the three pairing screens, the widget in its four sizes |
 | Outdoors: the rest | The hike menu, the three GPS states, and the proposed look-around map |
@@ -570,6 +572,78 @@ Settings, pairing). What was only seen on its own board and not walked is
 listed in the batch's page. Nothing has been on a watch.
 
 **Left out on purpose:** the 41 mm watch.
+
+## Drawn later on 3 December: "Still training?" asks pause or stop
+
+Michael, 3 December 2026: "a final phase is an idle phase warning if I'm
+still working out with the addition that it's a 'would you like to pause or
+stop. sometimes I'm walking and I stop for 10-15 minutes or longer but then
+pick back up and idk if I should just stop and start new or pause and then
+continue"
+
+**In plain English.** The watch already has this warning: after a quiet
+spell it asks "Still training?". Until now it offered two answers, Keep
+going or End workout. It is redrawn with three: Pause, Keep going and End
+workout, and Pause is the bright button. For the walk that starts again
+after a break a second card is proposed: when a paused walk starts moving,
+the watch asks "Walking again?" and offers Resume. Two boards were added, so
+the canvas holds 119.
+
+**His question, stop or pause.** Pause. It stays one walk, with one map and
+one total, and the break is left out of the time and the pace. The steps
+and calories of the break still count towards his day in Apple Health; they
+are just not part of the workout. End, and start a new one, when the first
+walk is over or the next thing is a different kind of workout. One fault in
+today's watch gets in the way of this: GPS distance keeps adding while
+paused (item 31).
+
+**Where today's abilities went.** Read from the code before drawing:
+`AppModel.swift` (the idle nudge, lines 300 to 306 and 1839 to 1876),
+`IdleNudgeOverlay` in `Views/SequenceViews.swift`, `Views/SettingsView.swift`
+and `WatchPrefs.swift`.
+
+| Today's watch | In the drawing |
+|---|---|
+| The card comes after 5, 8 or 12 minutes with no activity (8 unless he changes it; "off" turns it off), set in Settings under "Still training?" | Kept. The Settings row and its sheet are as drawn in the batch. |
+| The watch checks every 30 seconds. Activity is a tap (Done, a logged set, the mic, a voice entry removed or put back), a new EMOM minute, a jump rope phase, or a heart rate of 95 or more | Kept for every kind that is not on foot. On foot it is put to him (item 87): no steps, where today it is the heart rate alone. |
+| One tap on the wrist when the card appears | Kept. |
+| It shows over a routine, over a free workout of any kind (walk, hike, run, treadmill, weights, the kettlebell free session) and over Freestyle | Kept. Drawn over Rounds and over a walk. The same card sits over the others. |
+| "Still training?" and "No activity for a while", under a small heart | Changed. The second line gives the time: "No activity for 8 min", and on foot "No movement for 8 min". The heart drawing went, to make room for a third button (item 91). |
+| Keep going, the bright button: closes the card and starts the quiet time again | Kept. Now the second button, and quiet (item 85). |
+| End workout, in red words: ends at once and goes to the review, with no "are you sure" | Kept. The third button, with the stop square. |
+| No Pause on the card | **New.** Pause, the bright button. The face goes to its paused look, with Resume on it. |
+| The card stays up until he answers, and the workout runs on underneath | Kept as drawn. What should happen with no answer is item 89. |
+| The quiet time keeps counting while the workout is paused, so a paused workout is asked too | Put to him (item 90): quiet while paused. |
+| Jump rope with intervals is never asked, because each phase counts as activity | Kept (item 69). |
+| Nothing notices that a paused workout has started moving again | **New, a proposal:** "Walking again?" (item 88). |
+
+**The boards**, in the Moments row:
+
+- **Still training? Pause, keep going or end.** Over Rounds. In Play, Pause
+  gives the paused Rounds face, Keep going closes the card, and End workout
+  goes to "Finished".
+- **Still training? on a walk.** The same card over the walk's map.
+- **New: walking again?** Over a paused walk: "Paused for 14 min", then
+  Resume (bright), Stay paused and End workout.
+
+**New, and only proposed:** Pause on the card, the time in its second line,
+and "Walking again?". Not drawn, and put to him: taking out the minutes
+already stood still (item 86), pausing by itself when he does not answer
+(item 89), and what a paused workout is asked (item 90). All are queued in
+`docs/deferred-items.md`. None is built.
+
+**Untested, and said so.** Whether steps or GPS speed can tell "stopped"
+from "walking slowly" well enough on the wrist. Apple's own Workout app has
+offered auto-pause for runs and rides and not for walks, which is worth
+checking before the build. Whether the watch can notice movement while a
+workout is paused without waking the screen. Whether Apple Health accepts a
+pause that starts in the past (item 86).
+
+**Checked in a browser.** All three boards were looked at and every button
+was tapped in Play: Pause then Resume, Keep going, End workout through to
+"Finished", Stay paused, and Resume. After the first look the veil over the
+face was made darker (96 %), because the face showed through the two quiet
+buttons. Nothing has been on a watch.
 
 ## Where today's abilities went
 
@@ -622,7 +696,7 @@ tiles, a Settings link; the Workouts tile opens a list of eight rows)
 | EMOM: a "next" line under the move | Changed: "Next: Row" shows in the last five seconds only. Whether it should show all minute is open. |
 | — | New: the five-second countdown with a tick and a tap (queued in `docs/deferred-items.md`). |
 | EMOM: mark a move done early, by Double Tap only | His Series 8 has no Double Tap, so he cannot reach this today. Open. |
-| The flash at each minute, "halfway", and "Still training?" (keep going, or end) | Drawn (3 December). The minute’s flash is a pale coral wash on the EMOM face, seen in Play. Halfway is a white card over the top line ("Halfway", "10 down · 10 to go"), where today it is big words and a sweeping diamond (item 32). "Still training?" is a berry veil over the face with Keep going (white) and End workout. |
+| The flash at each minute, "halfway", and "Still training?" (keep going, or end) | Drawn (3 December). The minute’s flash is a pale coral wash on the EMOM face, seen in Play. Halfway is a white card over the top line ("Halfway", "10 down · 10 to go"), where today it is big words and a sweeping diamond (item 32). "Still training?" is a berry veil over the face with Keep going (white) and End workout. Redrawn later on 3 December to ask pause or stop: Pause (white), Keep going and End workout (items 85 to 91). |
 | A heart zone change: a glow in the zone’s colour for 0.9 s, no words | Kept, changed (3 December): the glow is white, and the zone in the heart piece becomes a chip reading "Z4 ↑" (item 27). |
 | A hold for time, and a set "to failure" ("MAX" where the reps go) | Not drawn (item 28). |
 
@@ -1052,7 +1126,7 @@ only his yes to fix.
     Today it has End and nothing else. Recommended: yes.
 69. Jump rope never asks "Still training?"; a walk asks whenever his heart
     rate stays under 95. Recommended: keep for the rope; for walks, his
-    call.
+    call (now item 87).
 70. **His call.** Before saving, today's watch already scrolls through
     every card. Drawn: "Finished" shows the headline figures and the two
     buttons, and the cards come after Save. Recommended: as drawn.
@@ -1100,3 +1174,39 @@ only his yes to fix.
     drawn Heart page has steps only, and it now stands for the effort page
     of every kind. Recommended: draw that version, with average and peak
     in place of steps.
+
+*"Still training?" (added later on 3 December; his calls are 85, 86, 88
+and 89)*
+
+85. **His call.** Which button is the bright one on "Still training?".
+    Drawn: Pause. Today: Keep going. Recommended: Pause. It loses nothing,
+    and Resume is one tap away.
+86. **His call.** Should Pause, taken from this card, also take out the
+    minutes he had already stood still, so the walk's time and pace stop
+    at the moment he stopped? Recommended: yes. Untested: whether Apple
+    Health accepts a pause that starts in the past. If it does not,
+    Pitaya's own record can still leave the minutes out.
+87. On foot (walk, hike, trail run, treadmill), what counts as stopped.
+    Today: no taps and a heart rate under 95 for the quiet time, so a slow
+    walk is asked while he is still walking, and standing with a high
+    heart rate is not noticed. Recommended: on foot, stopped means no
+    steps; every other kind as today. This settles the walk half of
+    item 69.
+88. **His call.** "Walking again?" on a paused walk, a proposal: wanted?
+    Recommended: yes, on foot only, with a tap on the wrist, asked once
+    for each pause. The watch never resumes by itself.
+89. **His call.** If he does not answer "Still training?": today the card
+    stays up and the workout runs on. Recommended: on foot, the watch
+    pauses by itself after two more minutes, from the moment he stopped,
+    which is what the Auto-pause switch in Settings promises and does not
+    do (item 74). Every other kind stays as today.
+90. A paused workout should not be asked "Still training?"; today its
+    quiet time runs on through a pause. Recommended: quiet while paused,
+    and after a long pause (30 minutes) one card, "Still paused", with
+    Resume and End workout, so a forgotten pause does not sit all day.
+    Not drawn.
+91. The words. The title stays "Still training?" on a walk too, as today.
+    The second line now gives the time ("No activity for 8 min", "No
+    movement for 8 min") where today it says "No activity for a while".
+    The heart drawing above the title went, to fit the third button. His
+    to confirm.

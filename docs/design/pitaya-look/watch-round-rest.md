@@ -5,6 +5,11 @@ watch canvas now holds 117 boards (38 before, 79 new) and they are joined
 up: press Play on Home and the whole watch can be used. Nothing is built.
 Sixty-two points wait for his ruling.**
 
+**Added later the same day:** "Still training?" was redrawn to ask pause or
+stop, on his word, and two boards joined the Moments row (119 in all). That
+is written up in [`watch-round.md`](watch-round.md) under "Drawn later on
+3 December", with seven more points for him (items 85 to 91).
+
 Michael, 3 December 2026: "since we're drawing from a design - cant you just
 draw them all at once in an interactive app alongside the faces like you've
 shown?"
@@ -76,7 +81,7 @@ stand beside the board they belong to and are not part of the walk.
 | After: save or discard, recover, save the track | **Tap End → finished: save or discard** ▶ · **Finished, saving** · **Finished, the save failed** · **Tap Discard → are you sure?** · **After Save → the minute of recovery** ▶ · **Recovery, the result** · **After a walk, run or hike → save this track?** ▶ · **Save this track, new ground** · **Track saved** |
 | After: the summary | The summary ▶ · **The summary, scrolled: against the last run** · **The summary, scrolled: what comes next, recovery** · **The summary, the end of it** · **The summary after jump rope** · **The summary after a Freestyle** · **The summary after an EMOM: the minutes** · **The summary, saved with no signal** · **The summary on a streak day** · After a Freestyle → which routine was this? ▶ |
 | The rest of a routine | **Tap Routines → the list** ▶ · **The routine list, empty** · **Tap a weight → set it for today** ▶ · **Tap Start → the count before every workout** ▶ · **Rounds, the rest between rounds** ▶ · **Rounds, go** |
-| Moments | **Rounds, your heart crosses into a new zone** · **EMOM, halfway** · **A hike, another 100 m climbed** · **Still training?** ▶ · **New: you have been away** ▶ |
+| Moments | **Rounds, your heart crosses into a new zone** · **EMOM, halfway** · **A hike, another 100 m climbed** · **Still training? Pause, keep going or end** ▶ · **Still training? on a walk** ▶ · **New: walking again?** ▶ · **New: you have been away** ▶ |
 | Voice | **Tap the mic → listening** ▶ · **Freestyle, what it heard** ▶ · **Freestyle, heard but not sure** ▶ · **Freestyle, nothing it could use** ▶ · **Freestyle, no signal** ▶ · **Tap the log → the voice log** ▶ · **The voice log, nothing yet** · **Said to Siri → a weight** ▶ · **Said to Siri → a meal** ▶ · **New: a routine by voice** ▶ |
 | Settings, readiness, pairing and the watch face | **Tap Ready → this morning’s verdict** ▶ · **Tap Settings → the list** ▶ · **Settings, scrolled down** · **Tap a setting → pick one** ▶ · **Tap Rest fallback → the dial** ▶ · **Tap Bells → your rack** ▶ · **Tap Unpair → are you sure?** ▶ · **A watch that is not paired** ▶ · **Tap Pair → your PIN** ▶ · **The PIN, wrong** · **Paired** ▶ · **On the watch face: one widget, four sizes** · **On the watch face, after training** |
 | Outdoors: the rest | **Tap Hike → open hike or a saved trail** ▶ · **Tap Hike → no saved trails yet** · **A walk, looking for GPS** · **A walk, GPS lost on the way** · **A walk, location not allowed** · **New: tap the map → look around** ▶ |
@@ -198,7 +203,7 @@ said "Open" or "Not drawn" for something this batch drew are updated there.
 | Zone change: a glow in the zone's colour, up from the bottom or down from the top, 0.9 s, no text | yes | changed | Same motion and timing, white. See item 27. |
 | Zone change on the Effort page: the chip swells and reads "THRESHOLD ↑" | Effort page only | merged | The heart piece's zone becomes a white chip reading "Z4 ↑" for the same 0.9 s, on the face itself. |
 | Zone change rules: five readings, not in the first minute, 20 s apart, never while paused | yes | kept | Not a drawing matter. Play never fires it while paused. |
-| "Still training?": veil, heart, two lines, Keep going, End workout | 90 % black veil; End workout in red text | kept, restyled | Deep berry veil. Keep going is the white button. End workout is a quiet tile with the stop square and white text (red on berry is not legible). It ends at once, no confirm, as today. |
+| "Still training?": veil, heart, two lines, Keep going, End workout | 90 % black veil; End workout in red text | kept, restyled | Deep berry veil. Keep going is the white button. End workout is a quiet tile with the stop square and white text (red on berry is not legible). It ends at once, no confirm, as today. Redrawn later on 3 December: Pause is the white button, Keep going and End workout are quiet, and the heart went. |
 | "Still training?" timing and what counts as activity | Settings: 5 / 8 / 12 min / off | kept | Not a drawing matter. It also appears over free workouts and Freestyle; drawn once, over Rounds. |
 | Double Tap on Done and Skip, the pinch glyph, the first-run coach | yes | already ruled out for his Series 8 | Nothing drawn. |
 
@@ -465,7 +470,8 @@ rulings.
 - "KG · CROWN" -> "kg · crown".
 - The weight sheet's title: the exercise name -> "Round 3" (or "Every minute").
 - The preview's moves line is reordered to "Goblet squat · Clean and press · Row · Halo · Swing" (it began with Swing), so the preview, the list's recipe and the Rounds face agree on the first move. The Rounds face itself is unchanged.
-- "Still training?", "No activity for a while", "Keep going", "End workout", "Skip", "Done", "GO": unchanged.
+- "Still training?", "Keep going", "End workout", "Skip", "Done", "GO": unchanged.
+- "No activity for a while" → "No activity for 8 min", and on foot "No movement for 8 min" (changed later on 3 December, with the pause-or-stop redraw).
 
 **Paused, wrist down and moments: EMOM, the hike, the climb in 3D, the Heart page**
 
@@ -626,7 +632,7 @@ are queued for the watch lane in `docs/deferred-items.md` under 3 December
 - Seen on their own boards, not walked as part of a flow: an EMOM routine
   started from the list; changing a weight and then running the routine;
   the look-around map opened from a walk; Discard → "Discard this
-  workout?" → Home; the failed save; "Still training?"; "You have been
+  workout?" → Home; the failed save; "You have been
   away" → Start; jump rope running until its plan ends by itself; pausing
   jump rope and Weights from the controls page; the jump-count pad opened
   from the rope summary.
@@ -658,7 +664,7 @@ The canvas says the main ones on a note beside Home. In full:
 - **The rest keeps counting while paused**, as on today's watch (item 24).
 - **Voice is acted.** The mic answers in a fixed order, a set heard is
   made up, and nothing is sent anywhere.
-- **"Still training?"** shows only on its own board. On the watch it comes
+- **"Still training?"** and "Walking again?" show only on their own boards. On the watch it comes
   after the quiet time set in Settings.
 
 ## Not drawn

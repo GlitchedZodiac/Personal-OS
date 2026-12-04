@@ -2,7 +2,7 @@
 
 **Status: the look is approved (1 December 2026) and the icon set is adopted. Next, in Michael's order: the watch (features and look), then the app in one sweep. Nothing is built from any of it yet.**
 
-**The watch round has its own page: [`watch-round.md`](watch-round.md).** Since 3 December the whole watch is drawn and can be walked on the canvas (117 boards); that batch is in [`watch-round-rest.md`](watch-round-rest.md). It waits on his rulings.
+**The watch round has its own page: [`watch-round.md`](watch-round.md).** Since 3 December the whole watch is drawn and can be walked on the canvas (119 boards); that batch is in [`watch-round-rest.md`](watch-round-rest.md). It waits on his rulings.
 
 ## Where the look stands — 1 December 2026
 
