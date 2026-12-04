@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { demoText } from "@/lib/demo-client";
 import { cn } from "@/lib/utils";
+import { MemberWaitingRoom, type MemberInfo } from "@/components/member-waiting-room";
 
 interface PinGateProps {
   children: React.ReactNode;
@@ -53,6 +54,12 @@ export function PinGate({ children }: PinGateProps) {
   /** he got in without a server to check the PIN — say so rather than pretend */
   const [offlineEntry, setOfflineEntry] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  /** accounts (2026-12): sign in with email + password instead of the PIN */
+  const [mode, setMode] = useState<"pin" | "email">("pin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  /** a signed-in member: their own space isn't open yet, so they get the waiting room */
+  const [member, setMember] = useState<MemberInfo | null>(null);
 
   useEffect(() => {
     // 2026-08-29 (speed round): every navigation into the tabs serialized an
@@ -92,6 +99,11 @@ export function PinGate({ children }: PinGateProps) {
     try {
       const res = await fetch("/api/auth");
       if (res.ok) {
+        const body = await res.json().catch(() => ({}));
+        if (body?.user?.role === "member") {
+          setMember(body.user);
+          return;
+        }
         setIsAuthenticated(true);
         rememberGrant();
       } else if (res.status === 503) {
@@ -167,6 +179,42 @@ export function PinGate({ children }: PinGateProps) {
     }
   };
 
+  const handleEmailSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(typeof body.error === "string" ? body.error : "Sign-in failed. Try again.");
+        setPassword("");
+        return;
+      }
+      setPassword("");
+      if (body.role === "member") {
+        const me = await fetch("/api/auth").then((r) => r.json()).catch(() => ({}));
+        setMember(me?.user ?? { displayName: "", email, role: "member" });
+        return;
+      }
+      setSuccess(true);
+      rememberGrant();
+      setTimeout(() => setIsAuthenticated(true), 400);
+    } catch {
+      setError(
+        typeof navigator !== "undefined" && navigator.onLine === false
+          ? "No connection. Sign-in is checked on the server."
+          : "Something went wrong",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const handlePinChange = (value: string) => {
     const cleaned = value.replace(/\D/g, "").slice(0, 8);
     setPin(cleaned);
@@ -180,6 +228,10 @@ export function PinGate({ children }: PinGateProps) {
         <p className="text-xs text-muted-foreground">{demoText("Loading...", "Cargando...")}</p>
       </div>
     );
+  }
+
+  if (member) {
+    return <MemberWaitingRoom member={member} onSignedOut={() => setMember(null)} />;
   }
 
   if (isAuthenticated) {
@@ -220,6 +272,56 @@ export function PinGate({ children }: PinGateProps) {
           </p>
         </CardHeader>
         <CardContent>
+          {mode === "email" ? (
+            <form onSubmit={handleEmailSubmit} className="space-y-3">
+              <input
+                type="email"
+                autoComplete="username"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setError("");
+                }}
+                className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:border-primary"
+                autoFocus
+                required
+              />
+              <input
+                type="password"
+                autoComplete="current-password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError("");
+                }}
+                className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:border-primary"
+                required
+              />
+              {error && <p className="text-center text-xs font-medium text-destructive">{error}</p>}
+              <Button
+                type="submit"
+                className="h-11 w-full rounded-xl font-medium"
+                disabled={isSubmitting || !email || !password}
+              >
+                {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign in"}
+              </Button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("pin");
+                  setError("");
+                }}
+                className="w-full py-1 text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Use the PIN instead
+              </button>
+              <p className="text-center text-[10.5px] leading-snug text-muted-foreground">
+                Forgot your password? Ask the person who invited you for a reset link.
+              </p>
+            </form>
+          ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="flex justify-center gap-3 py-2">
               {[0, 1, 2, 3].map((index) => (
@@ -272,7 +374,20 @@ export function PinGate({ children }: PinGateProps) {
                 Set <code>APP_PIN</code> in your environment to re-enable login.
               </p>
             )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setMode("email");
+                setError("");
+                setPin("");
+              }}
+              className="w-full py-1 text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Sign in with email
+            </button>
           </form>
+          )}
         </CardContent>
       </Card>
     </div>

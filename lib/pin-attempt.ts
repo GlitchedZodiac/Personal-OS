@@ -19,6 +19,7 @@ const DOOR_LABEL: Record<string, string> = {
   "auth-login": "the web login",
   "auth-update-pin": "the PIN change",
   "mobile-pair": "device pairing",
+  "auth-email": "the email login",
 };
 
 export async function alertPinLockout(

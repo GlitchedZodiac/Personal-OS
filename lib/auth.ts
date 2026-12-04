@@ -96,53 +96,87 @@ function getCookieSecret() {
   return crypto.createHash("sha256").update(`${baseSecret}:personal-os:auth-cookie`).digest("hex");
 }
 
-export function createAuthToken() {
+// ── Who the cookie belongs to (multi-user phase 2b, 2026-12) ───────────────
+// The cookie now names a person: `uid` (users.id), `r` (role) and `v` (the
+// user's sessionVersion when it was signed). A cookie signed before accounts
+// existed carries none of these and is read as the owner, so nobody is
+// signed out by the change. This file stays free of the database (proxy.ts
+// imports it): the proxy trusts the signature and the role; revocation by
+// sessionVersion and disabledAt is checked in lib/accounts.ts sessionUser().
+
+export type AuthRole = "owner" | "member";
+
+export interface AuthIdentity {
+  /** users.id; null on a cookie signed before accounts existed (the owner). */
+  uid: string | null;
+  role: AuthRole;
+  /** users.sessionVersion when the cookie was signed. */
+  v: number;
+}
+
+export function createAuthToken(identity?: { uid: string; role: AuthRole; v: number }) {
   const secret = getCookieSecret();
   if (!secret) return "";
 
   const now = Math.floor(Date.now() / 1000);
-  const payload = {
+  const payload: Record<string, unknown> = {
     sub: "personal-os",
     iat: now,
     exp: now + AUTH_TOKEN_MAX_AGE_SECONDS,
   };
+  if (identity) {
+    payload.uid = identity.uid;
+    payload.r = identity.role;
+    payload.v = identity.v;
+  }
   const encodedPayload = base64UrlEncode(JSON.stringify(payload));
   const signature = signToken(encodedPayload, secret);
   return `${encodedPayload}.${signature}`;
 }
 
-export function verifyAuthToken(token: string | undefined) {
-  if (!token) return false;
+/** The identity in a valid, unexpired sign-in cookie; null otherwise. */
+export function readAuthToken(token: string | undefined): AuthIdentity | null {
+  if (!token) return null;
 
   const secret = getCookieSecret();
-  if (!secret) return false;
+  if (!secret) return null;
 
   const [encodedPayload, signature] = token.split(".");
-  if (!encodedPayload || !signature) return false;
+  if (!encodedPayload || !signature) return null;
 
   const expectedSignature = signToken(encodedPayload, secret);
   if (
     Buffer.byteLength(signature) !== Buffer.byteLength(expectedSignature) ||
     !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))
   ) {
-    return false;
+    return null;
   }
 
   try {
     const payload = JSON.parse(base64UrlDecode(encodedPayload)) as {
       sub?: string;
       exp?: number;
+      uid?: unknown;
+      r?: unknown;
+      v?: unknown;
     };
-    if (payload.sub !== "personal-os") return false;
-    if (!payload.exp || payload.exp < Math.floor(Date.now() / 1000)) return false;
-    return true;
+    if (payload.sub !== "personal-os") return null;
+    if (!payload.exp || payload.exp < Math.floor(Date.now() / 1000)) return null;
+    if (payload.uid === undefined) return { uid: null, role: "owner", v: 0 };
+    if (typeof payload.uid !== "string" || !payload.uid) return null;
+    if (payload.r !== "owner" && payload.r !== "member") return null;
+    return { uid: payload.uid, role: payload.r, v: typeof payload.v === "number" ? payload.v : 0 };
   } catch {
-    return false;
+    return null;
   }
 }
 
-export function setAuthCookie(response: NextResponse) {
-  const token = createAuthToken();
+export function verifyAuthToken(token: string | undefined) {
+  return readAuthToken(token) !== null;
+}
+
+export function setAuthCookie(response: NextResponse, identity?: { uid: string; role: AuthRole; v: number }) {
+  const token = createAuthToken(identity);
   response.cookies.set(AUTH_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -232,6 +266,9 @@ export function getAuthCookie(request: NextRequest) {
 }
 export function isAuthenticatedRequest(request: NextRequest) {
   return verifyAuthToken(getAuthCookie(request));
+}
+export function readAuthIdentity(request: NextRequest): AuthIdentity | null {
+  return readAuthToken(getAuthCookie(request));
 }
 
 /** Expand an IPv6 address to its 8 hextets, or null when it is not one. */

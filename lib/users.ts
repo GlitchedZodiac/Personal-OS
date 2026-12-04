@@ -100,6 +100,9 @@ export interface UserOverview {
   claudeConnected: boolean;
   activeDevices: number;
   aiSpendThisMonthUsd: number;
+  /** Has an email + password sign-in. */
+  hasPassword: boolean;
+  disabled: boolean;
 }
 
 function latest(...dates: Array<Date | null | undefined>): Date | null {
@@ -110,7 +113,16 @@ function latest(...dates: Array<Date | null | undefined>): Date | null {
 
 /** One row per user for the admin screen, built from data already kept. */
 export function summarizeUser(
-  user: { id: string; displayName: string; email: string | null; role: string; createdAt: Date; lastLoginAt: Date | null },
+  user: {
+    id: string;
+    displayName: string;
+    email: string | null;
+    role: string;
+    createdAt: Date;
+    lastLoginAt: Date | null;
+    passwordHash?: string | null;
+    disabledAt?: Date | null;
+  },
   devices: DeviceRow[],
   lastAiAt: Date | null,
   aiSpendThisMonthUsd: number,
@@ -133,6 +145,8 @@ export function summarizeUser(
     claudeConnected: has("claude"),
     activeDevices: active.length,
     aiSpendThisMonthUsd: Math.round(aiSpendThisMonthUsd * 100) / 100,
+    hasPassword: Boolean(user.passwordHash),
+    disabled: Boolean(user.disabledAt),
   };
 }
 
@@ -148,6 +162,8 @@ export async function listUserOverviews(now = new Date()): Promise<UserOverview[
       role: true,
       createdAt: true,
       lastLoginAt: true,
+      passwordHash: true,
+      disabledAt: true,
       deviceSessions: {
         select: { deviceType: true, platform: true, revokedAt: true, refreshExpiresAt: true, lastSeenAt: true },
       },

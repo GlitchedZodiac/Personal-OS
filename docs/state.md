@@ -5,6 +5,18 @@ first. Update the top of this file whenever a session ships.
 
 ---
 
+**Multi-user phase 2b: Pitaya's own login (email + password, invites, reset links) (2026-12-04). Same branch and PR (#46); NOT merged.** Michael chose Pitaya's own login code over Supabase Auth.
+- Migration `20261204170000_accounts_login`, additive only: `users.passwordHash`, `passwordUpdatedAt`, `sessionVersion`, and a new `user_tokens` table (invite and reset links, SHA-256 of the token only, single use). NOTE: `npm run build` runs `prisma migrate deploy`, so a Vercel preview build applies it to whatever database the preview env points at.
+- `lib/password.ts` (scrypt, Node crypto, no native dependency). `lib/accounts.ts`: `sessionUser()` checks the cookie against the database (turned-off account or a cookie older than a password reset → signed out), invites, reset links, turning an account off (also revokes its device and connector tokens; the owner can't be turned off).
+- The sign-in cookie now names the person (`uid`, `r`, `v`). A cookie from before this reads as the owner, so nobody is signed out. The PIN signs an owner cookie; if the users table is unreachable it falls back to the old cookie, so the PIN never depends on it.
+- **Member wall (`proxy.ts`):** until phase 3 scopes the data, a member's cookie reaches ONLY `/api/account`; every other `/api/*` answers 403 `account_not_ready`. Members see a waiting-room screen (`components/member-waiting-room.tsx`).
+- New public routes (exact paths in the proxy allowlist): `/api/auth/login` (same limiter as the PIN door, own scope `auth-email`), `/api/auth/signup`, `/api/auth/reset`, `/api/auth/link`. Owner-only: `/api/admin/invites`, `/api/admin/users/:id` (reset-link, disable, enable).
+- UI: "Sign in with email" on the login card; `/join` and `/reset` pages (no-referrer, noindex); People screen gains "Your email sign-in", "Invite someone" (copy link, open invites, withdraw) and per-member reset link / turn off. These screens are not in the Claude design yet (built from existing shadcn primitives and the Pitaya mark); they need a design pass before open sign-up.
+- **Verified:** 1,841 tests (+10, `tests/accounts.test.ts`). Build passes. Self-smoke on `next start` + local Postgres: PIN login → set owner email/password → invite → sign-up → reuse refused (410) → member blocked from food/admin (403) but reaches /api/account → email logins (case-insensitive) → reset link ends the old cookie and the old password → turn off ends the cookie and blocks login → owner can't be turned off → 6th wrong login answers 429. Browser: invite made on People, joined from the link, landed in the waiting room, email sign-in and sign-out from a fresh browser.
+- **Not yet:** Sign in with Apple (needs Michael's Services ID and key), self-serve "forgot password" (Pitaya sends no email), per-request revocation of OWNER cookies (the proxy trusts the signature; same as before accounts).
+
+---
+
 **Multi-user phase 2, first slice: a users table, owner stamping, and the People screen (2026-12-04). Same branch and PR as phase 1; NOT merged.**
 - New `users` table (`role` owner|member, `lastLoginAt`; one owner at most via a partial unique index). `device_sessions.userId` and `ai_usage_events.userId` are new, nullable columns. Migration `20261204154531_users_foundation` is additive only.
 - `lib/users.ts`: `ensureOwnerUser()`. PIN login records `lastLoginAt`. New device and connector tokens and new AI usage rows are stamped with the owner.

@@ -408,11 +408,41 @@ model User {
   /// Last sign-in through the web login (PIN today, accounts later).
   lastLoginAt DateTime?
   disabledAt  DateTime?
+  /// scrypt hash (lib/password.ts); null until the person sets a password.
+  passwordHash      String?
+  passwordUpdatedAt DateTime?
+  /// Bumped on password reset or disable; sign-in cookies carry it, so an
+  /// older cookie stops working (lib/accounts.ts sessionUser).
+  sessionVersion    Int       @default(0)
 
   deviceSessions DeviceSession[]
+  tokens         UserToken[]
 
   @@index([role])
   @@map("users")
+}
+
+/// One-time links the owner hands out: an invite to make an account, or a
+/// password reset for an existing one. Only the SHA-256 of the token is kept.
+model UserToken {
+  id          String    @id @default(uuid())
+  /// "invite" | "reset"
+  kind        String
+  tokenHash   String    @unique
+  /// Invite: the address it was made for (optional). Reset: unused.
+  email       String?
+  displayName String?
+  /// Invite: the role the new account gets.
+  role        String    @default("member")
+  /// Reset: whose password it resets. Invite: the account it created, once used.
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime
+  usedAt      DateTime?
+
+  @@index([kind, usedAt])
+  @@map("user_tokens")
 }
 
 model DeviceSession {
