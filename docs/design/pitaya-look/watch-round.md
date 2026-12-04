@@ -1065,7 +1065,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
 44. **His call.** The kettlebell free session, with his own bells on the
     wheel, has no way in today except a Siri shortcut. Recommended: a row
     at the top of the routine list. Its header, "Kettlebell", is his to
-    confirm. **Ruled 4 December: yes, a row named "Kettlebell" at the top of the routine list.** Not drawn yet: draw it and get his OK before the build.
+    confirm. **Ruled 4 December: yes, a row named "Kettlebell" at the top of the routine list.** Not drawn yet: draw it and get his OK before the build. His follow-up the same day: no bell wheel there; a free session should just track heart rate. Whether that makes it the same as Freestyle is put to him.
 45. With no motion data the jump count is left off with no word. Should
     the set-up screen say why, in one line? Recommended: yes. For the
     build: a refused motion permission is not checked today, so the count
