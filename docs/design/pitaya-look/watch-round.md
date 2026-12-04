@@ -1040,7 +1040,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
 36. **His call.** The look-around map: is a tap on the map the right way
     in, and is this what he meant? Recommended for the watch: tap to open,
     the crown zooms, a finger drags, "Back to me" stays, and the minus and
-    plus buttons go (they are there for Play).
+    plus buttons go (they are there for Play). **Ruled 4 December: tap to open, as recommended.** The crown zooms, a finger drags, "Back to me" stays, and the minus and plus buttons go.
 37. With location not allowed, the walk says "No GPS" and never says how to
     fix it. Recommended: one line the first time, "Allow location on
     iPhone". Not drawn. **Ruled 4 December: as recommended.**
