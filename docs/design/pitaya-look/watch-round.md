@@ -983,6 +983,11 @@ ones marked **His call** are about how he trains or how it should feel:
 today's watch (31, 46, 62, 63); they are queued for the watch lane and need
 only his yes to fix.
 
+**4 December: he accepted the recommendation on every item from 23 to 91
+that is not his call**, including the four faults. Each is marked "Ruled".
+Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
+85, 86, 88 and 89, and the older items 1 to 5, 8, 11, 12 and 14 to 18.
+
 *A routine*
 
 23. **His call.** One weight for a round, or one for each move? Drawn: one
@@ -991,40 +996,40 @@ only his yes to fix.
     with the routine as built in the app.
 24. Should a rest stop counting while the workout is paused? Today it runs
     on and ends by itself, and the drawing does the same. Recommended: it
-    stops.
+    stops. **Ruled 4 December: as recommended.**
 25. Show the next round's weight on the rest ("Round 3 next · 24 kg")? Not
     in today's watch and not drawn. Recommended: yes; the rest is when he
-    changes bells.
+    changes bells. **Ruled 4 December: as recommended.**
 26. Minus and plus on the weight sheet, or the crown only, as today.
-    Recommended: both.
+    Recommended: both. **Ruled 4 December: as recommended.**
 27. The glow at a zone change is white, with the zone named in the heart
     piece. Today it takes the zone's colour, and two of those are pinks
-    that vanish on this background. Recommended: white.
+    that vanish on this background. Recommended: white. **Ruled 4 December: as recommended.**
 28. **His call.** Do his routines have a hold for time, or a set "to
     failure"? Today a timed hold shows no timer and "MAX" stands where the
     reps go. Neither is drawn; if he uses them they need a face.
 29. Not in today's watch and not drawn, only if he wants them: a way to
-    skip the 3 · 2 · 1, and adding time to a rest.
+    skip the 3 · 2 · 1, and adding time to a rest. **Ruled 4 December: as recommended.**
 
 *Paused, wrist down, moments*
 
 30. EMOM with the wrist down: the seconds left in the minute, as drawn, or
-    the total time, as today. Recommended: the seconds left.
+    the total time, as today. Recommended: the seconds left. **Ruled 4 December: as recommended.**
 31. Paused outdoors, the face says "km held", but today's watch keeps
     adding GPS distance and can still flash 100 m climbed. A fault.
-    Recommended: the watch holds both while paused.
+    Recommended: the watch holds both while paused. **Ruled 4 December: as recommended.**
 32. **His call.** Halfway through an EMOM is a white card over the top line
     for two seconds, in place of today's big words across the face. Does
     it feel right?
 33. The Heart page, paused: the heart, the number and the line stay
     bright, where today they dim and the line goes dotted. Recommended: as
-    drawn; it is the paused rule.
+    drawn; it is the paused rule. **Ruled 4 December: as recommended.**
 34. A hike with the wrist down: the climb figure leaves the map and lives
     on the climb page, as on a walk. Recommended: as drawn. It fits as a
-    fourth figure if he wants it kept.
+    fourth figure if he wants it kept. **Ruled 4 December: as recommended.**
 35. On the Heart page with the wrist down the big heart is an outline, as
     today; the small hearts on the other wrist-down faces are filled grey.
-    His eye.
+    His eye. **Ruled 4 December: as drawn** (all non-call items accepted as recommended).
 
 *Outdoors*
 
@@ -1034,25 +1039,25 @@ only his yes to fix.
     plus buttons go (they are there for Play).
 37. With location not allowed, the walk says "No GPS" and never says how to
     fix it. Recommended: one line the first time, "Allow location on
-    iPhone". Not drawn.
+    iPhone". Not drawn. **Ruled 4 December: as recommended.**
 38. There is no weak-signal state: the label keeps saying GPS while the
-    line quietly stops growing. Recommended: add "Weak" later. Not drawn.
+    line quietly stops growing. Recommended: add "Weak" later. Not drawn. **Ruled 4 December: as recommended.**
 39. The kilometre card says "24 s slower than average", without "your", so
-    it fits one line. Recommended: keep it short, as on the "faster" card.
+    it fits one line. Recommended: keep it short, as on the "faster" card. **Ruled 4 December: as recommended.**
 40. From a pace of ten minutes a kilometre the big pace number steps down
     from 64 to 50 px. Recommended: accept; the other way is a smaller
-    clock and calories beside it.
+    clock and calories beside it. **Ruled 4 December: as recommended.**
 
 *Jump rope and weights*
 
 41. Past 9,999 jumps the count reads "~10.1k", as steps do. Recommended:
-    keep. The other way is "~10,131" in a wider cell.
+    keep. The other way is "~10,131" in a wider cell. **Ruled 4 December: as recommended.**
 42. Past 999 calories the flame moves beside "kcal" so the number keeps
     its size. Drawn on jump rope only. Recommended: yes, and on every face
-    with a calories cell.
+    with a calories cell. **Ruled 4 December: as recommended.**
 43. The rope's clock reads "0:30" and "1:30"; today's watch reads ":30" and
     ":90". Drawn that way since 2 December and put to him now.
-    Recommended: minutes and seconds.
+    Recommended: minutes and seconds. **Ruled 4 December: as recommended.**
 44. **His call.** The kettlebell free session, with his own bells on the
     wheel, has no way in today except a Siri shortcut. Recommended: a row
     at the top of the routine list. Its header, "Kettlebell", is his to
@@ -1060,82 +1065,82 @@ only his yes to fix.
 45. With no motion data the jump count is left off with no word. Should
     the set-up screen say why, in one line? Recommended: yes. For the
     build: a refused motion permission is not checked today, so the count
-    would read "~0" all session.
+    would read "~0" all session. **Ruled 4 December: as recommended.**
 
 *Voice*
 
 46. On the weight and meal cards "Edit" does not edit, and a reading
     confirmed with "Log it" never leaves the watch. Faults. Recommended:
-    fix both before the port; until then the honest label is "Cancel".
+    fix both before the port; until then the honest label is "Cancel". **Ruled 4 December: as recommended.**
 47. The weights face has the same mic, card and log as Freestyle and no
     board shows them. Recommended: one more board, "Weights, what it
-    heard".
+    heard". **Ruled 4 December: as recommended.**
 48. **His call.** "A routine by voice" is drawn as: say it, read it back,
     Start. Is that what he meant, or starting a saved routine by name, or
     naming a Freestyle afterwards? Recommended: keep this card for a
     routine that is not saved, and let the list handle the saved ones.
 49. Not in today's watch and not drawn: a mic on Home, his words appearing
     while he speaks, a confirm card before a spoken set is logged.
-    Recommended: none; logging at once with Undo is faster mid-set.
+    Recommended: none; logging at once with Undo is faster mid-set. **Ruled 4 December: as recommended.**
 50. The count of what was logged sits inside the ring under the clock;
     today it is a chip in the header. Recommended: keep it in the ring; the
-    header has no room beside "Paused".
+    header has no room beside "Paused". **Ruled 4 December: as recommended.**
 51. A spoken set heavier than his best gets no mark today. Recommended:
-    add "new best" to the card later, as its own piece of work.
+    add "new best" to the card later, as its own piece of work. **Ruled 4 December: as recommended.**
 52. The mic is 76 px; today's is about 108. Recommended: keep 76, so End
-    stays wide.
+    stays wide. **Ruled 4 December: as recommended.**
 53. Logging by voice while paused: drawn as possible, with the mic gone
-    quiet so Resume is the one white button. Recommended: as drawn.
+    quiet so Resume is the one white button. Recommended: as drawn. **Ruled 4 December: as recommended.**
 54. Tags and titles are in sentence case ("Check", "Voice log") where today
-    they are capitals. Recommended: as drawn; it matches the look.
+    they are capitals. Recommended: as drawn; it matches the look. **Ruled 4 December: as recommended.**
 
 *Finishing*
 
 55. End never asks "are you sure". Recommended: keep. The next screen
-    offers Discard, and Lock covers a stray touch.
+    offers Discard, and Lock covers a stray touch. **Ruled 4 December: as recommended.**
 56. A session under four minutes with nothing logged disappears with no
     word (jump rope: under 20 seconds). Recommended: keep; it saves him
-    from junk entries.
+    from junk entries. **Ruled 4 December: as recommended.**
 57. "Saved" shows the instant he taps Save, with or without signal.
     Recommended: keep; the line under it says which ("syncing", "synced",
-    "offline · queued to sync").
+    "offline · queued to sync"). **Ruled 4 December: as recommended.**
 58. A Freestyle summary leaves by itself after a second and a half today.
     With "Which routine was this?" drawn there, it waits for Done like
-    every other kind. Recommended: as drawn.
+    every other kind. Recommended: as drawn. **Ruled 4 December: as recommended.**
 59. Today at most two cards show on the summary (a record, then the
     next-bell verdict, then recovery, then zones). Drawn: all that exist,
-    and he scrolls. Recommended: as drawn.
+    and he scrolls. Recommended: as drawn. **Ruled 4 December: as recommended.**
 60. Records show only after saving, so a record can no longer change when
-    the save lands. Recommended: as drawn.
+    the save lands. Recommended: as drawn. **Ruled 4 December: as recommended.**
 61. The recovery minute starts at End, and its screen shows only if he
     saves inside that minute. Recommended: keep; later than that the
-    summary's card has it.
+    summary's card has it. **Ruled 4 December: as recommended.**
 62. Discard removes Pitaya's copy and leaves the workout in Apple Health. A
-    fault. Recommended: Discard removes both.
+    fault. Recommended: Discard removes both. **Ruled 4 December: as recommended.**
 63. The "next bell" verdict of one routine can show on the next routine's
-    summary. A fault. Recommended: fix.
+    summary. A fault. Recommended: fix. **Ruled 4 December: as recommended.**
 64. The minute-by-minute strip after an EMOM only fills in after "move
     done early", which needs Double Tap, and its mark for a record in a
     round can never show. Recommended: drop the mark; the strip waits on
-    the "done early" point, which is already open.
+    the "done early" point, which is already open. **Ruled 4 December: as recommended.**
 65. After jump rope with no intervals the summary says "jump time" twice.
-    Recommended: the fourth figure becomes his longest unbroken jump.
+    Recommended: the fourth figure becomes his longest unbroken jump. **Ruled 4 December: as recommended.**
 66. The change beside each figure is one colour, up or down. Recommended:
-    as drawn, white with a plus or a minus, no judgement.
+    as drawn, white with a plus or a minus, no judgement. **Ruled 4 December: as recommended.**
 67. The summary's zone bar uses the look's one white ramp, where today it
-    has colours of its own. Recommended: as drawn.
+    has colours of its own. Recommended: as drawn. **Ruled 4 December: as recommended.**
 68. **His call.** Freestyle gets End, Pause and Lock, and a paused face.
     Today it has End and nothing else. Recommended: yes.
 69. Jump rope never asks "Still training?"; a walk asks whenever his heart
     rate stays under 95. Recommended: keep for the rope; for walks, his
-    call (now item 87).
+    call (now item 87). **Ruled 4 December: as recommended.**
 70. **His call.** Before saving, today's watch already scrolls through
     every card. Drawn: "Finished" shows the headline figures and the two
     buttons, and the cards come after Save. Recommended: as drawn.
 71. The recovery card says "after the last set" after a walk too.
-    Recommended: "after you stopped" for anything that is not lifting.
+    Recommended: "after you stopped" for anything that is not lifting. **Ruled 4 December: as recommended.**
 72. If saving a track fails, the watch goes back to the summary and says
-    nothing. Recommended: one line, "couldn't save the track".
+    nothing. Recommended: one line, "couldn't save the track". **Ruled 4 December: as recommended.**
 73. **His call.** "You have been away": the words ("5 days", "Here is one
     to start with.", "Not now") are a first draft. His tone.
 
@@ -1148,26 +1153,26 @@ only his yes to fix.
     it sits beside training numbers. Recommended: make it training days,
     or say "food" on it.
 76. The PIN pad has no way back to the welcome screen. Recommended: add
-    one.
+    one. **Ruled 4 December: as recommended.**
 77. Three of the five pairing errors are too long for one line at a
     readable size. Recommended: shorter words ("No connection", "Server
-    hiccup, try again"). The wording is his.
+    hiccup, try again"). The wording is his. **Ruled 4 December: shorter words, as recommended.** The exact wording comes to him with the build.
 78. **His call.** On "Unpair this watch?", which button is the bright one.
     Drawn: Keep bright, Unpair quiet. The same on "Discard this workout?",
     drawn with Keep bright.
 79. "Start reps at → routine default" really means 10; it reads no
-    routine. Recommended: make it read the routine, or call it "10".
+    routine. Recommended: make it read the routine, or call it "10". **Ruled 4 December: as recommended.**
 80. The bell rack's bars are about 10 points wide to tap. Kept as today.
     Recommended: the crown picks the bell and a tap anywhere on the rack
-    flips it.
+    flips it. **Ruled 4 December: as recommended.**
 81. Colours for "Take it easy" and "Rough night": today amber and red.
-    Recommended: coral for both; the words tell them apart.
+    Recommended: coral for both; the words tell them apart. **Ruled 4 December: as recommended.**
 82. **His call.** The welcome line on an unpaired watch. Today: "Your
     training, on your wrist." The brand kit's line is "Serving God's
     Kingdom With Mind, Body & Spirit". And on readiness, "A verdict, never
     a coach", which explains the screen (recommended: keep).
 83. The PIN shows in clear as he types. Kept as today; say if it should
-    hide.
+    hide. **Ruled 4 December: as recommended.**
 
 *The Heart page*
 
@@ -1175,7 +1180,7 @@ only his yes to fix.
     average and peak heart rate where the other kinds show steps. The
     drawn Heart page has steps only, and it now stands for the effort page
     of every kind. Recommended: draw that version, with average and peak
-    in place of steps.
+    in place of steps. **Ruled 4 December: as recommended.**
 
 *"Still training?" (added later on 3 December; his calls are 85, 86, 88
 and 89)*
@@ -1193,7 +1198,7 @@ and 89)*
     walk is asked while he is still walking, and standing with a high
     heart rate is not noticed. Recommended: on foot, stopped means no
     steps; every other kind as today. This settles the walk half of
-    item 69.
+    item 69. **Ruled 4 December: as recommended.**
 88. **His call.** "Walking again?" on a paused walk, a proposal: wanted?
     Recommended: yes, on foot only, with a tap on the wrist, asked once
     for each pause. The watch never resumes by itself.
@@ -1206,9 +1211,9 @@ and 89)*
     quiet time runs on through a pause. Recommended: quiet while paused,
     and after a long pause (30 minutes) one card, "Still paused", with
     Resume and End workout, so a forgotten pause does not sit all day.
-    Not drawn.
+    Not drawn. **Ruled 4 December: as recommended.**
 91. The words. The title stays "Still training?" on a walk too, as today.
     The second line now gives the time ("No activity for 8 min", "No
     movement for 8 min") where today it says "No activity for a while".
     The heart drawing above the title went, to fit the third button. His
-    to confirm.
+    to confirm. **Ruled 4 December: as drawn.**
