@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, Freestyle</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.vc{flex:1;min-width:0;height:72px;box-sizing:border-box;padding:0 8px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;line-height:28px;font-weight:600}
+.vc b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:28px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.vr{display:flex;align-items:center;justify-content:center;gap:6px}
+.vl{align-self:stretch;display:flex;align-items:center;gap:5px}
+@keyframes hb{0%{transform:scale(1)}18%{transform:scale(1.24)}42%{transform:scale(1)}100%{transform:scale(1)}}
+.hb{transform-origin:center;animation:hb 0.395s ease-out infinite;filter:drop-shadow(0 0 5px rgba(255,255,255,0.75))}
+@keyframes ecm{to{transform:translateX(-33px)}}
+.ecm{animation:ecm 0.395s linear infinite}
+@keyframes lv{0%{box-shadow:0 0 0 4px rgba(255,196,181,0.95),0 8px 20px rgba(46,12,44,0.35)}50%{box-shadow:0 0 0 14px rgba(255,196,181,0.45),0 8px 20px rgba(46,12,44,0.35)}100%{box-shadow:0 0 0 4px rgba(255,196,181,0.95),0 8px 20px rgba(46,12,44,0.35)}}
+.lv{animation:lv 0.9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: {{ bg }}; padding: 26px 20px 0; display: flex; flex-direction: column; align-items: center">
+
+<a href="{{ nextHref }}" onClick="{{ toNext }}" aria-label="Next page" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><i style="display: {{ d0 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c0 }}"></i><i style="display: {{ d1 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c1 }}"></i><i style="display: {{ d2 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c2 }}"></i><i style="display: {{ d3 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c3 }}"></i></a>
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="f-bolt" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.86 1.88c.67-.79 1.72-.27 1.57.68l-1.14 6.86h5.59c.83 0 1.27.86.74 1.5l-11.01 11.3c-.71.72-1.7.2-1.51-.77l1.49-7.59H4.16c-.82 0-1.23-.85-.72-1.47Z"></path></g></symbol>
+<symbol id="f-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+<symbol id="f-heart" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-heart-free" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round" d="M1.8 12.0h4.94l2.08-3.46 3.09 7.02 2.72-5.25 1.3 1.74h2.96"></path></g></mask></defs><g mask="url(#pitaya-heart-free)"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></g></symbol>
+<symbol id="f-mic" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-mic-free" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" d="M13.3 6.4h2.8m-2.8 2.75h2.8"></path></g></mask></defs><g mask="url(#pitaya-mic-free)"><rect x="8.2" y="1.92" width="7.6" height="13.07" rx="3.8"></rect></g><path fill="none" stroke="currentColor" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round" d="M5.46 10.96a6.54 6.54 0 0 0 13.08 0M12 17.5v3.3m-3.0.37h6"></path></g></symbol>
+<symbol id="f-walk" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.08 9.33c.05-.93.89-1.46 1.63-.99l2.39 1.42c.75.45 1.4.44 1.93-.07l2.12-2.13c.48-.48 1.22-.43 1.67.05l2.15 2.37-1.54 1.16a.69.69 0 0 0 .8 1.12l1.71-1.15 1.16 1.09-1.35.98c-.73.51-.06 1.56.7 1.16l1.8-.99 3.44 1.55c1.07.49 1.75 1.31 1.76 2.29-2.43.8-5.48 1.11-8.34.87L2.05 15.93Zm-.19 8.19 11.43 1.56c3.0.37 6.22.15 9.22-.68l-.25.91c-.21.71-.64 1.13-1.43 1.31-2.54.54-4.91.62-7.78.24L2.84 19.54c-.67-.09-1.05-.6-1.01-1.24Z"></path></g></symbol>
+<symbol id="f-done" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-done-free" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round" d="m7.04 12.34 3.3 3.37 6.81-7.18"></path></g></mask></defs><g mask="url(#pitaya-done-free)"><circle cx="12" cy="12" r="9.95"></circle></g></g></symbol>
+<symbol id="f-time" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="9.14" fill="none" stroke="currentColor" stroke-width="2.35"></circle><path fill="none" stroke="currentColor" stroke-width="2.03" stroke-linecap="round" stroke-linejoin="round" d="M11.76 6.21v6.09l4.5 2.87"></path><circle cx="11.76" cy="12.22" r="1.26"></circle></g></symbol>
+</defs></svg>
+
+<div style="align-self: stretch; height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap"><svg width="24" height="24" aria-hidden="true" style="display: {{ kindIcon }}"><use href="#f-bolt"></use></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ pauseIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg>{{ head }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div style="position: relative; margin-top: 4px; width: 212px; height: 212px; flex: none; opacity: {{ heldO }}">
+<svg width="212" height="212" viewBox="0 0 212 212" fill="none" role="img" aria-label="Time so far, split between hard and easy effort" style="transform: rotate(-90deg); overflow: visible"><circle cx="106" cy="106" r="92" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="16"></circle><circle cx="106" cy="106" r="92" stroke="#FFC4B5" stroke-width="16" stroke-linecap="round" stroke-dashoffset="-319.2" style="stroke-dasharray: {{ easyArc }} 578.1; opacity: {{ arcO }}"></circle><circle cx="106" cy="106" r="92" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-dashoffset="-12.8" style="stroke-dasharray: {{ hardArc }} 578.1; opacity: {{ arcO }}; filter: {{ glow }}"></circle></svg>
+<a href="VoiceLog.dc.html" onClick="{{ toLog }}" aria-label="{{ chipLabel }}" style="position: absolute; left: 26px; top: 26px; width: 160px; height: 160px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none">
+<span class="sg" style="font-size: 54px; line-height: 56px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{ clock }}</span>
+<span style="display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums"><i aria-hidden="true" style="display: {{ chipDot }}; width: 10px; height: 10px; border-radius: 50%; background: #FFC4B5"></i>{{ chip }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+</a>
+</div>
+
+<div style="align-self: stretch; margin-top: 10px; display: flex; gap: 8px">
+<span class="vc"><span class="vr"><svg class="hb" width="22" height="22" role="img" aria-label="Heart rate, beating in time" style="animation-duration: {{ beatS }}"><use href="#f-heart"></use></svg><b>{{ bpm }}</b></span><span class="vl"><svg height="24" aria-hidden="true" style="flex: 1 1 0; width: 0; min-width: 0; height: 24px; overflow: hidden"><path class="ecm" d="{{ ecg }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-duration: {{ beatS }}"></path></svg>{{ zone }}</span></span>
+<span class="vc" style="opacity: {{ heldO }}"><span class="vr"><svg width="22" height="22" role="img" aria-label="Calories burned"><use href="#f-flame"></use></svg><b>{{ kcal }}</b></span>kcal</span>
+<span class="vc" style="opacity: {{ heldO }}"><span class="vr"><svg width="22" height="22" aria-hidden="true"><use href="#f-walk"></use></svg><b>{{ steps }}</b></span>steps</span>
+</div>
+
+<div style="align-self: stretch; margin-top: 8px; padding: 0 14px; display: flex; align-items: center; gap: 10px">
+<a href="Finish.dc.html" onClick="{{ toEnd }}" class="sg" style="flex: 1; min-width: 0; height: 76px; border-radius: 12px; background: var(--panel); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none">End</a>
+<button type="button" class="sg" onClick="{{ resume }}" style="flex: 1.5; min-width: 0; height: 76px; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ resumeD }}; align-items: center; justify-content: center; font-size: 30px; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(46,12,44,0.35)">Resume</button>
+<button type="button" class="{{ micClass }}" aria-label="{{ micLabel }}" onClick="{{ mic }}" style="width: 76px; height: 76px; flex: none; border: 0; border-radius: 50%; background: {{ micBg }}; color: {{ micInk }}; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: {{ micShadow }}"><svg width="38" height="38" aria-hidden="true"><use href="#f-mic"></use></svg></button>
+</div>
+
+<div role="status" aria-live="polite" aria-hidden="{{ cardHidden }}" style="position: absolute; z-index: 6; left: 24px; top: 74px; width: 344px; box-sizing: border-box; padding: 12px 16px 14px; border-radius: 22px; background: #FFFFFF; color: #8C2F51; box-shadow: 0 12px 30px rgba(46,12,44,0.5); transform: translateY({{ cardY }}); opacity: {{ cardO }}; transition: transform 320ms cubic-bezier(0.34,1.4,0.5,1), opacity 240ms ease; pointer-events: {{ cardPe }}">
+<div style="display: flex; align-items: flex-start; gap: 10px">
+<span aria-hidden="true" style="flex: none; width: 30px; height: 34px; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" style="display: {{ icMic }}"><use href="#f-mic"></use></svg><svg width="28" height="28" style="display: {{ icDone }}; color: #3E7A54"><use href="#f-done"></use></svg><svg width="26" height="26" style="display: {{ icWait }}"><use href="#f-time"></use></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="display: {{ icMiss }}"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg><i style="display: {{ icCheck }}; width: 14px; height: 14px; border-radius: 50%; background: #FFC4B5; box-shadow: 0 0 0 2px #8C2F51"></i></span>
+<div class="sg" style="flex: 1; min-width: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums">
+<div>{{ line1 }}</div>
+<div style="display: {{ line2D }}">{{ line2 }}</div>
+</div>
+</div>
+<div style="display: {{ noteD }}; margin-top: 6px; padding: 4px 10px; border-radius: 8px; background: #FFC4B5; font-size: 24px; line-height: 28px; font-weight: 600; white-space: {{ noteWrap }}; overflow: hidden; text-overflow: ellipsis">{{ note }}</div>
+<div style="display: {{ undoD }}; margin-top: 10px; align-items: center; gap: 10px">
+<span style="display: {{ moreD }}; flex: none; font-size: 24px; line-height: 28px; font-weight: 600">{{ more }}</span>
+<button type="button" class="sg" onClick="{{ undo }}" style="flex: 1; min-width: 0; height: 76px; border: 0; border-radius: 12px; background: rgba(140,47,81,0.12); color: #8C2F51; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">Undo</button>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"listening":{"editor":"boolean","default":false},"heard":{"editor":"boolean","default":false},"check":{"editor":"boolean","default":false},"miss":{"editor":"boolean","default":false},"queued":{"editor":"boolean","default":false},"paused":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+this.startClock();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearInterval(this.timer);
+clearTimeout(this.vt);
+}
+startClock() {
+if (this.timer) return;
+this.timer = setInterval(() => {
+if (this.view().paused) return;
+const s = this.state || {};
+this.setState({ t: (s.t || 0) + 1 });
+}, 1000);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Freestyle.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+/* the viewer may rebuild a board while another page is up: pick the session up where it was left */
+const sn = (!this.woke && !h.fresh && h.snaps) ? h.snaps['Freestyle.dc.html'] : null;
+this.woke = true;
+if (sn) { this.setState(sn); clearTimeout(this.wakeT); this.wakeT = setTimeout(() => this.landed(h), 40); return; }
+this.landed(h);
+}
+landed(h) {
+clearTimeout(this.vt);
+const next = { paused: !!h.paused, v: 'idle' };
+if (h.fresh) { next.t = 0; next.zero = true; next.log = []; next.taps = 0; }
+else if (Array.isArray(h.vlog)) next.log = h.vlog;
+this.setState(next);
+}
+seed() {
+return [
+{ t: 751, st: 'review', lines: ['Halo · 5 each way'], heard: 'five halos each way, the light one', why: 'weight unclear' },
+{ t: 588, st: 'ok', lines: ['Swing · 8 × 24 kg'], heard: '8 swings, 24 kilos' },
+{ t: 422, st: 'queued', lines: [] },
+{ t: 315, st: 'undone', was: 'ok', lines: ['Row · 8 each side'], heard: 'eight rows each side' },
+{ t: 220, st: 'failed', lines: [] }
+];
+}
+made(kind) {
+if (kind === 'heard') return { st: 'ok', lines: ['Goblet squat · 10', 'Press · 5 each side'], heard: 'ten goblet squats, then five presses each side' };
+if (kind === 'check') return { st: 'review', lines: ['Snatch · 6 each side'], heard: 'six snatches each side', why: 'new movement' };
+if (kind === 'miss') return { st: 'failed', lines: [] };
+if (kind === 'queued') return { st: 'queued', lines: [] };
+return null;
+}
+view() {
+const s = this.state || {};
+const p = this.props || {};
+const pv = p.listening ? 'listening' : p.heard ? 'heard' : p.check ? 'check' : p.miss ? 'miss' : p.queued ? 'queued' : 'idle';
+const first = this.made(pv);
+const zero = !!s.zero;
+const t = s.t || 0;
+return {
+v: s.v || pv,
+log: s.log || (first ? [Object.assign({ t: 760 }, first)].concat(this.seed()) : this.seed()),
+paused: s.paused === undefined ? !!p.paused : s.paused,
+taps: s.taps || 0,
+t: t,
+zero: zero,
+total: (zero ? 0 : 760) + t
+};
+}
+micTap() {
+if (this.view().v === 'listening') { this.heardEnough(); return; }
+clearTimeout(this.vt);
+this.setState({ v: 'listening' });
+this.vt = setTimeout(() => this.heardEnough(), 1800);
+}
+heardEnough() {
+clearTimeout(this.vt);
+this.setState({ v: 'thinking' });
+this.vt = setTimeout(() => this.answer(), 900);
+}
+answer() {
+const w = this.view();
+const kind = ['heard', 'check', 'miss', 'queued'][w.taps % 4];
+const log = [Object.assign({ t: w.total }, this.made(kind))].concat(w.log);
+this.setState({ v: kind, taps: w.taps + 1, log: log });
+clearTimeout(this.vt);
+this.vt = setTimeout(() => this.setState({ v: 'idle' }), kind === 'queued' ? 5000 : 7000);
+}
+undoLast() {
+const log = this.view().log.slice();
+const e = log[0];
+clearTimeout(this.vt);
+if (!e) { this.setState({ v: 'idle' }); return; }
+if (e.st === 'ok' || e.st === 'review') log[0] = Object.assign({}, e, { was: e.st, st: 'undone' });
+else if (e.st === 'queued') log.shift();
+this.setState({ v: 'idle', log: log });
+}
+renderVals() {
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { snaps: Object.assign({}, hand.snaps, { 'Freestyle.dc.html': this.state || {} }), dest: dest, t: Date.now() }))); } catch (e) {} };
+const w = this.view();
+const v = w.v;
+const log = w.log;
+const paused = w.paused;
+const t = w.t;
+const total = w.total;
+const SELF = 'Freestyle.dc.html';
+const mine = ['Freestyle.dc.html', 'Heart.dc.html', 'Controls.dc.html'];
+const pages = (hand.pages && hand.pages.indexOf(SELF) >= 0) ? hand.pages : mine;
+const at = pages.indexOf(SELF);
+const nextHref = pages[(at + 1) % pages.length];
+const dotOn = (i) => (i < pages.length ? 'block' : 'none');
+const dotInk = (i) => (i === at ? '#FFFFFF' : 'rgba(255,255,255,0.4)');
+const carry = { pages: pages, paused: paused, kind: 'freestyle', vlog: log, back: SELF };
+const drained = 'radial-gradient(120% 80% at 0% 0%, #5C474F 0%, rgba(92,71,79,0) 60%), radial-gradient(110% 90% at 100% 100%, #392E3E 0%, rgba(57,46,62,0) 65%), #503C43';
+const mm = Math.floor(total / 60);
+const ss = total % 60;
+const wobble = [0, 1, 2, 2, 1, 0, -1, -1];
+const bpm = paused ? 139 : (w.zero ? Math.min(152, 104 + t * 2) : 152) + wobble[t % 8];
+const steps = (w.zero ? 0 : 1240) + t * 2;
+const grow = w.zero ? Math.min(1, t / 40) : 1;
+const beat = ' l6 0 q2 -3.5 4 0 l3 0 l1.5 3 l2.5 -13 l3 17 l2.5 -7 l3.5 0 q3 -5 6 0 l1 0';
+const counted = log.filter((e) => e.st === 'ok' || e.st === 'review').length;
+const toCheck = log.some((e) => e.st === 'review');
+const m = this.made(v) || {};
+const lines = v === 'listening' ? ['Listening…'] : v === 'thinking' ? ['Got it…'] : v === 'miss' ? ["Didn't catch that"] : v === 'queued' ? ['Saved · adds when online'] : (m.lines || []);
+const shown = v !== 'idle';
+const canUndo = v === 'heard' || v === 'check' || v === 'queued';
+const listening = v === 'listening';
+const white = !paused;
+return {
+bg: paused ? drained : 'var(--wbg)',
+kindIcon: paused ? 'none' : 'block',
+pauseIcon: paused ? 'block' : 'none',
+head: paused ? 'Paused' : 'Freestyle',
+heldO: paused ? 0.65 : 1,
+glow: paused ? 'none' : 'drop-shadow(0 0 9px rgba(255,255,255,0.85))',
+hardArc: (280.7 * grow).toFixed(1),
+easyArc: (246.1 * grow).toFixed(1),
+arcO: grow > 0 ? 1 : 0,
+clock: mm + ':' + (ss < 10 ? '0' : '') + ss,
+chip: counted ? counted + ' logged' : 'Log',
+chipDot: toCheck ? 'block' : 'none',
+chipLabel: counted ? 'Voice log, ' + counted + ' logged' : 'Voice log',
+bpm: bpm,
+zone: bpm >= 160 ? 'Z4' : bpm >= 140 ? 'Z3' : bpm >= 120 ? 'Z2' : 'Z1',
+beatS: (Math.round(6000 / bpm) / 100).toFixed(2) + 's',
+kcal: (w.zero ? 0 : 148) + Math.floor(t / 5),
+ecg: 'M0 13' + beat + beat + beat + beat + beat + beat,
+steps: steps > 9999 ? (steps / 1000).toFixed(1) + 'k' : steps >= 1000 ? Math.floor(steps / 1000) + ',' + String(steps % 1000).padStart(3, '0') : String(steps),
+resumeD: paused ? 'flex' : 'none',
+resume: () => { this.startClock(); this.setState({ paused: false }); },
+mic: () => this.micTap(),
+micClass: listening ? 'lv' : '',
+micLabel: listening ? 'Stop listening' : 'Log by voice',
+micBg: white ? '#FFFFFF' : 'var(--panel)',
+micInk: white ? '#8C2F51' : '#FFFFFF',
+micShadow: listening ? '0 0 0 8px rgba(255,196,181,0.9), 0 8px 20px rgba(46,12,44,0.35)' : (white ? '0 8px 20px rgba(46,12,44,0.35)' : 'none'),
+cardHidden: shown ? 'false' : 'true',
+cardY: shown ? '0px' : '-16px',
+cardO: shown ? 1 : 0,
+cardPe: shown ? 'auto' : 'none',
+icMic: (v === 'listening' || v === 'thinking') ? 'block' : 'none',
+icDone: v === 'heard' ? 'block' : 'none',
+icWait: v === 'queued' ? 'block' : 'none',
+icMiss: v === 'miss' ? 'block' : 'none',
+icCheck: v === 'check' ? 'block' : 'none',
+line1: lines[0] || '',
+line2: lines[1] || '',
+line2D: lines[1] ? 'block' : 'none',
+note: v === 'check' ? 'check · ' + (m.why || '') : '',
+noteD: v === 'check' ? 'block' : 'none',
+noteWrap: lines[1] ? 'nowrap' : 'normal',
+more: lines.length > 2 ? '+' + (lines.length - 2) + ' more' : '',
+moreD: lines.length > 2 ? 'block' : 'none',
+undoD: canUndo ? 'flex' : 'none',
+undo: () => this.undoLast(),
+toLog: pass('VoiceLog.dc.html', carry),
+toEnd: pass('Finish.dc.html', carry),
+nextHref: nextHref,
+toNext: pass(nextHref, carry),
+d0: dotOn(0), d1: dotOn(1), d2: dotOn(2), d3: dotOn(3),
+c0: dotInk(0), c1: dotInk(1), c2: dotInk(2), c3: dotInk(3)
+};
+}
+}
+</script>
+</body>
+</html>

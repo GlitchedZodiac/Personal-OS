@@ -15,6 +15,8 @@ draw them all at once in an interactive app alongside the faces like you've
 shown?"
 
 - **Watch canvas (private to Michael):** https://claude.ai/artifact/D2QEESN7ZRMcagx1j6VM9D
+- **Its board files, copied into the repo:** [`canvases/watch/`](canvases/watch/)
+  (since 4 December).
 - **The round's main page:** [`watch-round.md`](watch-round.md) has the
   direction, the first 38 boards and the full list "For Michael to rule
   on". This batch's points are items 23 to 84 there.

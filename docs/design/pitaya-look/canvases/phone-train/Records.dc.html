@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All records</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8C2F51}a:hover{color:#A63D63}
+.pt-day{--bg:#F2F1F2;--bgglow:#FBEFEC;--card:#FFFFFF;--rule:#E4E2E6;--ink:#232227;--ink2:#66646C;--ink3:#96949B;--pri:#A63D63;--prideep:#8C2F51;--tint:#F6E3EB;--plum:#7A3E8E;--ok:#3E7A54;--oktint:#EAF3ED;--glow:rgba(166,61,99,0.6);--bar:rgba(255,255,255,0.96);--sh:0 10px 26px rgba(35,34,39,0.13);--shhero:0 16px 36px rgba(140,47,81,0.42)}
+.pr{transition:transform 90ms ease-out}.pr:active{transform:scale(0.96)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.tab{width:52px;height:52px;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+.card{background:var(--card);border-radius:6px;box-shadow:var(--sh)}
+.ico{flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.unit{font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:0;color:var(--ink2)}
+.h2{margin:0;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:16px;line-height:22px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+.st{display:flex;align-items:center;gap:10px;height:36px}
+.st-ico{width:36px;height:36px;flex:none;border-radius:6px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.st-val{display:flex;align-items:baseline;gap:5px}
+.st-num{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:24px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.st-unit{font-size:12px;line-height:16px;font-weight:600;opacity:0.82}
+.seg{height:32px;padding:0 14px;border:0;border-radius:4px;background:transparent;font-family:inherit;font-size:13px;line-height:18px;font-weight:600;color:var(--ink2);cursor:pointer}
+.seg.on{background:var(--pri);color:#FFFFFF;box-shadow:0 4px 10px var(--glow)}
+.wk{height:126px;box-sizing:border-box;padding:10px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit}
+.rw{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;text-decoration:none;color:inherit;border-top:1px solid var(--rule)}
+.rw:first-child{border-top:0}
+.rw-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.rw-n{font-size:14px;line-height:18px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-s{font-size:12px;line-height:16px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.lp{flex:none;min-width:38px;box-sizing:border-box;height:26px;padding:0 6px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:13px;line-height:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.l1{background:#F6E3EB;color:#8C2F51}.l3{background:#A63D63;color:#FFFFFF}
+.ar{flex:none;color:var(--ink3)}
+@keyframes cdraw{from{stroke-dashoffset:460}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="pt-day" style="position: relative; width: 390px; height: 1300px; box-sizing: border-box; overflow: hidden; background: radial-gradient(130% 32% at 50% 0%, var(--bgglow) 0%, var(--bg) 70%); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<linearGradient id="cfw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+<symbol id="c-kb" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.83 9.76 5.06 7.5C3.98 4.36 5.87 1.54 9.37 1.54h5.26c3.5 0 5.39 2.82 4.31 5.96l-.77 2.26c1.63 1.63 2.69 3.67 2.69 6.04 0 3.04-1.73 5.53-4.3 6.56H7.44c-2.57-1.03-4.3-3.52-4.3-6.56 0-2.37 1.07-4.4 2.69-6.04Zm2.06-3.1.54 1.65c1.1-.48 2.28-.69 3.57-.69s2.48.21 3.57.69l.54-1.65c.37-1.16-.16-2.17-1.62-2.17H9.51c-1.46 0-1.99 1.01-1.62 2.17Zm7.22 12.51c1.88-.4 3.12-2.01 3.17-3.9.02-.69-.75-.83-.99-.27-.61 1.43-1.34 2.28-2.65 3.1-.62.4-.30 1.24.47 1.07Z"></path></g></symbol>
+<symbol id="c-up" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.17 16.8c-.51-.52-.51-1.24 0-1.76l6.12-6.11c.58-.56 1.31-.56 1.88.01l3.01 3.02 4.8-4.8h-3.33a1.22 1.22 0 0 1 0-2.44h6.41c.69 0 1.19.48 1.19 1.16v6.53a1.22 1.22 0 0 1-2.44 0V9.05l-5.7 5.71c-.56.56-1.31.56-1.87 0L9.23 11.8l-5.29 5.27c-.5.5-1.26.44-1.77-.27Z"></path></g></symbol>
+<symbol id="c-to" viewBox="0 0 24 24"><path d="M5 12h13M13 6.500l5.500 5.500-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+</defs></svg>
+
+<div style="padding: 48px 16px 0; display: flex; flex-direction: column">
+
+<a href="Main.dc.html" style="align-self: flex-start; height: 28px; display: flex; align-items: center; gap: 2px; margin-left: -4px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--prideep); text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Train</a>
+
+<div style="margin-top: 4px; height: 40px; display: flex; align-items: center; justify-content: space-between">
+<h1 class="sg" style="margin: 0; font-size: 30px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink)">Records</h1>
+<span class="card" style="height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink)"><svg width="16" height="16" aria-hidden="true" style="color: var(--pri)"><use href="#c-kb"></use></svg>52 lifts</span>
+</div>
+
+<section style="margin-top: 12px; color: #FFFFFF; border-radius: 6px; box-shadow: var(--shhero); padding: 16px; display: flex; flex-direction: column; gap: 14px; background: radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%), radial-gradient(95% 85% at 100% 100%, rgba(122,62,142,0.8) 0%, rgba(122,62,142,0) 62%), #A63D63">
+
+<div style="display: flex; align-items: center; gap: 16px; height: 104px">
+<div style="position: relative; width: 104px; height: 104px; flex: none">
+<svg width="104" height="104" viewBox="0 0 104 104" fill="none" role="img" aria-label="7 of your 12 main lifts are on the heavier bell" style="transform: rotate(-90deg); overflow: visible"><circle cx="52" cy="52" r="44" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="10"></circle><circle cx="52" cy="52" r="44" stroke="#FFC4B5" stroke-width="10" stroke-linecap="round" stroke-dasharray="99.2 276.5" stroke-dashoffset="-169.3"></circle><circle cx="52" cy="52" r="44" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="145.3 276.5" stroke-dashoffset="-8" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.8))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 104px; height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span class="sg" style="font-size: 44px; line-height: 42px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">7</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; opacity: 0.88">of 12</span>
+</div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; line-height: 18px; font-weight: 600; opacity: 0.9">main lifts moved up a bell</div>
+<div class="st"><span class="st-ico"><svg width="20" height="20" role="img" aria-label="Heaviest bell"><use href="#c-kb"></use></svg></span><span class="st-val"><b class="st-num">28</b><span class="st-unit">kg, your top bell</span></span></div>
+<div style="display: flex; align-items: center; gap: 8px; height: 28px"><span style="height: 24px; padding: 0 8px; border-radius: 4px; background: #FFFFFF; color: #3E7A54; font-size: 13px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums">2</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; opacity: 0.88">moved this week</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; height: 18px; font-size: 12px; line-height: 16px; font-weight: 600"><span style="opacity: 0.88">Average bell across your lifts</span><span style="opacity: 0.88">8 weeks</span></div>
+<div style="position: relative; width: 326px; height: 64px">
+<svg width="326" height="64" viewBox="0 0 326 64" fill="none" role="img" aria-label="The average bell across your lifts, rising from 15.3 to 19.3 kilograms over eight weeks" style="position: absolute; left: 0; top: 0; overflow: visible"><path d="M10,49.6 C31.9,49.6 31.9,49.6 53.7,49.6 C75.6,49.6 75.6,44 97.4,44 C119.3,44 119.3,38.4 141.1,38.4 C163,38.4 163,33.6 184.9,33.6 C206.7,33.6 206.7,28 228.6,28 C250.4,28 250.4,22.4 272.3,22.4 C294.1,22.4 294.1,17.6 316,17.6 L316,64 L10,64 Z" fill="url(#cfw)"></path><path d="M10,49.6 C31.9,49.6 31.9,49.6 53.7,49.6 C75.6,49.6 75.6,44 97.4,44 C119.3,44 119.3,38.4 141.1,38.4 C163,38.4 163,33.6 184.9,33.6 C206.7,33.6 206.7,28 228.6,28 C250.4,28 250.4,22.4 272.3,22.4 C294.1,22.4 294.1,17.6 316,17.6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 460; animation: cdraw 900ms cubic-bezier(.4,0,.2,1) both; filter: drop-shadow(0 0 7px rgba(255,255,255,0.8))"></path></svg>
+<div aria-hidden="true" style="position: absolute; left: {{ guide }}; top: {{ guideT }}; width: 1px; height: {{ guideH }}; background: rgba(255,255,255,0.45); transition: left 150ms cubic-bezier(.3,.9,.3,1), top 150ms cubic-bezier(.3,.9,.3,1), height 150ms cubic-bezier(.3,.9,.3,1)"></div>
+<div aria-hidden="true" style="position: absolute; left: {{ dotL }}; top: {{ dotT }}; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 3px solid #A63D63; box-shadow: 0 0 10px rgba(255,255,255,0.9); transition: left 150ms cubic-bezier(.3,.9,.3,1), top 150ms cubic-bezier(.3,.9,.3,1)"></div>
+<div aria-hidden="true" style="position: absolute; left: {{ tagL }}; top: {{ tagT }}; transform: translateX(-50%); height: 18px; padding: 0 8px; border-radius: 4px; background: #FFFFFF; color: #8C2F51; font-size: 12px; line-height: 18px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; transition: left 150ms cubic-bezier(.3,.9,.3,1), top 150ms cubic-bezier(.3,.9,.3,1)">{{ tag }}</div>
+<input type="range" min="0" max="7" step="1" value="{{ wk }}" onChange="{{ set }}" aria-label="Week" style="position: absolute; left: 2px; top: 0; width: 322px; height: 64px; margin: 0; opacity: 0; cursor: ew-resize; touch-action: none">
+</div>
+<div aria-hidden="true" style="position: relative; height: 14px; font-size: 11px; line-height: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center"><span style="position: absolute; left: 0; width: 20px; opacity: 0.8">39</span><span style="position: absolute; left: 43.7px; width: 20px; opacity: 0.8">40</span><span style="position: absolute; left: 87.4px; width: 20px; opacity: 0.8">41</span><span style="position: absolute; left: 131.1px; width: 20px; opacity: 0.8">42</span><span style="position: absolute; left: 174.9px; width: 20px; opacity: 0.8">43</span><span style="position: absolute; left: 218.6px; width: 20px; opacity: 0.8">44</span><span style="position: absolute; left: 262.3px; width: 20px; opacity: 0.8">45</span><span style="position: absolute; left: 306px; width: 20px; font-weight: 700">46</span></div>
+</div>
+
+</section>
+
+<div role="group" aria-label="Sort" class="card" style="margin-top: 14px; align-self: flex-start; height: 36px; padding: 2px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-pressed="true" class="seg on">Recent</button>
+<button type="button" aria-pressed="false" class="seg">A to Z</button>
+<button type="button" aria-pressed="false" class="seg">Heaviest</button>
+</div>
+
+<div style="margin-top: 16px; height: 22px; display: flex; align-items: center; justify-content: space-between">
+<h2 class="h2">This week</h2>
+<span style="font-size: 12px; line-height: 16px; font-weight: 700; color: var(--ok)">2 moved</span>
+</div>
+
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="Session.dc.html" class="card wk pr">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="ico" style="width: 36px; height: 36px; background: var(--tint); color: var(--pri)"><svg width="22" height="22" aria-hidden="true"><use href="#c-kb"></use></svg></span><span style="height: 22px; padding: 0 8px; border-radius: 4px; background: var(--oktint); color: var(--ok); font-size: 12px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">+4 kg</span></div>
+<div><div class="sg" style="font-size: 30px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums">24<span class="unit"> kg</span></div><div style="font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink); white-space: nowrap">One-arm swing</div><div style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink2)">was 20 · Thu</div></div>
+</a>
+<a href="Session.dc.html" class="card wk pr">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="ico" style="width: 36px; height: 36px; background: var(--tint); color: var(--pri)"><svg width="22" height="22" aria-hidden="true"><use href="#c-kb"></use></svg></span><span style="height: 22px; padding: 0 8px; border-radius: 4px; background: var(--oktint); color: var(--ok); font-size: 12px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">+4 kg</span></div>
+<div><div class="sg" style="font-size: 30px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums">24<span class="unit"> kg</span></div><div style="font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink); white-space: nowrap">Goblet squat</div><div style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink2)">was 20 · Mon</div></div>
+</a>
+</div>
+
+<div style="margin-top: 16px; height: 22px; display: flex; align-items: center; justify-content: space-between">
+<h2 class="h2">Earlier</h2>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink2)">kg, before and now</span>
+</div>
+
+<div class="card" style="margin-top: 8px; display: flex; flex-direction: column">
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Clean and press</span><span class="rw-s">4 Nov</span></span><span class="lp l1">16</span><svg class="ar" width="14" height="14" aria-hidden="true"><use href="#c-to"></use></svg><span class="lp l3">20</span></a>
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Turkish get-up</span><span class="rw-s">28 Oct</span></span><span class="lp l1">12</span><svg class="ar" width="14" height="14" aria-hidden="true"><use href="#c-to"></use></svg><span class="lp l3">16</span></a>
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Bent-over row</span><span class="rw-s">21 Oct</span></span><span class="lp l1">24</span><svg class="ar" width="14" height="14" aria-hidden="true"><use href="#c-to"></use></svg><span class="lp l3">28</span></a>
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Farmer carry</span><span class="rw-s">14 Oct · first record</span></span><span class="lp l3">2×24</span></a>
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Kettlebell snatch</span><span class="rw-s">9 Oct</span></span><span class="lp l1">12</span><svg class="ar" width="14" height="14" aria-hidden="true"><use href="#c-to"></use></svg><span class="lp l3">16</span></a>
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Single-leg deadlift, kettlebell in the far hand</span><span class="rw-s">30 Sep</span></span><span class="lp l1">16</span><svg class="ar" width="14" height="14" aria-hidden="true"><use href="#c-to"></use></svg><span class="lp l3">20</span></a>
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Push press</span><span class="rw-s">22 Sep</span></span><span class="lp l1">16</span><svg class="ar" width="14" height="14" aria-hidden="true"><use href="#c-to"></use></svg><span class="lp l3">20</span></a>
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Front squat</span><span class="rw-s">15 Sep · first record</span></span><span class="lp l3">2×16</span></a>
+<a href="#session" class="rw"><span class="rw-t"><span class="rw-n">Windmill</span><span class="rw-s">3 Sep</span></span><span class="lp l1">8</span><svg class="ar" width="14" height="14" aria-hidden="true"><use href="#c-to"></use></svg><span class="lp l3">12</span></a>
+</div>
+
+<div style="margin-top: 10px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink2)">11 of 52 shown. The list keeps going.</div>
+
+</div>
+
+<nav aria-label="Tabs" style="margin-top: auto; height: 72px; box-sizing: border-box; padding: 0 12px 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center; background: var(--bar); box-shadow: 0 -6px 20px rgba(35,34,39,0.08)">
+<a href="#spirit" aria-label="Spirit" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><defs><mask id="pitaya-book-records-nav-spirit" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round" d="M12.02 5.68v7.07m-2.62-4.49h5.24"></path></g></mask></defs><g mask="url(#pitaya-book-records-nav-spirit)"><path d="M6.53 2.32h12.71c.68 0 1.19.49 1.19 1.17v12.83H7.16c-1.15 0-1.84.64-1.84 1.63 0 .97.69 1.6 1.84 1.6h13.27v2.15H6.85c-2.27 0-3.67-1.37-3.67-3.62V5.86c0-2.2 1.26-3.54 3.35-3.54Z"></path></g></g></svg></a>
+<a href="#food" aria-label="Food" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path d="M2.45 10.28h19.1c.47 0 .77.29.72.76-.44 4.5-3.27 7.72-7.55 8.54l-.22 1.12c-.08.41-.37.63-.8.63h-3.4c-.44 0-.73-.22-.81-.63l-.2-1.12c-4.3-.83-7.11-4.04-7.56-8.54-.05-.47.26-.76.72-.76Z"></path><path fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" d="M7.59 7.47c-1.01-1.95 1.66-2.62.74-4.65m4.27 4.65c-1.03-1.95 1.65-2.62.74-4.65"></path></g></svg></a>
+<button type="button" aria-label="Talk to Pitaya" class="pr" style="width: 64px; height: 64px; margin-top: -26px; flex: none; border-radius: 50%; border: 4px solid var(--bg); background: var(--pri); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 8px 20px var(--glow)"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="color: #FFFFFF"><g fill="currentColor"><defs><mask id="pitaya-mic-records-nav-mic" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" d="M13.3 6.4h2.8m-2.8 2.75h2.8"></path></g></mask></defs><g mask="url(#pitaya-mic-records-nav-mic)"><rect x="8.2" y="1.92" width="7.6" height="13.07" rx="3.8"></rect></g><path fill="none" stroke="currentColor" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round" d="M5.46 10.96a6.54 6.54 0 0 0 13.08 0M12 17.5v3.3m-3.0.37h6"></path></g></svg></button>
+<a href="#today" aria-label="Today" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="12" r="8.62" fill="none" stroke="currentColor" stroke-width="3.13"></circle><circle cx="12" cy="12" r="3.19"></circle></g></svg></a>
+<a href="#settings" aria-label="Settings" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><g transform="rotate(0 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(45 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(90 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(135 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(180 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(225 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(270 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(315 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><circle cx="12" cy="12" r="5.49" fill="none" stroke="currentColor" stroke-width="4.32"></circle></g></svg></a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const xs = [10, 53.7, 97.4, 141.1, 184.9, 228.6, 272.3, 316];
+const ys = [49.6, 49.6, 44, 38.4, 33.6, 28, 22.4, 17.6];
+const kg = ['15.3', '15.3', '16.0', '16.7', '17.3', '18.0', '18.7', '19.3'];
+const w = clamp(s.wk == null ? 7 : s.wk, 0, 7);
+return {
+wk: w,
+guide: (xs[w] - 0.5) + 'px',
+guideT: ys[w] + 'px',
+guideH: (64 - ys[w]) + 'px',
+dotL: (xs[w] - 7) + 'px',
+dotT: (ys[w] - 7) + 'px',
+tagL: clamp(xs[w], 44, 282) + 'px',
+tagT: Math.max(-6, ys[w] - 30) + 'px',
+tag: 'W' + (39 + w) + ' · ' + kg[w] + ' kg',
+set: (e) => this.setState({ wk: Number(e.target.value) })
+};
+}
+}
+</script>
+</body>
+</html>

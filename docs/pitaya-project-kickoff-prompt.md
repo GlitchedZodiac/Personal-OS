@@ -2,7 +2,8 @@
 
 (Michael: paste everything below the line into the new Pitaya project, as
 its instructions or as the first message. It is saved here so the project
-can re-read it later. Written 3 December 2026; where it and the repo's docs
+can re-read it later. Written 3 December 2026, updated 4 December when the
+board files were copied into the repo; where it and the repo's docs
 disagree, the docs win.)
 
 ---
@@ -30,6 +31,9 @@ are extracted from the drawings, never interpreted.**
    Michael to rule on".
 5. `docs/design/pitaya-look/watch-round-rest.md`: the batch that drew the
    rest of the watch, board by board.
+6. `docs/design/pitaya-look/canvases/README.md`: the board files themselves,
+   copied into the repo, and the rules for keeping them level with the
+   canvases.
 
 ## Where things are
 
@@ -43,16 +47,20 @@ are extracted from the drawings, never interpreted.**
 - **Icons:** `docs/design/pitaya-look/icons/`, 43 SVGs he chose. Twelve use
   a `<mask>` with an id starting `pitaya-`; each copy on a page needs its
   own id.
-- **A canvas is files:** `project/canvas.json` plus one
-  `project/<Name>.dc.html` for each board. Read them back from the artifact
-  before building or editing. A thin board that only imports another with a
-  flag (`WalkPaused` imports `Walk`) is a state of that face.
+- **The board files are in the repo:** `docs/design/pitaya-look/canvases/`,
+  with `watch/` (119 boards) and `phone-train/` (14 boards), copied byte for
+  byte, each with its `canvas.json` and a checksum list. Read boards there.
+  The canvases stay the place Michael looks and the place edits are
+  published, so the live canvas wins: compare checksums before relying on a
+  copy, and update the copy in the same commit as any canvas change. On the
+  canvas each file sits under `project/`. A thin board that only imports
+  another with a flag (`WalkPaused` imports `Walk`) is a state of that face.
 
 ## The rule: extract, never interpret
 
-1. **A drawn surface is ported exactly.** Open the board's file and read
-   the values in it: sizes, positions, colours, type, spacing, copy. Build
-   to those. "Close enough" is a defect. Never build from a description,
+1. **A drawn surface is ported exactly.** Open the board's file in
+   `docs/design/pitaya-look/canvases/` and read the values in it: sizes,
+   positions, colours, type, spacing, copy. Build to those. "Close enough" is a defect. Never build from a description,
    a screenshot or memory when the file can be read.
 2. **Watch sizes.** Boards are drawn at twice size for his watch, a Series
    8, 45 mm, 198 × 242 points. Geometry is the board's pixels halved. Type
@@ -175,9 +183,14 @@ deferred it himself.
 
 ## Canvas mechanics that took time to learn
 
-- The artifact is the source. The board files were edited in an earlier
-  session's scratch folder, which does not carry over. Read a file back
-  from the artifact before changing it.
+- The live canvas is the source, and the repo holds a checked copy of every
+  board. To change a board: confirm the copy's checksum matches the live
+  file, edit the copy, publish that one file to the canvas, look at it in a
+  browser, then commit the copy with its new checksum. If a checksum
+  differs before you start, read the file back from the canvas first.
+- `docs/design/pitaya-look/canvases/check-boards.py` checks every watch
+  board for text under 24 px, dead links, unclosed tags and scripts that do
+  not parse. Run it after any board change.
 - Before publishing to a canvas, list its files in the same conversation,
   then publish only the files you changed. The viewer raises the version by
   itself without changing content, so compare checksums before assuming
@@ -201,8 +214,8 @@ deferred it himself.
 
 ## Start here
 
-1. Read the five things above, then open the watch canvas and list its
-   files.
+1. Read the six things above, then list each canvas's files and check them
+   against the copies in the repo by checksum.
 2. Tell Michael in a few lines what you found and what is open.
 3. Take his rulings on the watch, his calls first, one at a time.
 4. Propose the watch build as slices, shared pieces first (the tokens, the

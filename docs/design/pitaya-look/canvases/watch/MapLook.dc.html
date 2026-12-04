@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, look around the map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--panel:rgba(46,12,44,0.34)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.zb{flex:none;width:68px;height:76px;border:0;border-radius:12px;background:var(--panel);color:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.pz{position:absolute;border:0;background:transparent;padding:0;cursor:pointer}
+@keyframes hb{0%{transform:scale(1)}18%{transform:scale(1.24)}42%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes ecm{to{transform:translateX(-33px)}}
+@keyframes pl{0%{transform:scale(0.6);opacity:0.9}100%{transform:scale(2.8);opacity:0}}
+.hb{transform-origin:center;animation:hb 0.536s ease-out infinite}
+.ecm{animation:ecm 0.536s linear infinite}
+.pl{animation:pl 1.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: #232A30">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="l-heart" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></symbol>
+<symbol id="l-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+</defs></svg>
+
+<svg width="396" height="320" viewBox="0 0 396 320" role="img" aria-label="The map from above, zoomed out: streets, a park with a pond, the walk so far as a pink line, and a dot where you are" style="position: absolute; left: 0; top: 0; filter: {{ mapF }}">
+<rect width="396" height="320" fill="#232A30"></rect>
+<g style="transform: {{ mapT }}; transition: transform 320ms ease">
+<rect width="900" height="900" fill="#232A30"></rect>
+<path d="M400 420 C380 300 440 170 580 150 C720 130 800 230 790 350 C780 470 690 560 560 550 C470 545 410 500 400 420 Z" fill="#20392D"></path>
+<ellipse cx="590" cy="320" rx="62" ry="46" transform="rotate(-14 590 320)" fill="#1B3D59"></ellipse>
+<g fill="none" stroke="#3B464E" stroke-linecap="round">
+<path d="M300 0 V900" stroke-width="16"></path>
+<path d="M0 740 H900" stroke-width="16"></path>
+<path d="M140 0 V900" stroke-width="9"></path>
+<path d="M0 560 H420" stroke-width="9"></path>
+<path d="M0 380 H398" stroke-width="9"></path>
+<path d="M0 180 H430" stroke-width="9"></path>
+<path d="M0 60 H900" stroke-width="9"></path>
+<path d="M840 0 V900" stroke-width="9"></path>
+<path d="M480 560 V900" stroke-width="9"></path>
+<path d="M660 540 V900" stroke-width="9"></path>
+<path d="M0 860 H900" stroke-width="9"></path>
+</g>
+<g fill="#2D363E">
+<rect x="160" y="400" width="52" height="64" rx="4"></rect><rect x="224" y="400" width="56" height="40" rx="4"></rect><rect x="160" y="478" width="120" height="60" rx="4"></rect>
+<rect x="160" y="200" width="60" height="70" rx="4"></rect><rect x="232" y="200" width="48" height="160" rx="4"></rect><rect x="160" y="284" width="60" height="76" rx="4"></rect>
+<rect x="320" y="200" width="70" height="60" rx="4"></rect><rect x="320" y="274" width="56" height="86" rx="4"></rect>
+<rect x="320" y="400" width="60" height="140" rx="4"></rect>
+<rect x="160" y="580" width="120" height="60" rx="4"></rect><rect x="160" y="654" width="52" height="66" rx="4"></rect><rect x="224" y="654" width="56" height="66" rx="4"></rect>
+<rect x="320" y="580" width="140" height="56" rx="4"></rect><rect x="320" y="650" width="60" height="70" rx="4"></rect><rect x="394" y="650" width="66" height="70" rx="4"></rect>
+<rect x="500" y="590" width="140" height="130" rx="4"></rect><rect x="680" y="580" width="140" height="60" rx="4"></rect><rect x="680" y="654" width="140" height="66" rx="4"></rect>
+<rect x="20" y="400" width="100" height="140" rx="4"></rect><rect x="20" y="200" width="100" height="160" rx="4"></rect><rect x="20" y="580" width="100" height="140" rx="4"></rect>
+<rect x="160" y="80" width="120" height="80" rx="4"></rect><rect x="320" y="80" width="100" height="80" rx="4"></rect><rect x="20" y="80" width="100" height="80" rx="4"></rect>
+<rect x="160" y="760" width="120" height="80" rx="4"></rect><rect x="320" y="760" width="140" height="80" rx="4"></rect><rect x="500" y="760" width="140" height="80" rx="4"></rect>
+</g>
+<g fill="none" stroke="#3E5A49" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11">
+<path d="M440 560 C500 560 520 500 560 460 C610 410 690 400 700 330 C708 270 650 220 580 230 C510 240 470 300 480 360 C488 410 520 440 560 460"></path>
+<path d="M580 230 C570 200 580 170 600 152"></path>
+</g>
+<path d="M300 740 V600 Q300 560 340 560 H440 C500 560 520 500 560 460 C610 410 690 400 700 330 C708 270 650 220 580 230 C510 240 470 300 480 360" fill="none" stroke="#FF5E9A" stroke-opacity="0.38" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M300 740 V600 Q300 560 340 560 H440 C500 560 520 500 560 460 C610 410 690 400 700 330 C708 270 650 220 580 230 C510 240 470 300 480 360" fill="none" stroke="#FF9CC2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="300" cy="740" r="12" fill="#232A30" stroke="#FF9CC2" stroke-width="6"></circle>
+</g>
+</svg>
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 396px; height: 300px; overflow: hidden; pointer-events: none">
+<span class="{{ plClass }}" style="position: absolute; left: {{ meL }}; top: {{ meT }}; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 4px solid #FFFFFF; transition: left 320ms ease, top 320ms ease"></span>
+<span style="position: absolute; left: {{ meL }}; top: {{ meT }}; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; background: {{ dotBg }}; border: 5px solid #FFFFFF; box-shadow: {{ dotGlow }}; transition: left 320ms ease, top 320ms ease"></span>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 396px; height: 150px; background: linear-gradient(to bottom, #A63D63 0px, #A63D63 30px, rgba(166,61,99,0.72) 72px, rgba(166,61,99,0) 150px); filter: {{ drain }}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 256px; width: 396px; height: 228px; background: radial-gradient(110% 120% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, #000 46px); mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, #000 46px); filter: {{ drain }}"></div>
+
+<button type="button" class="pz" onClick="{{ panU }}" aria-label="Move the map up" style="left: 96px; top: 66px; width: 204px; height: 76px"></button>
+<button type="button" class="pz" onClick="{{ panD }}" aria-label="Move the map down" style="left: 96px; top: 220px; width: 204px; height: 76px"></button>
+<button type="button" class="pz" onClick="{{ panL }}" aria-label="Move the map left" style="left: 0; top: 66px; width: 96px; height: 230px"></button>
+<button type="button" class="pz" onClick="{{ panR }}" aria-label="Move the map right" style="left: 300px; top: 66px; width: 96px; height: 230px"></button>
+
+<div style="position: absolute; left: 28px; top: 244px; pointer-events: none; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 1px 5px rgba(0,0,0,0.7)">
+<span style="display: block">{{ scaleLabel }}</span>
+<span aria-hidden="true" style="display: block; margin-top: 2px; width: {{ scaleW }}; height: 4px; border-radius: 2px; background: #FFFFFF; box-shadow: 0 1px 5px rgba(0,0,0,0.7); transition: width 320ms ease"></span>
+</div>
+
+<div style="position: absolute; left: 20px; top: 26px; width: 356px; height: 40px; box-sizing: border-box; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between">
+<a href="{{ backHref }}" onClick="{{ toBack }}" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none; white-space: nowrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ backLabel }}</a>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div style="position: absolute; left: 20px; top: 304px; width: 356px; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: var(--panel); display: flex; align-items: center; justify-content: space-between; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">
+<span style="display: flex; align-items: center; gap: 5px"><svg width="20" height="20" role="img" aria-label="Calories burned"><use href="#l-flame"></use></svg><b class="sg" style="font-size: 24px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{ kcal }}</b></span>
+<span style="display: flex; align-items: center; gap: 5px"><svg class="hb" width="20" height="20" role="img" aria-label="Heart rate, beating in time" style="animation-duration: {{ beatS }}"><use href="#l-heart"></use></svg><b class="sg" style="font-size: 24px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{ bpm }}</b><svg width="22" height="24" aria-hidden="true" style="flex: none; overflow: hidden"><path class="ecm" d="{{ ecg }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-duration: {{ beatS }}"></path></svg></span>
+<span style="display: flex; align-items: baseline; gap: 6px"><b class="sg" style="font-size: 24px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{ steps }}</b>steps</span>
+</div>
+
+<div style="position: absolute; left: 20px; top: 364px; width: 356px; display: flex; gap: 8px">
+<button type="button" class="zb" onClick="{{ zoomOut }}" aria-label="Zoom out" style="opacity: {{ minusO }}"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="10.3" width="16" height="3.4" rx="1.7"></rect></svg></button>
+<button type="button" class="sg" onClick="{{ home }}" style="flex: 1; min-width: 0; height: 76px; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; font-size: 32px; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; white-space: nowrap; box-shadow: 0 8px 20px rgba(46,12,44,0.35)">Back to me</button>
+<button type="button" class="zb" onClick="{{ zoomIn }}" aria-label="Zoom in" style="opacity: {{ plusO }}"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="10.3" width="16" height="3.4" rx="1.7"></rect><rect x="10.3" y="4" width="3.4" height="16" rx="1.7"></rect></svg></button>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return; /* a wrapper's copy never listens */
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'MapLook.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+/* every visit opens one step out, centred on you */
+this.setState({ z: 1, cx: 480, cy: 360 });
+}
+renderVals() {
+const s = this.state || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+/* the drawn map is 900 x 900; you are at 480, 360; the middle of the visible map is 198, 172 on the screen */
+const K = [1, 0.72, 0.5];
+const z = s.z === undefined ? 1 : s.z;
+const k = K[z];
+const fit = (x, y, kk) => ({ x: Math.min(900 - 198 / kk, Math.max(198 / kk, x)), y: Math.min(900 - 148 / kk, Math.max(172 / kk, y)) });
+const c = fit(s.cx === undefined ? 480 : s.cx, s.cy === undefined ? 360 : s.cy, k);
+const tx = 198 - c.x * k;
+const ty = 172 - c.y * k;
+const zoom = (d) => () => {
+const nz = Math.min(2, Math.max(0, z + d));
+const n = fit(c.x, c.y, K[nz]);
+this.setState({ z: nz, cx: n.x, cy: n.y });
+};
+const pan = (dx, dy) => () => {
+const n = fit(c.x + dx * 110 / k, c.y + dy * 110 / k, k);
+this.setState({ cx: n.x, cy: n.y });
+};
+const paused = !!hand.paused;
+const back = hand.back || 'Walk.dc.html';
+const names = { 'Walk.dc.html': 'Walk', 'Hike.dc.html': 'Hike', 'Run.dc.html': 'Trail run' };
+const bpm = hand.bpm || 112;
+const beat = ' l6 0 q2 -3.5 4 0 l3 0 l1.5 3 l2.5 -13 l3 17 l2.5 -7 l3.5 0 q3 -5 6 0 l1 0';
+return {
+mapT: 'translate(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px) scale(' + k + ')',
+meL: (tx + 480 * k - 13).toFixed(1) + 'px',
+meT: (ty + 360 * k - 13).toFixed(1) + 'px',
+mapF: paused ? 'saturate(0.15) brightness(0.8)' : 'none',
+drain: paused ? 'saturate(0.25) brightness(0.75)' : 'none',
+plClass: paused ? '' : 'pl',
+dotBg: paused ? '#B9A3AC' : '#FF5E9A',
+dotGlow: paused ? 'none' : '0 0 14px rgba(255,94,154,0.9)',
+scaleLabel: ['200 m', '400 m', '600 m'][z],
+scaleW: [67, 96, 100][z] + 'px',
+zoomOut: zoom(1),
+zoomIn: zoom(-1),
+minusO: z === 2 ? 0.5 : 1,
+plusO: z === 0 ? 0.5 : 1,
+panU: pan(0, -1),
+panD: pan(0, 1),
+panL: pan(-1, 0),
+panR: pan(1, 0),
+home: () => this.setState({ cx: 480, cy: 360 }),
+backHref: back,
+backLabel: names[back] || 'Walk',
+toBack: pass(back, {}),
+kcal: hand.kcal || 186,
+bpm: bpm,
+steps: hand.steps || '6,240',
+beatS: (Math.round(6000 / bpm) / 100).toFixed(2) + 's',
+ecg: 'M0 13' + beat + beat + beat + beat + beat
+};
+}
+}
+</script>
+</body>
+</html>

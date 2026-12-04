@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, a workout running</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--track:rgba(255,255,255,0.2);--ring1:#FFFFFF;--ring2:#FFC4B5;--glow:rgba(255,255,255,0.85);--c1:rgba(46,12,44,0.3);--c2:rgba(46,12,44,0.3);--c3:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.wc{flex:1;min-width:0;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.wc b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:30px;line-height:34px;font-weight:700;font-variant-numeric:tabular-nums}
+@keyframes hb{0%{transform:scale(1)}18%{transform:scale(1.24)}42%{transform:scale(1)}100%{transform:scale(1)}}
+.hb{transform-origin:center;animation:hb 0.366s ease-out infinite;filter:drop-shadow(0 0 5px rgba(255,255,255,0.75))}
+@keyframes ecm{to{transform:translateX(-33px)}}
+.ecm{animation:ecm 0.366s linear infinite}
+@keyframes tk{0%{transform:scale(1.09)}35%{transform:scale(1)}100%{transform:scale(1)}}
+.tk{animation:tk 1s ease-out infinite}
+@keyframes gp{0%{transform:scale(0.8);opacity:0.4}100%{transform:scale(1);opacity:1}}
+.gp{display:inline-block;animation:gp 0.5s cubic-bezier(0.34,1.4,0.5,1) both}
+@keyframes zbu{0%{transform:translateY(100%);opacity:0}15%{opacity:1}55%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes zbv{0%{transform:translateY(100%);opacity:0}15%{opacity:1}55%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes zbd{0%{transform:translateY(-100%);opacity:0}15%{opacity:1}55%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes zbe{0%{transform:translateY(-100%);opacity:0}15%{opacity:1}55%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes zbl{0%{transform:translateY(100%);opacity:0}5%{opacity:1}18%{transform:translateY(0);opacity:1}33%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:0}}
+.zbu{animation:zbu 0.9s ease-out both}
+.zbv{animation:zbv 0.9s ease-out both}
+.zbd{animation:zbd 0.9s ease-out both}
+.zbe{animation:zbe 0.9s ease-out both}
+.zbl{animation:zbl 2.7s ease-out infinite}
+@keyframes zp{0%{transform:scale(1)}30%{transform:scale(1.26)}70%{transform:scale(1.26)}100%{transform:scale(1)}}
+@keyframes zq{0%{transform:scale(1)}30%{transform:scale(1.26)}70%{transform:scale(1.26)}100%{transform:scale(1)}}
+@keyframes zl{0%{transform:scale(1)}6%{transform:scale(1.26)}26%{transform:scale(1.26)}33%{transform:scale(1)}100%{transform:scale(1)}}
+.zn{display:inline-block;transform-origin:right center;border-radius:6px;white-space:nowrap}
+.zp{animation:zp 0.9s ease-out both}
+.zq{animation:zq 0.9s ease-out both}
+.zl{animation:zl 2.7s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{ dir }}" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: {{ bg }}; padding: 26px 20px 0; display: flex; flex-direction: column; align-items: center">
+
+<a href="{{ nextHref }}" onClick="{{ toNext }}" aria-label="Next page" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><i style="display: {{ d0 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c0 }}"></i><i style="display: {{ d1 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c1 }}"></i><i style="display: {{ d2 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c2 }}"></i><i style="display: {{ d3 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c3 }}"></i></a>
+
+<div class="{{ bloomUp }}" aria-hidden="true" style="position: absolute; left: -40px; bottom: -110px; width: 476px; height: 300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.6), rgba(255,255,255,0)); opacity: {{ bloomO }}; pointer-events: none"></div>
+<div class="{{ bloomDown }}" aria-hidden="true" style="position: absolute; left: -40px; top: -110px; width: 476px; height: 300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.6), rgba(255,255,255,0)); opacity: 0; pointer-events: none"></div>
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="v-rounds" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+<symbol id="v-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+<symbol id="v-heart" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-heart-live" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round" d="M1.8 12.0h4.94l2.08-3.46 3.09 7.02 2.72-5.25 1.3 1.74h2.96"></path></g></mask></defs><g mask="url(#pitaya-heart-live)"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></g></symbol>
+<symbol id="v-zones" viewBox="0 0 24 24"><g fill="currentColor"><rect x="2.7" y="13.37" width="4.57" height="7.53" rx="0.85"></rect><rect x="9.63" y="8.62" width="4.57" height="12.28" rx="0.85"></rect><rect x="16.56" y="3.08" width="4.57" height="17.82" rx="0.85"></rect></g></symbol>
+</defs></svg>
+
+<div style="position: relative; align-self: stretch; height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap"><svg width="24" height="24" aria-hidden="true" style="display: {{ kindIcon }}"><use href="#v-rounds"></use></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ pauseIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg>{{ head }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div class="{{ ringCls }}" style="position: relative; margin-top: 4px; width: 190px; height: 190px; flex: none; opacity: {{ heldO }}">
+<svg width="190" height="190" viewBox="0 0 190 190" fill="none" role="img" aria-label="{{ ringLabel }}" style="transform: rotate(-90deg); overflow: visible"><circle cx="95" cy="95" r="88" stroke-width="14" style="stroke: var(--track)"></circle><circle cx="95" cy="95" r="88" stroke-width="14" stroke-linecap="round" style="display: {{ workD }}; stroke: var(--ring2); stroke-dashoffset: {{ nowOff }}px; stroke-dasharray: {{ arcNow }} 552.9; transition: stroke-dasharray 900ms linear"></circle><circle cx="95" cy="95" r="88" stroke-width="14" stroke-linecap="round" style="display: {{ doneD }}; stroke: var(--ring1); stroke-dashoffset: -10.2px; stroke-dasharray: {{ arcDone }} 552.9; filter: {{ glow }}"></circle><circle cx="95" cy="95" r="88" stroke-width="14" stroke-linecap="round" style="display: {{ restD }}; stroke: {{ restInk }}; stroke-opacity: {{ restO }}; stroke-dashoffset: -7px; stroke-dasharray: {{ arcRest }} 552.9; transition: stroke-dasharray 900ms linear; filter: {{ restGlow }}"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 190px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span class="sg {{ numCls }}" style="font-size: {{ numSize }}; line-height: {{ numLine }}; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{ clock }}</span>
+<span style="display: {{ kgD }}; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums">{{ kg }}</span>
+</div>
+</div>
+
+<div class="sg" style="position: relative; margin-top: 6px; font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">{{ move }}</div>
+<div style="position: relative; min-height: 28px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{ dose }}</div>
+
+<div style="position: relative; align-self: stretch; margin-top: 8px; padding: 0 4px; display: flex; gap: 8px">
+<span style="width: 100px; height: 76px; flex: none; box-sizing: border-box; padding: 0 7px; border-radius: 12px; background: var(--c1); display: flex; flex-direction: column; align-items: stretch; justify-content: center"><span style="display: flex; align-items: center; justify-content: center; gap: 6px"><svg class="hb" width="22" height="22" role="img" aria-label="Heart rate, beating in time" style="animation-duration: {{ beatS }}"><use href="#v-heart"></use></svg><b class="sg" style="font-size: 30px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{ bpm }}</b></span><span style="display: flex; align-items: center; gap: 5px; font-size: 24px; line-height: 28px; font-weight: 600"><svg height="24" aria-hidden="true" style="flex: 1 1 0; width: 0; min-width: 0; height: 24px; overflow: hidden"><path class="ecm" d="{{ ecg }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-duration: {{ beatS }}"></path></svg><span class="zn {{ zoneCls }}" style="padding: {{ zonePad }}; background: {{ zoneBg }}; color: {{ zoneInk }}">{{ zone }}</span></span></span>
+<span style="width: 100px; height: 76px; flex: none; border-radius: 12px; background: var(--c1); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: {{ heldO }}"><span style="display: flex; align-items: center; gap: 6px"><svg width="22" height="22" role="img" aria-label="Calories burned"><use href="#v-flame"></use></svg><b class="sg" style="font-size: 30px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{ kcal }}</b></span><span style="font-size: 24px; line-height: 28px; font-weight: 600">kcal</span></span>
+<button type="button" class="sg" onClick="{{ act }}" style="flex: 1; min-width: 0; height: 76px; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ actD }}; visibility: {{ actV }}; align-items: center; justify-content: center; font-size: {{ actSize }}; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(46,12,44,0.35)">{{ actLabel }}</button>
+<a href="Finish.dc.html" onClick="{{ toFinish }}" class="sg" aria-label="Done, the last move. Finish the workout" style="flex: 1; min-width: 0; height: 76px; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ finD }}; align-items: center; justify-content: center; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(46,12,44,0.35)">Done</a>
+</div>
+
+<div role="dialog" aria-label="Still training? Pause, keep going, or end the workout" style="position: absolute; z-index: 6; left: 0; top: 0; width: 396px; height: 484px; box-sizing: border-box; padding: 74px 34px 0; background: rgba(34,10,34,0.96); display: {{ stillD }}; flex-direction: column; align-items: center">
+<span style="position: absolute; right: 32px; top: 29px; font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+<div class="sg" style="font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">Still training?</div>
+<div style="margin-top: 2px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">No activity for 8 min</div>
+<button type="button" class="sg" onClick="{{ pauseHere }}" style="align-self: stretch; margin-top: 12px; height: 76px; flex: none; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 32px; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg>Pause</button>
+<button type="button" class="sg" onClick="{{ keep }}" style="align-self: stretch; margin-top: 8px; height: 76px; flex: none; border: 0; border-radius: 12px; background: rgba(255,255,255,0.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">Keep going</button>
+<a href="Finish.dc.html" onClick="{{ toFinish }}" class="sg" style="align-self: stretch; margin-top: 8px; height: 76px; flex: none; border-radius: 12px; background: rgba(255,255,255,0.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 28px; line-height: 32px; font-weight: 700; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2"></rect></svg>End workout</a>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paused":{"editor":"boolean","default":false},"rest":{"editor":"boolean","default":false},"go":{"editor":"boolean","default":false},"zone":{"editor":"boolean","default":false},"still":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return; /* a wrapper's copy stays still until it is tapped */
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+this.startTick();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearInterval(this.timer);
+clearTimeout(this.goTimer);
+clearTimeout(this.bloomTimer);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return; /* a wrapper's copy never listens */
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Live.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+/* the viewer may rebuild a board while another page is up: pick the session up where it was left */
+const sn = (!this.woke && !h.fresh && h.snaps) ? h.snaps['Live.dc.html'] : null;
+this.woke = true;
+if (sn) { this.setState(sn); clearTimeout(this.wakeT); this.wakeT = setTimeout(() => this.landed(h), 40); return; }
+this.landed(h);
+}
+landed(h) {
+clearTimeout(this.goTimer);
+clearTimeout(this.bloomTimer);
+const next = { paused: !!h.paused, still: false };
+if (h.fresh) Object.assign(next, { fresh: true, resumed: false, t: 0, base: 0, doneAt: 0, round: 1, i: 0, phase: 'work', rest: null, count: 0, hr: 118, bloom: null });
+this.setState(next);
+this.startTick();
+}
+startTick() {
+clearInterval(this.timer);
+this.timer = setInterval(() => this.tick(), 1000);
+}
+plan() {
+const h = this.hand || {};
+const sets = {
+rounds: { total: 1920, kg: [16, 20, 24], moves: [['Goblet squat', '10 reps'], ['Clean and press', '5 each side'], ['Row', '8 each side'], ['Halo', '5 each way'], ['Swing', '15 reps']] },
+bar: { total: 1440, kg: [50, 55, 60], moves: [['Bench press', '5 reps'], ['Bent-over row', '8 reps'], ['Dip', '8 reps']] }
+};
+const r = sets[h.routine] || sets.rounds;
+const kg = (h.weights && h.weights.length === 3) ? h.weights : r.kg;
+return { total: r.total, moves: r.moves, kg: kg };
+}
+view() {
+const s = this.state || {};
+const p = this.props || {};
+const paused = s.paused === undefined ? !!p.paused : s.paused;
+const phase = s.phase || (p.go ? 'go' : (p.rest ? 'rest' : 'work'));
+return {
+paused: paused,
+phase: phase,
+t: s.t || 0,
+base: s.base === undefined ? 760 : s.base,
+doneAt: s.doneAt === undefined ? 640 : s.doneAt,
+round: s.round === undefined ? 2 : s.round,
+i: s.i === undefined ? 1 : s.i,
+rest: s.rest == null ? 45 : s.rest,
+restOf: s.restOf || 60,
+hr: s.hr === undefined ? (paused ? 151 : (phase === 'rest' ? 148 : (phase === 'go' ? 144 : 164))) : s.hr,
+count: s.count || 0,
+still: s.still === undefined ? !!p.still : s.still
+};
+}
+tick() {
+const s = this.state || {};
+const v = this.view();
+const next = {};
+if (!v.paused) next.t = (v.t + 1) % 600;
+const zoneOf = (n) => (n >= 160 ? 4 : (n >= 140 ? 3 : 2));
+const target = v.paused ? 151 : (v.phase === 'rest' ? 146 : (s.fresh ? Math.min(164, 122 + v.count * 9) : 164));
+const hr = v.hr + Math.max(-2, Math.min(2, target - v.hr));
+next.hr = hr;
+if (!v.paused && zoneOf(hr) !== zoneOf(v.hr)) {
+this.bloomN = (this.bloomN || 0) + 1;
+next.bloom = { up: zoneOf(hr) > zoneOf(v.hr), n: this.bloomN };
+clearTimeout(this.bloomTimer);
+this.bloomTimer = setTimeout(() => this.setState({ bloom: null }), 950);
+}
+if (s.phase === 'rest') {
+/* as on today's watch, the rest keeps counting while the workout is paused */
+if (v.rest - 1 <= 0) {
+next.phase = 'go';
+next.rest = null;
+clearTimeout(this.goTimer);
+this.goTimer = setTimeout(() => this.nextRound(), 600);
+} else {
+next.rest = v.rest - 1;
+}
+}
+this.setState(next);
+}
+nextRound() {
+const v = this.view();
+if (v.round >= 3) return;
+this.setState({ phase: 'work', rest: null, round: v.round + 1, i: 0 });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { snaps: Object.assign({}, hand.snaps, { 'Live.dc.html': this.state || {} }), dest: dest, t: Date.now() }))); } catch (e) {} };
+const v = this.view();
+const R = this.plan();
+const paused = v.paused;
+const work = v.phase === 'work';
+const resting = v.phase === 'rest';
+const go = v.phase === 'go';
+const last = R.moves.length - 1;
+const per = Math.round(R.total / 3 / R.moves.length);
+const total = v.base + v.t;
+const upNext = Math.min(3, v.round + 1);
+const three = resting && v.rest <= 3;
+const m = R.moves[Math.min(v.i, last)];
+const clock = (n) => Math.floor(n / 60) + ':' + (n % 60 < 10 ? '0' : '') + (n % 60);
+const drained = 'radial-gradient(120% 80% at 0% 0%, #5C474F 0%, rgba(92,71,79,0) 60%), radial-gradient(110% 90% at 100% 100%, #392E3E 0%, rgba(57,46,62,0) 65%), #503C43';
+const wobble = [0, 1, 2, 2, 1, 0, -1, -1];
+const beat = ' l6 0 q2 -3.5 4 0 l3 0 l1.5 3 l2.5 -13 l3 17 l2.5 -7 l3.5 0 q3 -5 6 0 l1 0';
+const bpm = paused ? v.hr : v.hr + wobble[v.t % 8];
+const zoneN = v.hr >= 160 ? 4 : (v.hr >= 140 ? 3 : 2);
+const bloom = p.zone ? { up: true, n: 0, loop: true } : (s.bloom || null);
+const C = 552.9;
+const f = (x) => Math.max(0, Math.min(x, R.total)) / R.total * C;
+const SELF = 'Live.dc.html';
+const mine = ['Live.dc.html', 'Controls.dc.html'];
+const pages = (hand.pages && hand.pages.indexOf(SELF) >= 0) ? hand.pages : mine;
+const at = pages.indexOf(SELF);
+const nextHref = pages[(at + 1) % pages.length];
+const dotOn = (n) => (n < pages.length ? 'block' : 'none');
+const dotInk = (n) => (n === at ? '#FFFFFF' : 'rgba(255,255,255,0.4)');
+const resume = () => {
+this.setState({ paused: false, resumed: true, hr: v.hr });
+this.startTick();
+};
+const done = () => {
+if (v.i < last) {
+this.setState({ i: v.i + 1, base: v.base + per, count: v.count + 1 });
+return;
+}
+if (v.round < 3) this.setState({ phase: 'rest', rest: 10, restOf: 10, base: v.base + per, doneAt: total + per, count: v.count + 1 });
+};
+const skip = () => {
+clearTimeout(this.goTimer);
+this.nextRound();
+this.startTick();
+};
+const keep = () => {
+this.setState({ still: false });
+this.startTick();
+};
+const pauseHere = () => {
+this.setState({ still: false, paused: true });
+this.startTick();
+};
+const finishing = work && !paused && v.round >= 3 && v.i >= last;
+const headRound = go ? upNext : v.round;
+const mins = Math.round(R.total / 60);
+return {
+dir: 'wb',
+bg: paused ? drained : 'var(--wbg)',
+kindIcon: paused ? 'none' : 'block',
+pauseIcon: paused ? 'block' : 'none',
+heldO: paused ? 0.65 : 1,
+head: paused ? 'Paused · ' + headRound + ' of 3' : 'Round ' + headRound + ' of 3',
+ringCls: three ? 'tk' : '',
+ringLabel: resting ? 'The rest, counting down' : (go ? 'Go' : Math.floor(total / 60) + ' minutes ' + (total % 60) + ' of ' + mins + ': round ' + v.round + ' under way'),
+workD: work ? 'inline' : 'none',
+doneD: work && v.doneAt > 0 ? 'inline' : 'none',
+restD: work ? 'none' : 'inline',
+nowOff: (-(f(v.doneAt) + 10.1)).toFixed(1),
+arcNow: Math.max(1, Math.min(f(total) - f(v.doneAt) - 14, C - f(v.doneAt) - 20)).toFixed(1),
+arcDone: Math.max(1, f(v.doneAt) - 20.3).toFixed(1),
+arcRest: go ? (C - 14).toFixed(1) : Math.max(1, (v.restOf - v.rest) / v.restOf * C - 16).toFixed(1),
+restInk: three ? '#FFC4B5' : '#FFFFFF',
+restO: go || three ? 1 : 0.6,
+restGlow: (go || three) && !paused ? 'drop-shadow(0 0 9px var(--glow))' : 'none',
+glow: paused ? 'none' : 'drop-shadow(0 0 9px var(--glow))',
+numCls: go ? 'gp' : '',
+numSize: go ? '76px' : (resting ? '64px' : '52px'),
+numLine: go ? '78px' : (resting ? '66px' : '54px'),
+clock: go ? 'GO' : (resting ? clock(v.rest) : clock(total)),
+kgD: work ? 'block' : 'none',
+kg: R.kg[v.round - 1] + ' kg',
+move: go ? R.moves[0][0] : (resting ? 'Rest' : m[0]),
+dose: go ? 'Round ' + upNext : (resting ? 'Round ' + upNext + ' next' : m[1] + ' · move ' + (Math.min(v.i, last) + 1) + ' of ' + R.moves.length),
+zone: bloom ? 'Z' + zoneN + (bloom.up ? ' ↑' : ' ↓') : 'Z' + zoneN,
+zoneCls: bloom ? (bloom.loop ? 'zl' : (bloom.n % 2 ? 'zp' : 'zq')) : '',
+zonePad: bloom ? '0 5px' : '0',
+zoneBg: bloom ? '#FFFFFF' : 'transparent',
+zoneInk: bloom ? '#8C2F51' : '#FFFFFF',
+bloomUp: bloom && bloom.up ? (bloom.loop ? 'zbl' : (bloom.n % 2 ? 'zbu' : 'zbv')) : '',
+bloomDown: bloom && !bloom.up ? (bloom.n % 2 ? 'zbd' : 'zbe') : '',
+bloomO: p.zone ? 0.9 : 0,
+beatS: (Math.round(6000 / bpm) / 100).toFixed(2) + 's',
+bpm: bpm,
+kcal: Math.floor(total * 0.279),
+ecg: 'M0 13' + beat + beat + beat + beat + beat + beat,
+act: paused ? resume : (resting ? skip : done),
+actLabel: paused ? 'Resume' : (resting ? 'Skip' : 'Done'),
+actSize: paused ? '30px' : '32px',
+actD: finishing ? 'none' : 'flex',
+actV: go && !paused ? 'hidden' : 'visible',
+finD: finishing ? 'flex' : 'none',
+toFinish: pass('Finish.dc.html', { kind: 'rounds', pages: pages, paused: false }),
+stillD: v.still ? 'flex' : 'none',
+keep: keep,
+pauseHere: pauseHere,
+nextHref: nextHref,
+toNext: pass(nextHref, { pages: pages, paused: paused, kind: 'rounds' }),
+d0: dotOn(0), d1: dotOn(1), d2: dotOn(2), d3: dotOn(3),
+c0: dotInk(0), c1: dotInk(1), c2: dotInk(2), c3: dotInk(3)
+};
+}
+}
+</script>
+</body>
+</html>

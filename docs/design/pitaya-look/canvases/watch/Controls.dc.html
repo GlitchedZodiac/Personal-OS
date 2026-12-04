@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, end, pause, lock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.ct{height:150px;border:0;border-radius:12px;background:var(--panel);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:28px;line-height:32px;font-weight:700;cursor:pointer;padding:0;text-decoration:none}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: {{ bg }}; padding: 26px 20px 0; display: flex; flex-direction: column">
+<a href="{{ nextHref }}" onClick="{{ toNext }}" aria-label="Next page" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><i style="display: {{ d0 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c0 }}"></i><i style="display: {{ d1 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c1 }}"></i><i style="display: {{ d2 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c2 }}"></i><i style="display: {{ d3 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c3 }}"></i></a>
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="c-time" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="9.14" fill="none" stroke="currentColor" stroke-width="2.35"></circle><path fill="none" stroke="currentColor" stroke-width="2.03" stroke-linecap="round" stroke-linejoin="round" d="M11.76 6.21v6.09l4.5 2.87"></path><circle cx="11.76" cy="12.22" r="1.26"></circle></g></symbol>
+<symbol id="c-rounds" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span aria-live="polite" style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap"><svg width="24" height="24" aria-hidden="true" style="display: {{ clockIcon }}"><use href="#c-time"></use></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ pauseIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg>{{ head }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div style="margin-top: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="Finish.dc.html" onClick="{{ toEnd }}" class="ct" style="background: {{ endBg }}; color: {{ endInk }}; box-shadow: {{ endShadow }}"><svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2"></rect></svg>End</a>
+<button type="button" class="ct" onClick="{{ toggle }}" style="background: {{ goBg }}; color: {{ goInk }}; box-shadow: {{ goShadow }}"><svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ barsIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg><svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ playIcon }}"><path d="M7.4 5.3v13.4a1.3 1.3 0 0 0 2 1.1l10.3-6.7a1.3 1.3 0 0 0 0-2.2L9.4 4.2a1.3 1.3 0 0 0-2 1.1Z"></path></svg>{{ goLabel }}</button>
+<button type="button" class="ct"><svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path><rect x="4.8" y="10" width="14.4" height="11" rx="2.8" fill="currentColor"></rect></svg>Lock</button>
+<button type="button" class="ct" style="display: {{ repeatDisplay }}"><svg width="46" height="46" aria-hidden="true"><use href="#c-rounds"></use></svg>Repeat set</button>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paused":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Controls.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.setState({ paused: !!h.paused });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props;
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const paused = s.paused === undefined ? !!p.paused : s.paused;
+const drained = 'radial-gradient(120% 80% at 0% 0%, #5C474F 0%, rgba(92,71,79,0) 60%), radial-gradient(110% 90% at 100% 100%, #392E3E 0%, rgba(57,46,62,0) 65%), #503C43';
+const white = { bg: '#FFFFFF', ink: '#8C2F51', shadow: '0 8px 20px rgba(46,12,44,0.35)' };
+const quiet = { bg: 'var(--panel)', ink: '#FFFFFF', shadow: 'none' };
+const SELF = 'Controls.dc.html';
+const mine = ['Live.dc.html', 'Controls.dc.html'];
+const pages = (hand.pages && hand.pages.indexOf(SELF) >= 0) ? hand.pages : mine;
+const at = pages.indexOf(SELF);
+const nextHref = pages[(at + 1) % pages.length];
+const dotOn = (i) => (i < pages.length ? 'block' : 'none');
+const dotInk = (i) => (i === at ? '#FFFFFF' : 'rgba(255,255,255,0.4)');
+const end = paused ? quiet : white;
+const go = paused ? white : quiet;
+return {
+bg: paused ? drained : 'var(--wbg)',
+head: paused ? 'Paused · 12:40' : '12:40',
+clockIcon: paused ? 'none' : 'block',
+pauseIcon: paused ? 'block' : 'none',
+endBg: end.bg, endInk: end.ink, endShadow: end.shadow,
+goBg: go.bg, goInk: go.ink, goShadow: go.shadow,
+barsIcon: paused ? 'none' : 'block',
+playIcon: paused ? 'block' : 'none',
+goLabel: paused ? 'Resume' : 'Pause',
+nextHref: nextHref,
+d0: dotOn(0), d1: dotOn(1), d2: dotOn(2), d3: dotOn(3),
+c0: dotInk(0), c1: dotInk(1), c2: dotInk(2), c3: dotInk(3),
+toNext: pass(nextHref, { pages: pages, paused: paused }),
+toEnd: pass('Finish.dc.html', { pages: pages, paused: false }),
+repeatDisplay: (!hand.kind || hand.kind === 'weights') ? 'flex' : 'none',
+toggle: () => this.setState({ paused: !paused })
+};
+}
+}
+</script>
+</body>
+</html>

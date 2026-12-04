@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, a walk on the map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--panel:rgba(46,12,44,0.34)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.oc{flex:1;min-width:0;height:72px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.oc b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:26px;line-height:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.oc span{font-size:24px;line-height:28px;font-weight:600}
+.hc{flex:none;width:90px;box-sizing:border-box;padding:0 6px;align-items:stretch}
+@keyframes hb{0%{transform:scale(1)}18%{transform:scale(1.24)}42%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes ecm{to{transform:translateX(-33px)}}
+@keyframes pl{0%{transform:scale(0.6);opacity:0.9}100%{transform:scale(2.8);opacity:0}}
+@keyframes gp{0%,100%{opacity:1}50%{opacity:0.3}}
+.hb{transform-origin:center;animation:hb 0.536s ease-out infinite}
+.ecm{animation:ecm 0.536s linear infinite}
+.pl{transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite}
+.gp{animation:gp 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: #232A30">
+
+<a href="{{ nextHref }}" onClick="{{ toNext }}" aria-label="Next page" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><i style="display: {{ d0 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c0 }}"></i><i style="display: {{ d1 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c1 }}"></i><i style="display: {{ d2 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c2 }}"></i><i style="display: {{ d3 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c3 }}"></i></a>
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="k-walk" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.08 9.33c.05-.93.89-1.46 1.63-.99l2.39 1.42c.75.45 1.4.44 1.93-.07l2.12-2.13c.48-.48 1.22-.43 1.67.05l2.15 2.37-1.54 1.16a.69.69 0 0 0 .8 1.12l1.71-1.15 1.16 1.09-1.35.98c-.73.51-.06 1.56.7 1.16l1.8-.99 3.44 1.55c1.07.49 1.75 1.31 1.76 2.29-2.43.8-5.48 1.11-8.34.87L2.05 15.93Zm-.19 8.19 11.43 1.56c3.0.37 6.22.15 9.22-.68l-.25.91c-.21.71-.64 1.13-1.43 1.31-2.54.54-4.91.62-7.78.24L2.84 19.54c-.67-.09-1.05-.6-1.01-1.24Z"></path></g></symbol>
+<symbol id="k-heart" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></symbol>
+<symbol id="k-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+</defs></svg>
+
+<div role="img" aria-label="The map, tilted: streets, a park with a pond, and the walk so far as a pink line" style="position: absolute; left: 0; top: 0; width: 396px; height: 340px; perspective: 900px; perspective-origin: 50% 100%; overflow: hidden">
+<svg width="900" height="900" viewBox="0 0 900 900" style="position: absolute; left: -252px; top: -560px; transform: rotateX(55deg); transform-origin: 50% 100%; filter: {{ mapF }}">
+<rect width="900" height="900" fill="#232A30"></rect>
+<path d="M400 420 C380 300 440 170 580 150 C720 130 800 230 790 350 C780 470 690 560 560 550 C470 545 410 500 400 420 Z" fill="#20392D"></path>
+<ellipse cx="590" cy="320" rx="62" ry="46" transform="rotate(-14 590 320)" fill="#1B3D59"></ellipse>
+<g fill="none" stroke="#3B464E" stroke-linecap="round">
+<path d="M300 0 V900" stroke-width="16"></path>
+<path d="M0 740 H900" stroke-width="16"></path>
+<path d="M140 0 V900" stroke-width="9"></path>
+<path d="M0 560 H420" stroke-width="9"></path>
+<path d="M0 380 H398" stroke-width="9"></path>
+<path d="M0 180 H430" stroke-width="9"></path>
+<path d="M0 60 H900" stroke-width="9"></path>
+<path d="M840 0 V900" stroke-width="9"></path>
+<path d="M480 560 V900" stroke-width="9"></path>
+<path d="M660 540 V900" stroke-width="9"></path>
+<path d="M0 860 H900" stroke-width="9"></path>
+</g>
+<g fill="#2D363E">
+<rect x="160" y="400" width="52" height="64" rx="4"></rect><rect x="224" y="400" width="56" height="40" rx="4"></rect><rect x="160" y="478" width="120" height="60" rx="4"></rect>
+<rect x="160" y="200" width="60" height="70" rx="4"></rect><rect x="232" y="200" width="48" height="160" rx="4"></rect><rect x="160" y="284" width="60" height="76" rx="4"></rect>
+<rect x="320" y="200" width="70" height="60" rx="4"></rect><rect x="320" y="274" width="56" height="86" rx="4"></rect>
+<rect x="320" y="400" width="60" height="140" rx="4"></rect>
+<rect x="160" y="580" width="120" height="60" rx="4"></rect><rect x="160" y="654" width="52" height="66" rx="4"></rect><rect x="224" y="654" width="56" height="66" rx="4"></rect>
+<rect x="320" y="580" width="140" height="56" rx="4"></rect><rect x="320" y="650" width="60" height="70" rx="4"></rect><rect x="394" y="650" width="66" height="70" rx="4"></rect>
+<rect x="500" y="590" width="140" height="130" rx="4"></rect><rect x="680" y="580" width="140" height="60" rx="4"></rect><rect x="680" y="654" width="140" height="66" rx="4"></rect>
+<rect x="20" y="400" width="100" height="140" rx="4"></rect><rect x="20" y="200" width="100" height="160" rx="4"></rect><rect x="20" y="580" width="100" height="140" rx="4"></rect>
+<rect x="160" y="80" width="120" height="80" rx="4"></rect><rect x="320" y="80" width="100" height="80" rx="4"></rect><rect x="20" y="80" width="100" height="80" rx="4"></rect>
+<rect x="160" y="760" width="120" height="80" rx="4"></rect><rect x="320" y="760" width="140" height="80" rx="4"></rect><rect x="500" y="760" width="140" height="80" rx="4"></rect>
+</g>
+<g fill="none" stroke="#3E5A49" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11">
+<path d="M440 560 C500 560 520 500 560 460 C610 410 690 400 700 330 C708 270 650 220 580 230 C510 240 470 300 480 360 C488 410 520 440 560 460"></path>
+<path d="M580 230 C570 200 580 170 600 152"></path>
+</g>
+<g style="display: {{ routeD }}">
+<path d="M300 740 V600 Q300 560 340 560 H440 C500 560 520 500 560 460 C610 410 690 400 700 330 C708 270 650 220 580 230 C510 240 470 300 480 360" fill="none" stroke="#FF5E9A" stroke-opacity="0.38" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M300 740 V600 Q300 560 340 560 H440 C500 560 520 500 560 460 C610 410 690 400 700 330 C708 270 650 220 580 230 C510 240 470 300 480 360" fill="none" stroke="#FF9CC2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="300" cy="740" r="12" fill="#232A30" stroke="#FF9CC2" stroke-width="6"></circle>
+<circle class="{{ plClass }}" cx="480" cy="360" r="18" fill="none" stroke="#FFFFFF" stroke-width="5"></circle>
+</g>
+</svg>
+</div>
+
+<span aria-hidden="true" style="position: absolute; left: 205px; top: 119px; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; background: {{ dotBg }}; border: 5px solid #FFFFFF; box-shadow: {{ dotGlow }}; display: {{ dotD }}"></span>
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 396px; height: 150px; background: linear-gradient(to bottom, #A63D63 0px, #A63D63 30px, rgba(166,61,99,0.72) 72px, rgba(166,61,99,0) 150px); filter: {{ drain }}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 248px; width: 396px; height: 236px; background: radial-gradient(110% 120% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, #000 46px); mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, #000 46px); filter: {{ drain }}"></div>
+
+<div style="position: absolute; left: 20px; top: 26px; width: 356px; height: 40px; box-sizing: border-box; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap"><svg width="24" height="24" aria-hidden="true" style="display: {{ kindIcon }}"><use href="#k-walk"></use></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ pauseIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg>{{ head }}<span style="margin-left: 6px; display: flex; align-items: center; gap: 6px"><i class="{{ gpsClass }}" style="width: 10px; height: 10px; border-radius: 50%; background: {{ gpsInk }}; display: block"></i>{{ gpsLabel }}</span></span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<a href="MapLook.dc.html" onClick="{{ toMap }}" aria-label="Look around the map" style="position: absolute; left: 0; top: 70px; width: 366px; height: 214px"></a>
+
+<button type="button" class="sg" onClick="{{ resume }}" style="position: absolute; left: 88px; top: 208px; width: 220px; height: 76px; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ resumeDisplay }}; align-items: center; justify-content: center; gap: 8px; font-size: 32px; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.4 5.3v13.4a1.3 1.3 0 0 0 2 1.1l10.3-6.7a1.3 1.3 0 0 0 0-2.2L9.4 4.2a1.3 1.3 0 0 0-2 1.1Z"></path></svg>Resume</button>
+
+<div style="position: absolute; left: 20px; top: 290px; width: 356px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: flex-end; justify-content: space-between; opacity: {{ heldO }}">
+<span style="display: flex; align-items: baseline; gap: 6px"><b class="sg" style="font-size: 64px; line-height: 62px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{ km }}</b><span style="font-size: 24px; line-height: 28px; font-weight: 600; display: {{ kmPlain }}">km</span><span style="align-self: flex-end; padding-bottom: 5px; flex-direction: column; font-size: 24px; line-height: 25px; font-weight: 600; display: {{ kmHeld }}"><span>km</span><span>held</span></span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end"><b class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">{{ clock }}</b><span style="display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="20" height="20" role="img" aria-label="Calories burned"><use href="#k-flame"></use></svg><b class="sg" style="font-size: 26px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{ kcal }}</b>kcal</span></span>
+</div>
+
+<div style="position: absolute; left: 24px; top: 360px; width: 348px; display: flex; gap: 8px">
+<span class="oc" style="opacity: {{ heldO }}"><b>{{ pace }}</b><span>/km</span></span>
+<span class="oc" style="opacity: {{ heldO }}"><b>{{ up }}</b><span>m up</span></span>
+<span class="oc" style="opacity: {{ heldO }}"><b>{{ steps }}</b><span>steps</span></span>
+<span class="oc hc"><span style="display: flex; align-items: center; justify-content: center; gap: 4px"><svg class="hb" width="20" height="20" role="img" aria-label="Heart rate, beating in time" style="animation-duration: {{ beatS }}"><use href="#k-heart"></use></svg><b>{{ bpm }}</b></span><span style="display: flex; align-items: center; gap: 5px"><svg height="24" aria-hidden="true" style="flex: 1 1 0; width: 0; min-width: 0; height: 24px; overflow: hidden"><path class="ecm" d="{{ ecg }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-duration: {{ beatS }}"></path></svg>Z1</span></span>
+</div>
+
+<div role="dialog" aria-label="{{ askLabel }}" style="position: absolute; z-index: 6; left: 0; top: 0; width: 396px; height: 484px; box-sizing: border-box; padding: 74px 34px 0; background: rgba(34,10,34,0.96); display: {{ askD }}; flex-direction: column; align-items: center">
+<span style="position: absolute; right: 32px; top: 29px; font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+<div class="sg" style="font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">{{ askTitle }}</div>
+<div style="margin-top: 2px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">{{ askSub }}</div>
+<button type="button" class="sg" onClick="{{ askFirst }}" style="align-self: stretch; margin-top: 12px; height: 76px; flex: none; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 32px; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ stillIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ againIcon }}"><path d="M7.4 5.3v13.4a1.3 1.3 0 0 0 2 1.1l10.3-6.7a1.3 1.3 0 0 0 0-2.2L9.4 4.2a1.3 1.3 0 0 0-2 1.1Z"></path></svg>{{ askFirstLabel }}</button>
+<button type="button" class="sg" onClick="{{ askSecond }}" style="align-self: stretch; margin-top: 8px; height: 76px; flex: none; border: 0; border-radius: 12px; background: rgba(255,255,255,0.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ askSecondLabel }}</button>
+<a href="Finish.dc.html" onClick="{{ toEnd }}" class="sg" style="align-self: stretch; margin-top: 8px; height: 76px; flex: none; border-radius: 12px; background: rgba(255,255,255,0.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 28px; line-height: 32px; font-weight: 700; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2"></rect></svg>End workout</a>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paused":{"editor":"boolean","default":false},"searching":{"editor":"boolean","default":false},"nogps":{"editor":"boolean","default":false},"lost":{"editor":"boolean","default":false},"still":{"editor":"boolean","default":false},"again":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return; /* a wrapper's copy: no clock, never listens */
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+this.tick();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearInterval(this.timer);
+}
+tick() {
+clearInterval(this.timer);
+this.timer = setInterval(() => {
+const s = this.state || {};
+this.setState({ t: ((s.t || 0) + 1) % 600 });
+}, 1000);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return; /* a wrapper's copy never listens */
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Walk.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+/* the viewer may rebuild a board while another page is up: pick the session up where it was left */
+const sn = (!this.woke && !h.fresh && h.snaps) ? h.snaps['Walk.dc.html'] : null;
+this.woke = true;
+if (sn) { this.setState(sn); clearTimeout(this.wakeT); this.wakeT = setTimeout(() => this.landed(h), 40); return; }
+this.landed(h);
+}
+landed(h) {
+const s = this.state || {};
+const was = s.paused === undefined ? !!(this.props || {}).paused : s.paused;
+const now = !!h.paused;
+if (h.fresh) { this.tick(); this.setState({ paused: false, resumed: false, t: 0, heldT: 0, r0: 0 }); return; }
+if (was && !now) { this.tick(); this.setState({ paused: false, resumed: true, t: s.heldT || 0, r0: s.heldT || 0 }); return; }
+if (!was && now) { this.setState({ paused: true, heldT: s.t || 0 }); return; }
+this.setState({ paused: now });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props;
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { snaps: Object.assign({}, hand.snaps, { 'Walk.dc.html': this.state || {} }), dest: dest, t: Date.now() }))); } catch (e) {} };
+const paused = s.paused === undefined ? !!p.paused : s.paused;
+const searching = !!p.searching;
+const nogps = !!p.nogps;
+const lost = !!p.lost; /* had a fix, then lost it: the line stays, the dot stops pulsing */
+const noFix = searching || nogps;
+const held = s.heldT || 0;
+const resume = () => {
+this.tick();
+this.setState({ paused: false, resumed: true, again: false, t: held, r0: held });
+};
+/* the idle prompt ("Still training?") and its mirror on a paused walk ("Walking again?") */
+const still = s.still === undefined ? !!p.still : s.still;
+const again = paused && (s.again === undefined ? !!p.again : s.again);
+const pauseHere = () => this.setState({ still: false, paused: true, heldT: s.t || 0 });
+const keep = () => {
+this.tick();
+this.setState({ still: false });
+};
+const stay = () => this.setState({ again: false });
+const t = noFix ? 0 : (paused ? held : (s.t || 0));
+const total = searching ? 18 : (nogps ? 678 : 2011 + t);
+const m = Math.floor(total / 60);
+const sec = total % 60;
+const steps = searching ? 24 : (nogps ? 1480 : 6240 + t * 2);
+const wobble = [0, 1, 1, 0, -1, -2, -1, 0];
+const beat = ' l6 0 q2 -3.5 4 0 l3 0 l1.5 3 l2.5 -13 l3 17 l2.5 -7 l3.5 0 q3 -5 6 0 l1 0';
+const since = (t - (s.r0 || 0) + 600) % 600;
+const bpm = searching ? 96 : (nogps ? 108 : (paused ? 98 : (s.resumed ? Math.min(112, 98 + since * 2) : 112) + wobble[t % 8]));
+const kcalNow = searching ? 2 : (nogps ? 62 : 186 + Math.floor(t / 8));
+const stepsText = steps > 9999 ? (steps / 1000).toFixed(1) + 'k' : (steps < 1000 ? String(steps) : Math.floor(steps / 1000) + ',' + String(steps % 1000).padStart(3, '0'));
+const SELF = 'Walk.dc.html';
+const mine = ['Walk.dc.html', 'Heart.dc.html', 'Controls.dc.html'];
+const pages = (hand.pages && hand.pages.indexOf(SELF) >= 0) ? hand.pages : mine;
+const at = pages.indexOf(SELF);
+const nextHref = pages[(at + 1) % pages.length];
+const dotOn = (i) => (i < pages.length ? 'block' : 'none');
+const dotInk = (i) => (i === at ? '#FFFFFF' : 'rgba(255,255,255,0.4)');
+return {
+nextHref: nextHref,
+toNext: pass(nextHref, { pages: pages, paused: paused, kind: 'walk' }),
+d0: dotOn(0), d1: dotOn(1), d2: dotOn(2), d3: dotOn(3),
+c0: dotInk(0), c1: dotInk(1), c2: dotInk(2), c3: dotInk(3),
+toMap: pass('MapLook.dc.html', { back: 'Walk.dc.html', pages: pages, paused: paused, kind: 'walk', kcal: kcalNow, bpm: bpm, steps: stepsText }),
+mapF: paused ? 'saturate(0.15) brightness(0.8)' : 'none',
+drain: paused ? 'saturate(0.25) brightness(0.75)' : 'none',
+routeD: noFix ? 'none' : 'inline',
+dotD: noFix ? 'none' : 'block',
+gpsClass: (noFix || lost) ? '' : 'gp',
+gpsInk: (noFix || lost) ? 'rgba(255,255,255,0.6)' : '#8DF0B4',
+gpsLabel: (searching || lost) ? 'Searching' : (nogps ? 'No GPS' : 'GPS'),
+plClass: (paused || lost) ? '' : 'pl',
+dotBg: paused ? '#B9A3AC' : '#FF5E9A',
+dotGlow: paused ? 'none' : '0 0 14px rgba(255,94,154,0.9)',
+kindIcon: paused ? 'none' : 'block',
+pauseIcon: paused ? 'block' : 'none',
+heldO: paused ? 0.65 : 1,
+resumeDisplay: (paused && !again) ? 'flex' : 'none',
+resume: resume,
+askD: (still || again) ? 'flex' : 'none',
+askLabel: again ? 'Walking again? Resume, stay paused, or end the workout' : 'Still training? Pause, keep going, or end the workout',
+askTitle: again ? 'Walking again?' : 'Still training?',
+askSub: again ? 'Paused for 14 min' : 'No movement for 8 min',
+askFirst: again ? resume : pauseHere,
+askFirstLabel: again ? 'Resume' : 'Pause',
+askSecond: again ? stay : keep,
+askSecondLabel: again ? 'Stay paused' : 'Keep going',
+stillIcon: again ? 'none' : 'block',
+againIcon: again ? 'block' : 'none',
+toEnd: pass('Finish.dc.html', { pages: pages, paused: false, kind: 'walk' }),
+head: paused ? 'Paused' : 'Walk',
+kmPlain: paused ? 'none' : 'inline',
+kmHeld: paused ? 'flex' : 'none',
+pace: (paused || searching) ? '\u2013:\u2013\u2013' : (nogps ? '10:52' : '10:44'),
+up: searching ? '+0' : (nogps ? '+8' : '+24'),
+beatS: (Math.round(6000 / bpm) / 100).toFixed(2) + 's',
+km: searching ? '0.00' : (nogps ? '1.04' : (3.12 + t * 0.0016).toFixed(2)),
+clock: m + ':' + (sec < 10 ? '0' : '') + sec,
+steps: stepsText,
+bpm: bpm,
+kcal: kcalNow,
+ecg: 'M0 13' + beat + beat + beat + beat + beat
+};
+}
+}
+</script>
+</body>
+</html>

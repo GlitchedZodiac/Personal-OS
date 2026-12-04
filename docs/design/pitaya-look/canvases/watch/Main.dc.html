@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.wr{margin-top:8px;display:flex;gap:8px}
+.wt{flex:1;min-width:0;height:104px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#FFFFFF;font-size:24px;line-height:28px;font-weight:600;white-space:nowrap}
+.sc{scrollbar-width:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 572px;mask-size:100% 572px}
+.sc::-webkit-scrollbar{display:none}
+@keyframes hm{to{-webkit-mask-position:0px 0px;mask-position:0px 0px}}
+@supports (animation-timeline: scroll()){.sc{animation:hm linear both;animation-timeline:scroll(self);animation-range:0px 56px}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg)">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="w-rounds" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+<symbol id="w-bolt" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.86 1.88c.67-.79 1.72-.27 1.57.68l-1.14 6.86h5.59c.83 0 1.27.86.74 1.5l-11.01 11.3c-.71.72-1.7.2-1.51-.77l1.49-7.59H4.16c-.82 0-1.23-.85-.72-1.47Z"></path></g></symbol>
+<symbol id="w-walk" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.08 9.33c.05-.93.89-1.46 1.63-.99l2.39 1.42c.75.45 1.4.44 1.93-.07l2.12-2.13c.48-.48 1.22-.43 1.67.05l2.15 2.37-1.54 1.16a.69.69 0 0 0 .8 1.12l1.71-1.15 1.16 1.09-1.35.98c-.73.51-.06 1.56.7 1.16l1.8-.99 3.44 1.55c1.07.49 1.75 1.31 1.76 2.29-2.43.8-5.48 1.11-8.34.87L2.05 15.93Zm-.19 8.19 11.43 1.56c3.0.37 6.22.15 9.22-.68l-.25.91c-.21.71-.64 1.13-1.43 1.31-2.54.54-4.91.62-7.78.24L2.84 19.54c-.67-.09-1.05-.6-1.01-1.24Z"></path></g></symbol>
+<symbol id="w-rope" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" d="M12.33 4.89C6.77 5.62 2.36 9.22 2.36 13.72c0 3.89 3.26 6.43 7.54 6.43 4.19 0 7.57-2.65 7.57-6.16 0-3.05-2.68-5.1-5.89-5.1-3.13 0-5.52 1.98-5.52 4.41 0 2.24 1.95 3.71 4.34 3.71 2.64 0 3.04-2.74 5.17-4.03"></path><g transform="rotate(77 16.22 4.05)"><rect x="14.62" y="0.15" width="3.2" height="7.8" rx="1.26"></rect></g><g transform="rotate(62 18.83 11.15)"><rect x="17.26" y="7.23" width="3.14" height="7.84" rx="1.2"></rect></g></g></symbol>
+<symbol id="w-tread" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="m3.2 16.8 15.27-1.34c2.1-.19 3.65.94 3.72 2.74.07 1.80-1.15 3.11-3.08 3.11H3.69C2.05 21.31.9 20.43.9 19.1c0-1.22.82-2.18 2.3-2.3Zm15.75.49a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Z"></path><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m13.57 16.51 3.92-10.37M16.27 9.5h-4.93l-1.8-1.22"></path><path d="M16.5 3.25h5.4c.76 0 1.15.81.66 1.4l-1.12 1.38c-.26.32-.60.48-.98.48h-4.24c-.61 0-1.04-.62-.79-1.17l.65-1.43c.26-.5.35-.66.42-.66Z"></path></g></symbol>
+<symbol id="w-hike" viewBox="0 0 24 24"><g fill="currentColor"><path d="M1.18 18.82 9.9 4.35c.48-.79 1.57-.83 2.1-.07l4.10 5.96 1.48-2.09c.47-.64 1.36-.58 1.74.12l3.72 10.84c.2.63-.24 1.26-.91 1.26H12.00l4.25-3.66c.51-.46.46-.92-.22-1.19l-4.32-1.68 3.21-3.01-5.79 2.87c-.58.29-.59.84.04 1.17l3.47 1.78-5.85 3.72H2.04c-.80 0-1.27-.86-.86-1.55Z"></path></g></symbol>
+<symbol id="w-run" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="16.42" cy="4.83" r="2.08"></circle><path d="M10.65 7.2c1.32-.9 2.57-.9 3.9-.15l1.69 1.02c.55.35.93.89 1.12 1.5l.74 2.16 2.64-.59c1.49-.35 1.97 1.61.60 2.1l-3.65 1.17c-.74.22-1.43-.12-1.80-.8l-1.12-2.03-2.48 3.22 3.03 1.92c.71.42 1.05 1.12.98 1.87l-.36 3.3c-.17 1.58-2.54 1.43-2.52-.16l.04-2.63-4.27-2.17c-1.68-.85-1.86-2.13-.84-3.64l2.72-3.81-1.95.30-2.63 2.1c-1.13.89-2.5-.61-1.47-1.63L8.1 7.9c.32-.32.68-.51 1.15-.57Z"></path><path d="m7.92 15.85 2.68 1.39-2.29 2.32c-.52.51-1.19.69-1.89.46l-4.46-1.55c-1.48-.51-.96-2.64.60-2.35l3.79.73Z"></path></g></symbol>
+<symbol id="w-dumb" viewBox="0 0 24 24"><g fill="currentColor"><g transform="rotate(-34 12 12)"><rect x="5" y="10.65" width="14" height="2.7" rx="0.8"></rect><path d="m1.25 8.1 1.43-1.62h3.77l1.38 1.62v7.78L6.45 17.5H2.68l-1.43-1.62Zm14.92 0 1.4-1.62h3.75l1.43 1.62v7.78l-1.43 1.62h-3.75l-1.4-1.62Z"></path></g></g></symbol>
+<symbol id="w-gear" viewBox="0 0 24 24"><g fill="currentColor"><g transform="rotate(0 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(45 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(90 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(135 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(180 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(225 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(270 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(315 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><circle cx="12" cy="12" r="5.49" fill="none" stroke="currentColor" stroke-width="4.32"></circle></g></symbol>
+<symbol id="w-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+<symbol id="w-time" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="9.14" fill="none" stroke="currentColor" stroke-width="2.35"></circle><path fill="none" stroke="currentColor" stroke-width="2.03" stroke-linecap="round" stroke-linejoin="round" d="M11.76 6.21v6.09l4.5 2.87"></path><circle cx="11.76" cy="12.22" r="1.26"></circle></g></symbol>
+</defs></svg>
+
+<div class="sc" style="position: absolute; left: 0; top: 0; width: 396px; height: 484px; box-sizing: border-box; padding: 26px 20px 44px; overflow-x: hidden; overflow-y: {{ flow }}; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 40px, #000 88px); mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 40px, #000 88px); -webkit-mask-position: {{ mpos }}; mask-position: {{ mpos }}">
+
+<div style="margin-top: {{ shift }}; height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center">
+<span class="sg" style="font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em">Train</span>
+<a href="Ready.dc.html" aria-label="Readiness: ready. Open the readiness screen" style="margin: -12px 0 -12px 12px; height: 64px; display: flex; align-items: center; text-decoration: none; color: #FFFFFF"><span style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--panel); display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">Ready<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
+</div>
+
+<section style="margin-top: 6px; height: 156px; display: flex; align-items: center; gap: 14px">
+<div style="width: 112px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<div style="position: relative; width: 112px; height: 112px">
+<svg width="112" height="112" viewBox="0 0 112 112" fill="none" role="img" aria-label="6 workouts this week: 4 strength, 2 easy" style="transform: rotate(-90deg); overflow: visible"><circle cx="56" cy="56" r="49" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="12"></circle><circle cx="56" cy="56" r="49" stroke="#FFC4B5" stroke-width="12" stroke-linecap="round" stroke-dasharray="85.1 307.9" stroke-dashoffset="-214"></circle><circle cx="56" cy="56" r="49" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-dasharray="187.8 307.9" stroke-dashoffset="-8.8" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.8))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center">
+<span class="sg" style="font-size: 58px; line-height: 58px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">6</span>
+</div>
+</div>
+<span style="font-size: 24px; line-height: 28px; font-weight: 600">workouts</span>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; height: 62px"><span style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--panel); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" role="img" aria-label="Calories burned"><use href="#w-flame"></use></svg></span><span style="display: flex; flex-direction: column"><b class="sg" style="font-size: 34px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums">2,140</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">kcal</span></span></div>
+<div style="display: flex; align-items: center; gap: 10px; height: 62px"><span style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--panel); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" role="img" aria-label="Active time"><use href="#w-time"></use></svg></span><span style="display: flex; flex-direction: column"><b class="sg" style="font-size: 34px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums">4:12</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">active</span></span></div>
+</div>
+</section>
+
+<div class="wr">
+<a href="RoutineList.dc.html" class="wt"><svg width="42" height="42" aria-hidden="true"><use href="#w-rounds"></use></svg>Routines</a>
+<a href="Countdown.dc.html" onClick="{{ goFree }}" class="wt"><svg width="42" height="42" aria-hidden="true"><use href="#w-bolt"></use></svg>Freestyle</a>
+</div>
+<div class="wr">
+<a href="Countdown.dc.html" onClick="{{ goWalk }}" class="wt"><svg width="42" height="42" aria-hidden="true"><use href="#w-walk"></use></svg>Walk</a>
+<a href="RopeSetup.dc.html" class="wt"><svg width="42" height="42" aria-hidden="true"><use href="#w-rope"></use></svg>Rope</a>
+</div>
+<div class="wr">
+<a href="HikeMenu.dc.html" class="wt"><svg width="42" height="42" aria-hidden="true"><use href="#w-hike"></use></svg>Hike</a>
+<a href="Countdown.dc.html" onClick="{{ goTread }}" class="wt"><svg width="42" height="42" aria-hidden="true"><use href="#w-tread"></use></svg>Treadmill</a>
+</div>
+<div class="wr">
+<a href="Countdown.dc.html" onClick="{{ goRun }}" class="wt"><svg width="42" height="42" aria-hidden="true"><use href="#w-run"></use></svg>Trail run</a>
+<a href="Countdown.dc.html" onClick="{{ goWeights }}" class="wt"><svg width="42" height="42" aria-hidden="true"><use href="#w-dumb"></use></svg>Weights</a>
+</div>
+<a href="Settings.dc.html" onClick="{{ goSettings }}" style="margin-top: 8px; height: 76px; border-radius: 12px; background: var(--panel); display: flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none; color: #FFFFFF; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="30" height="30" aria-hidden="true"><use href="#w-gear"></use></svg>Settings</a>
+
+</div>
+
+<span style="position: absolute; right: 32px; top: 29px; font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"more":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+renderVals() {
+const more = !!this.props.more;
+const hand = {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const start = (to, kind, pages) => pass('Countdown.dc.html', { to: to, kind: kind, pages: pages, paused: false, trail: '' });
+return {
+goSettings: pass('Settings.dc.html', { keep: false }),
+goFree: start('Freestyle.dc.html', 'freestyle', ['Freestyle.dc.html', 'Heart.dc.html', 'Controls.dc.html']),
+goWalk: start('Walk.dc.html', 'walk', ['Walk.dc.html', 'Heart.dc.html', 'Controls.dc.html']),
+goTread: start('Treadmill.dc.html', 'treadmill', ['Treadmill.dc.html', 'Heart.dc.html', 'Controls.dc.html']),
+goRun: start('Run.dc.html', 'run', ['Run.dc.html', 'Heart.dc.html', 'Controls.dc.html']),
+goWeights: start('Weights.dc.html', 'weights', ['Weights.dc.html', 'Heart.dc.html', 'Controls.dc.html']),
+flow: more ? 'hidden' : 'auto',
+shift: more ? '-320px' : '0px',
+mpos: more ? '0px 0px' : '0px -88px'
+};
+}
+}
+</script>
+</body>
+</html>

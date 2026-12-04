@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, the voice log</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.sc{scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<div style="flex: none; height: 40px; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between">
+<a href="{{ backHref }}" onClick="{{ toBack }}" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ backLabel }}</a>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div class="sc" style="flex: 1; min-height: 0; margin-top: 4px; padding-bottom: 60px; overflow-x: hidden; overflow-y: auto">
+
+<h1 class="sg" style="margin: 0; padding: 0 12px; font-size: 29px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums">{{ title }}</h1>
+
+<div style="display: {{ emptyD }}; padding: 10px 12px 0">
+<div class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em">Nothing logged yet.</div>
+<p style="margin: 8px 0 0; font-size: 24px; line-height: 30px; font-weight: 500">Tap the mic and say what you did, like “8 swings, 24 kilos”. It shows up here with what was heard.</p>
+</div>
+
+<div style="display: {{ listD }}">
+<div style="padding: 2px 12px 0; display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums"><i aria-hidden="true" style="display: {{ hintDot }}; width: 10px; height: 10px; border-radius: 50%; background: #FFC4B5"></i>{{ hint }}</div>
+<div style="display: {{ e0.d }}; margin-top: 8px; border-radius: 12px; background: var(--panel); box-shadow: {{ e0.ring }}">
+<button type="button" onClick="{{ e0.tap }}" aria-expanded="{{ e0.open }}" style="width: 100%; min-height: 76px; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; padding: 10px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left; cursor: pointer; font-family: inherit">
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><span>{{ e0.time }}</span><span style="display: {{ e0.tagD }}; height: 32px; padding: 0 10px; border-radius: 8px; background: {{ e0.tagBg }}; color: {{ e0.tagInk }}; align-items: center; font-weight: 700; white-space: nowrap">{{ e0.tag }}</span></span>
+<span class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e0.strike }}; opacity: {{ e0.lineO }}">{{ e0.l1 }}</span>
+<span class="sg" style="display: {{ e0.l2D }}; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e0.strike }}; opacity: {{ e0.lineO }}">{{ e0.l2 }}</span>
+<span style="display: {{ e0.heardD }}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 500; opacity: {{ e0.lineO }}">{{ e0.heard }}</span>
+<span style="display: {{ e0.whyD }}; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFC4B5">{{ e0.why }}</span>
+</button>
+<div style="display: {{ e0.actD }}; padding: 0 12px 12px">
+<button type="button" class="sg" onClick="{{ e0.act }}" style="width: 100%; height: 76px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ e0.actLabel }}</button>
+</div>
+</div>
+<div style="display: {{ e1.d }}; margin-top: 8px; border-radius: 12px; background: var(--panel); box-shadow: {{ e1.ring }}">
+<button type="button" onClick="{{ e1.tap }}" aria-expanded="{{ e1.open }}" style="width: 100%; min-height: 76px; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; padding: 10px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left; cursor: pointer; font-family: inherit">
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><span>{{ e1.time }}</span><span style="display: {{ e1.tagD }}; height: 32px; padding: 0 10px; border-radius: 8px; background: {{ e1.tagBg }}; color: {{ e1.tagInk }}; align-items: center; font-weight: 700; white-space: nowrap">{{ e1.tag }}</span></span>
+<span class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e1.strike }}; opacity: {{ e1.lineO }}">{{ e1.l1 }}</span>
+<span class="sg" style="display: {{ e1.l2D }}; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e1.strike }}; opacity: {{ e1.lineO }}">{{ e1.l2 }}</span>
+<span style="display: {{ e1.heardD }}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 500; opacity: {{ e1.lineO }}">{{ e1.heard }}</span>
+<span style="display: {{ e1.whyD }}; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFC4B5">{{ e1.why }}</span>
+</button>
+<div style="display: {{ e1.actD }}; padding: 0 12px 12px">
+<button type="button" class="sg" onClick="{{ e1.act }}" style="width: 100%; height: 76px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ e1.actLabel }}</button>
+</div>
+</div>
+<div style="display: {{ e2.d }}; margin-top: 8px; border-radius: 12px; background: var(--panel); box-shadow: {{ e2.ring }}">
+<button type="button" onClick="{{ e2.tap }}" aria-expanded="{{ e2.open }}" style="width: 100%; min-height: 76px; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; padding: 10px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left; cursor: pointer; font-family: inherit">
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><span>{{ e2.time }}</span><span style="display: {{ e2.tagD }}; height: 32px; padding: 0 10px; border-radius: 8px; background: {{ e2.tagBg }}; color: {{ e2.tagInk }}; align-items: center; font-weight: 700; white-space: nowrap">{{ e2.tag }}</span></span>
+<span class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e2.strike }}; opacity: {{ e2.lineO }}">{{ e2.l1 }}</span>
+<span class="sg" style="display: {{ e2.l2D }}; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e2.strike }}; opacity: {{ e2.lineO }}">{{ e2.l2 }}</span>
+<span style="display: {{ e2.heardD }}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 500; opacity: {{ e2.lineO }}">{{ e2.heard }}</span>
+<span style="display: {{ e2.whyD }}; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFC4B5">{{ e2.why }}</span>
+</button>
+<div style="display: {{ e2.actD }}; padding: 0 12px 12px">
+<button type="button" class="sg" onClick="{{ e2.act }}" style="width: 100%; height: 76px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ e2.actLabel }}</button>
+</div>
+</div>
+<div style="display: {{ e3.d }}; margin-top: 8px; border-radius: 12px; background: var(--panel); box-shadow: {{ e3.ring }}">
+<button type="button" onClick="{{ e3.tap }}" aria-expanded="{{ e3.open }}" style="width: 100%; min-height: 76px; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; padding: 10px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left; cursor: pointer; font-family: inherit">
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><span>{{ e3.time }}</span><span style="display: {{ e3.tagD }}; height: 32px; padding: 0 10px; border-radius: 8px; background: {{ e3.tagBg }}; color: {{ e3.tagInk }}; align-items: center; font-weight: 700; white-space: nowrap">{{ e3.tag }}</span></span>
+<span class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e3.strike }}; opacity: {{ e3.lineO }}">{{ e3.l1 }}</span>
+<span class="sg" style="display: {{ e3.l2D }}; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e3.strike }}; opacity: {{ e3.lineO }}">{{ e3.l2 }}</span>
+<span style="display: {{ e3.heardD }}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 500; opacity: {{ e3.lineO }}">{{ e3.heard }}</span>
+<span style="display: {{ e3.whyD }}; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFC4B5">{{ e3.why }}</span>
+</button>
+<div style="display: {{ e3.actD }}; padding: 0 12px 12px">
+<button type="button" class="sg" onClick="{{ e3.act }}" style="width: 100%; height: 76px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ e3.actLabel }}</button>
+</div>
+</div>
+<div style="display: {{ e4.d }}; margin-top: 8px; border-radius: 12px; background: var(--panel); box-shadow: {{ e4.ring }}">
+<button type="button" onClick="{{ e4.tap }}" aria-expanded="{{ e4.open }}" style="width: 100%; min-height: 76px; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; padding: 10px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left; cursor: pointer; font-family: inherit">
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><span>{{ e4.time }}</span><span style="display: {{ e4.tagD }}; height: 32px; padding: 0 10px; border-radius: 8px; background: {{ e4.tagBg }}; color: {{ e4.tagInk }}; align-items: center; font-weight: 700; white-space: nowrap">{{ e4.tag }}</span></span>
+<span class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e4.strike }}; opacity: {{ e4.lineO }}">{{ e4.l1 }}</span>
+<span class="sg" style="display: {{ e4.l2D }}; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e4.strike }}; opacity: {{ e4.lineO }}">{{ e4.l2 }}</span>
+<span style="display: {{ e4.heardD }}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 500; opacity: {{ e4.lineO }}">{{ e4.heard }}</span>
+<span style="display: {{ e4.whyD }}; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFC4B5">{{ e4.why }}</span>
+</button>
+<div style="display: {{ e4.actD }}; padding: 0 12px 12px">
+<button type="button" class="sg" onClick="{{ e4.act }}" style="width: 100%; height: 76px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ e4.actLabel }}</button>
+</div>
+</div>
+<div style="display: {{ e5.d }}; margin-top: 8px; border-radius: 12px; background: var(--panel); box-shadow: {{ e5.ring }}">
+<button type="button" onClick="{{ e5.tap }}" aria-expanded="{{ e5.open }}" style="width: 100%; min-height: 76px; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; padding: 10px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left; cursor: pointer; font-family: inherit">
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><span>{{ e5.time }}</span><span style="display: {{ e5.tagD }}; height: 32px; padding: 0 10px; border-radius: 8px; background: {{ e5.tagBg }}; color: {{ e5.tagInk }}; align-items: center; font-weight: 700; white-space: nowrap">{{ e5.tag }}</span></span>
+<span class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e5.strike }}; opacity: {{ e5.lineO }}">{{ e5.l1 }}</span>
+<span class="sg" style="display: {{ e5.l2D }}; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e5.strike }}; opacity: {{ e5.lineO }}">{{ e5.l2 }}</span>
+<span style="display: {{ e5.heardD }}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 500; opacity: {{ e5.lineO }}">{{ e5.heard }}</span>
+<span style="display: {{ e5.whyD }}; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFC4B5">{{ e5.why }}</span>
+</button>
+<div style="display: {{ e5.actD }}; padding: 0 12px 12px">
+<button type="button" class="sg" onClick="{{ e5.act }}" style="width: 100%; height: 76px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ e5.actLabel }}</button>
+</div>
+</div>
+<div style="display: {{ e6.d }}; margin-top: 8px; border-radius: 12px; background: var(--panel); box-shadow: {{ e6.ring }}">
+<button type="button" onClick="{{ e6.tap }}" aria-expanded="{{ e6.open }}" style="width: 100%; min-height: 76px; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; padding: 10px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left; cursor: pointer; font-family: inherit">
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><span>{{ e6.time }}</span><span style="display: {{ e6.tagD }}; height: 32px; padding: 0 10px; border-radius: 8px; background: {{ e6.tagBg }}; color: {{ e6.tagInk }}; align-items: center; font-weight: 700; white-space: nowrap">{{ e6.tag }}</span></span>
+<span class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e6.strike }}; opacity: {{ e6.lineO }}">{{ e6.l1 }}</span>
+<span class="sg" style="display: {{ e6.l2D }}; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e6.strike }}; opacity: {{ e6.lineO }}">{{ e6.l2 }}</span>
+<span style="display: {{ e6.heardD }}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 500; opacity: {{ e6.lineO }}">{{ e6.heard }}</span>
+<span style="display: {{ e6.whyD }}; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFC4B5">{{ e6.why }}</span>
+</button>
+<div style="display: {{ e6.actD }}; padding: 0 12px 12px">
+<button type="button" class="sg" onClick="{{ e6.act }}" style="width: 100%; height: 76px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ e6.actLabel }}</button>
+</div>
+</div>
+<div style="display: {{ e7.d }}; margin-top: 8px; border-radius: 12px; background: var(--panel); box-shadow: {{ e7.ring }}">
+<button type="button" onClick="{{ e7.tap }}" aria-expanded="{{ e7.open }}" style="width: 100%; min-height: 76px; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; padding: 10px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left; cursor: pointer; font-family: inherit">
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><span>{{ e7.time }}</span><span style="display: {{ e7.tagD }}; height: 32px; padding: 0 10px; border-radius: 8px; background: {{ e7.tagBg }}; color: {{ e7.tagInk }}; align-items: center; font-weight: 700; white-space: nowrap">{{ e7.tag }}</span></span>
+<span class="sg" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e7.strike }}; opacity: {{ e7.lineO }}">{{ e7.l1 }}</span>
+<span class="sg" style="display: {{ e7.l2D }}; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: {{ e7.strike }}; opacity: {{ e7.lineO }}">{{ e7.l2 }}</span>
+<span style="display: {{ e7.heardD }}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 500; opacity: {{ e7.lineO }}">{{ e7.heard }}</span>
+<span style="display: {{ e7.whyD }}; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFC4B5">{{ e7.why }}</span>
+</button>
+<div style="display: {{ e7.actD }}; padding: 0 12px 12px">
+<button type="button" class="sg" onClick="{{ e7.act }}" style="width: 100%; height: 76px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 32px; font-weight: 700; padding: 0; cursor: pointer">{{ e7.actLabel }}</button>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"empty":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'VoiceLog.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.setState({ entries: Array.isArray(h.vlog) ? h.vlog : this.seed(), open: -1 });
+}
+seed() {
+return [
+{ t: 751, st: 'review', lines: ['Halo · 5 each way'], heard: 'five halos each way, the light one', why: 'weight unclear' },
+{ t: 588, st: 'ok', lines: ['Swing · 8 × 24 kg'], heard: '8 swings, 24 kilos' },
+{ t: 422, st: 'queued', lines: [] },
+{ t: 315, st: 'undone', was: 'ok', lines: ['Row · 8 each side'], heard: 'eight rows each side' },
+{ t: 220, st: 'failed', lines: [] }
+];
+}
+renderVals() {
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const s = this.state || {};
+const p = this.props || {};
+const list = p.empty ? [] : (s.entries || [{ t: 758, st: 'working', lines: [] }].concat(this.seed()));
+const open = s.open === undefined ? -1 : s.open;
+const counted = list.filter((e) => e.st === 'ok' || e.st === 'review').length;
+const checks = list.filter((e) => e.st === 'review').length;
+const backHref = hand.back === 'Weights.dc.html' ? 'Weights.dc.html' : 'Freestyle.dc.html';
+const clock = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+const tags = { review: 'Check', working: 'Listening', queued: 'Waiting', failed: 'Not heard', undone: 'Taken back' };
+const put = (next, at) => this.setState({ entries: next, open: at });
+const slot = (i) => {
+const e = list[i];
+if (!e) return { d: 'none', ring: 'none', tap: () => {}, open: 'false', time: '', tag: '', tagD: 'none', tagBg: 'none', tagInk: '#FFFFFF', l1: '', l2: '', l2D: 'none', strike: 'none', lineO: 1, heard: '', heardD: 'none', why: '', whyD: 'none', actD: 'none', act: () => {}, actLabel: '' };
+const isOpen = open === i;
+const parsed = e.lines && e.lines.length;
+const lines = e.st === 'working' ? ['Got it…'] : e.st === 'queued' ? ['Saved · adds when online'] : e.st === 'failed' ? ["Didn't catch that"] : (parsed ? e.lines : ['Taken back']);
+const gone = e.st === 'undone';
+const remove = () => {
+if (e.st === 'ok' || e.st === 'review') put(list.map((x, k) => (k === i ? Object.assign({}, x, { was: x.st, st: 'undone' }) : x)), i);
+else put(list.filter((x, k) => k !== i), -1);
+};
+const back = () => put(list.map((x, k) => (k === i ? Object.assign({}, x, { st: x.was || 'ok' }) : x)), i);
+return {
+d: 'block',
+ring: isOpen ? 'inset 0 0 0 2px rgba(255,255,255,0.45)' : 'none',
+tap: () => this.setState({ open: isOpen ? -1 : i }),
+open: isOpen ? 'true' : 'false',
+time: clock(e.t || 0),
+tag: tags[e.st] || '',
+tagD: tags[e.st] ? 'flex' : 'none',
+tagBg: e.st === 'review' ? '#FFC4B5' : 'rgba(255,255,255,0.16)',
+tagInk: e.st === 'review' ? '#8C2F51' : '#FFFFFF',
+l1: lines[0] || '',
+l2: lines[1] || '',
+l2D: lines[1] ? 'block' : 'none',
+strike: gone ? 'line-through' : 'none',
+lineO: gone ? 0.65 : 1,
+heard: e.heard ? '“' + e.heard + '”' : '',
+heardD: e.heard ? (isOpen ? 'block' : '-webkit-box') : 'none',
+why: e.st === 'review' && e.why ? 'unsure: ' + e.why : '',
+whyD: e.st === 'review' && e.why ? 'block' : 'none',
+actD: isOpen && e.st !== 'working' ? 'block' : 'none',
+act: gone ? back : remove,
+actLabel: gone ? 'Put back' : 'Remove'
+};
+};
+return {
+title: counted ? 'Voice log · ' + counted : 'Voice log',
+emptyD: list.length ? 'none' : 'block',
+listD: list.length ? 'block' : 'none',
+hint: checks ? checks + ' to check · tap an entry' : 'tap an entry to open it',
+hintDot: checks ? 'block' : 'none',
+toBack: pass(backHref, { vlog: list }),
+backHref: backHref,
+backLabel: backHref === 'Weights.dc.html' ? 'Weights' : 'Freestyle',
+e0: slot(0),
+e1: slot(1),
+e2: slot(2),
+e3: slot(3),
+e4: slot(4),
+e5: slot(5),
+e6: slot(6),
+e7: slot(7)
+};
+}
+}
+</script>
+</body>
+</html>

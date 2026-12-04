@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The three moments that pop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8C2F51}a:hover{color:#A63D63}
+.pt-day{--bg:#F2F1F2;--bgglow:#FBEFEC;--card:#FFFFFF;--rule:#E4E2E6;--ink:#232227;--ink2:#66646C;--ink3:#96949B;--pri:#A63D63;--prideep:#8C2F51;--tint:#F6E3EB;--ok:#3E7A54;--glow:rgba(166,61,99,0.6);--sh:0 10px 26px rgba(35,34,39,0.13);--shhero:0 16px 36px rgba(140,47,81,0.42)}
+.pr{transition:transform 90ms ease-out}.pr:active{transform:scale(0.96)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.card{background:var(--card);border-radius:6px;box-shadow:var(--sh)}
+.lb{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:15px;line-height:20px;font-weight:700;color:var(--ink)}
+.cp{font-size:12px;line-height:16px;font-weight:500;color:var(--ink2)}
+@keyframes pPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes pSweep{from{transform:translateX(0) skewX(-18deg)}to{transform:translateX(520px) skewX(-18deg)}}
+@keyframes pSpin{from{transform:rotate(-180deg) scale(.6)}to{transform:rotate(0deg) scale(1)}}
+@keyframes pWash{from{background-color:#F6E3EB}to{background-color:#FFFFFF}}
+@keyframes pCircle{from{stroke-dashoffset:95}to{stroke-dashoffset:0}}
+@keyframes pCheck{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes pPulse{from{opacity:.5;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+@keyframes pRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pRing{from{stroke-dashoffset:66}to{stroke-dashoffset:0}}
+@keyframes pBloom{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(1.22)}}
+@keyframes pNum{0%{transform:scale(1)}50%{transform:scale(1.14)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div class="pt-day" style="width: 390px; height: 780px; box-sizing: border-box; background: radial-gradient(130% 40% at 50% 0%, var(--bgglow) 0%, var(--bg) 70%); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; padding: 32px 16px; display: flex; flex-direction: column; gap: 22px">
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div class="sg" style="font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink)">Three moments that pop</div>
+<div class="cp">Everything else in the app stays quiet.</div>
+</div>
+<button type="button" class="card pr" onClick="{{ replay }}" style="flex: none; height: 40px; padding: 0 14px; border: 0; display: flex; align-items: center; gap: 6px; color: var(--prideep); font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 700; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"></path><path d="M4 3.500v5.500h5.500Z" fill="currentColor"></path></svg>Replay</button>
+</div>
+
+<sc-if value="{{ on }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="lb">1 · A new record</div>
+<section style="position: relative; overflow: hidden; color: #FFFFFF; border-radius: 6px; box-shadow: var(--shhero); padding: 16px; display: flex; align-items: center; gap: 12px; background: radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%), radial-gradient(95% 85% at 100% 100%, rgba(122,62,142,0.8) 0%, rgba(122,62,142,0) 62%), #A63D63; animation: pPop 420ms cubic-bezier(.2,1.4,.4,1) both">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -90px; width: 60px; background: rgba(255,255,255,0.22); animation: pSweep 700ms cubic-bezier(.4,0,.2,1) 260ms both"></div>
+<span style="width: 48px; height: 48px; flex: none; border-radius: 6px; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="animation: pSpin 500ms cubic-bezier(.2,1.4,.4,1) 120ms both"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 17V7.800M7.800 11.800 12 7.600l4.200 4.200" fill="none" stroke="#A63D63" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; line-height: 16px; font-weight: 600; opacity: 0.9">Heaviest ever · today</div>
+<div class="sg" style="font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap">One-arm swing</div>
+<div style="font-size: 12px; line-height: 16px; font-weight: 600; opacity: 0.85; font-variant-numeric: tabular-nums">was 20 kg</div>
+</div>
+<div class="sg" style="flex: none; font-size: 48px; line-height: 48px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{ kg }}<span style="font-family: 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0; opacity: 0.85"> kg</span></div>
+</section>
+<div class="cp">The card lands with a small overshoot. One light sweep crosses it, once. The number counts up from the old record. A chime plays.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="lb">2 · A log saved</div>
+<section style="border-radius: 6px; box-shadow: var(--sh); padding: 14px 16px; display: flex; align-items: center; gap: 12px; background: #FFFFFF; animation: pWash 900ms ease-out both">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 15px; line-height: 20px; font-weight: 700; color: var(--ink)">Chicken rice bowl</div>
+<div style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink2); font-variant-numeric: tabular-nums">640 kcal · 48 P · 62 C · 18 F</div>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 8px; color: var(--ok)">
+<span style="font-size: 13px; line-height: 18px; font-weight: 700; animation: pRise 500ms cubic-bezier(.3,.9,.3,1) 450ms both">Saved</span>
+<span style="position: relative; width: 36px; height: 36px; display: block">
+<span aria-hidden="true" style="position: absolute; left: 2px; top: 2px; width: 28px; height: 28px; border: 2px solid #5E9B72; border-radius: 50%; animation: pPulse 600ms ease-out 520ms both"></span>
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 0; top: 0; transform: rotate(-90deg)"><circle cx="18" cy="18" r="15" stroke-width="2.6" style="stroke-dasharray: 95; animation: pCircle 600ms cubic-bezier(.4,0,.2,1) both"></circle></svg>
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M11 18.5l4.6 4.6L25 13.5" style="stroke-dasharray: 24; animation: pCheck 400ms cubic-bezier(.3,.9,.3,1) 450ms both"></path></svg>
+</span>
+</div>
+</section>
+<div class="cp">A circle draws, then the check. One ring pulses out. The card flashes pink and settles. A soft tick plays.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="lb">3 · The day's target reached</div>
+<section class="card" style="padding: 16px; display: flex; align-items: center; gap: 16px">
+<div style="position: relative; width: 112px; height: 112px; flex: none">
+<svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Calorie ring, complete" style="transform: rotate(-90deg); overflow: visible"><circle cx="56" cy="56" r="48" fill="none" stroke="#E4E2E6" stroke-width="10"></circle><circle cx="56" cy="56" r="48" fill="none" stroke="#DC74A0" stroke-width="3" style="transform-origin: 56px 56px; animation: pBloom 700ms ease-out 820ms both"></circle><circle cx="56" cy="56" r="48" fill="none" stroke="#A63D63" stroke-width="10" stroke-linecap="round" style="stroke-dasharray: 301.6; animation: pRing 900ms cubic-bezier(.4,0,.2,1) both; filter: drop-shadow(0 0 7px rgba(166,61,99,0.6))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 112px; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: pNum 400ms cubic-bezier(.3,.9,.3,1) 820ms both">
+<span class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums">2,000</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink2)">kcal in</span>
+</div>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div class="sg" style="font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; color: var(--ok); animation: pRise 500ms cubic-bezier(.3,.9,.3,1) 900ms both">Target reached</div>
+<div class="cp">The day's calories, on the number.</div>
+</div>
+</section>
+<div class="cp">The ring draws its last stretch. As it closes, a thin ring blooms outward once and the number swells and settles. A chime plays.</div>
+</div>
+
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":780}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.count();
+}
+count() {
+[20, 21, 22, 23, 24].forEach((v, i) => {
+setTimeout(() => this.setState({ kg: v }), 120 + i * 120);
+});
+}
+renderVals() {
+const s = this.state || {};
+return {
+on: s.on !== false,
+kg: s.kg == null ? 24 : s.kg,
+replay: () => {
+this.setState({ on: false, kg: 20 });
+setTimeout(() => {
+this.setState({ on: true });
+this.count();
+}, 80);
+}
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, jump rope, your own jump count</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.ky{height:76px;border:0;border-radius:12px;background:var(--panel);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:34px;line-height:38px;font-weight:700;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="c-rope" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" d="M12.33 4.89C6.77 5.62 2.36 9.22 2.36 13.72c0 3.89 3.26 6.43 7.54 6.43 4.19 0 7.57-2.65 7.57-6.16 0-3.05-2.68-5.1-5.89-5.1-3.13 0-5.52 1.98-5.52 4.41 0 2.24 1.95 3.71 4.34 3.71 2.64 0 3.04-2.74 5.17-4.03"></path><g transform="rotate(77 16.22 4.05)"><rect x="14.62" y="0.15" width="3.2" height="7.8" rx="1.26"></rect></g><g transform="rotate(62 18.83 11.15)"><rect x="17.26" y="7.23" width="3.14" height="7.84" rx="1.2"></rect></g></g></symbol>
+<symbol id="c-done" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-done-count" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round" d="m7.04 12.34 3.3 3.37 6.81-7.18"></path></g></mask></defs><g mask="url(#pitaya-done-count)"><circle cx="12" cy="12" r="9.95"></circle></g></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="24" height="24" aria-hidden="true"><use href="#c-rope"></use></svg>{{ head }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div class="sg" aria-live="polite" style="margin-top: 2px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: {{ showSize }}; line-height: 56px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap">{{ show }}</div>
+
+<div style="margin-top: 4px; padding: 0 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px">
+<button type="button" class="ky" onClick="{{ k1 }}">1</button>
+<button type="button" class="ky" onClick="{{ k2 }}">2</button>
+<button type="button" class="ky" onClick="{{ k3 }}">3</button>
+<button type="button" class="ky" onClick="{{ k4 }}">4</button>
+<button type="button" class="ky" onClick="{{ k5 }}">5</button>
+<button type="button" class="ky" onClick="{{ k6 }}">6</button>
+<button type="button" class="ky" onClick="{{ k7 }}">7</button>
+<button type="button" class="ky" onClick="{{ k8 }}">8</button>
+<button type="button" class="ky" onClick="{{ k9 }}">9</button>
+<button type="button" class="ky" aria-label="Delete the last digit" onClick="{{ back }}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 5.5h9.3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9.2a2 2 0 0 1-1.5-.68L3.2 12l4.5-5.82a2 2 0 0 1 1.5-.68Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path><path d="m11.4 9.6 4.8 4.8m0-4.8-4.8 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+<button type="button" class="ky" onClick="{{ k0 }}">0</button>
+<span class="ky" role="img" aria-label="Save the count. Type a number first" style="display: {{ waitDisplay }}; cursor: default"><svg width="40" height="40" aria-hidden="true"><use href="#c-done"></use></svg></span>
+<a class="ky" href="{{ backHref }}" aria-label="Save the count" onClick="{{ ok }}" style="display: {{ okDisplay }}; text-decoration: none; background: #FFFFFF; color: #8C2F51; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="40" height="40" aria-hidden="true"><use href="#c-done"></use></svg></a>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return; /* a wrapper's copy never listens */
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'RopeCount.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+/* opened from the summary: empty, or filled with the count he already saved, as today */
+this.setState({ digits: h.jumps ? String(h.jumps) : '' });
+}
+renderVals() {
+const s = this.state || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const digits = s.digits === undefined ? '1180' : s.digits;
+const ready = Number(digits) > 0;
+const key = (d) => () => { if (digits.length < 5) this.setState({ digits: digits + d }); };
+const grouped = (str) => str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+/* the pad closes back to the summary it was opened from; "back" names it, and the summary before saving is the default */
+const backHref = hand.back || 'Summary.dc.html';
+return {
+head: 'Your count',
+show: digits === '' ? 'How many jumps?' : grouped(digits),
+showSize: digits === '' ? '28px' : '48px',
+k1: key('1'), k2: key('2'), k3: key('3'), k4: key('4'), k5: key('5'),
+k6: key('6'), k7: key('7'), k8: key('8'), k9: key('9'), k0: key('0'),
+back: () => this.setState({ digits: digits.slice(0, -1) }),
+backHref: backHref,
+ok: pass(backHref, { kind: 'rope', jumps: Number(digits) }),
+okDisplay: ready ? 'flex' : 'none',
+waitDisplay: ready ? 'none' : 'flex'
+};
+}
+}
+</script>
+</body>
+</html>

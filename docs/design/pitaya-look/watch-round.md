@@ -20,6 +20,8 @@ we'll upgrade the app in one sweep". Earlier, on the watch: "too much black
 and needs more vibrancy", "clean it up a bit".
 
 - **Watch canvas (private to Michael):** https://claude.ai/artifact/D2QEESN7ZRMcagx1j6VM9D
+- **Its board files, copied into the repo:** [`canvases/watch/`](canvases/watch/)
+  (since 4 December; the rules are in [`canvases/README.md`](canvases/README.md)).
 - **Drawn for:** his watch, a Series 8, 45 mm, 198 × 242 points
   (`docs/state.md` names the model), at twice size. Every number is invented.
 - **Uses:** the brand kit and the adopted icons in [`icons/`](icons/).

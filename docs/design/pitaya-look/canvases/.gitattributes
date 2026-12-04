@@ -1,0 +1,5 @@
+# Copies of the design canvases' own files, byte for byte. No line-ending
+# conversion here, so a checkout on any OS still matches SHA256SUMS and the
+# checksums the live canvas lists.
+watch/** -text
+phone-train/** -text

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, the heart page, wrist down</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.dn{flex:1;min-width:0;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dn b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:30px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums;color:#D9D7DC}
+.dn span{font-size:24px;line-height:28px;font-weight:600;color:#B9B7BE}
+</style>
+</helmet>
+<div style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #D9D7DC">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: #000000; padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="xd-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; color: #B9B7BE">Heart</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div style="margin-top: 2px; height: 104px; padding: 0 8px; display: flex; align-items: center; gap: 14px">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" role="img" aria-label="Heart, still" style="flex: none"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z" stroke="#B9B7BE" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+<b class="sg" style="font-size: 104px; line-height: 100px; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">128</b>
+<span style="align-self: flex-end; margin-bottom: 14px; font-size: 24px; line-height: 28px; font-weight: 600; color: #B9B7BE">bpm</span>
+</div>
+
+<div role="img" aria-label="The heartbeat line, as one thin still line" style="margin-top: 6px; height: 100px; overflow: hidden; -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.25) 0px, #000 150px); mask-image: linear-gradient(to right, rgba(0,0,0,0.25) 0px, #000 150px)">
+<svg width="356" height="100" viewBox="0 0 356 100" fill="none" aria-hidden="true" style="display: block; overflow: hidden"><path d="{{ ecg }}" stroke="#D66A93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+
+<div style="margin-top: 8px; height: 40px; padding: 0 16px; display: flex; align-items: center; gap: 10px; color: #B9B7BE; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums">
+<span>Zone 2</span>
+<span>1:24 here · 63%</span>
+</div>
+
+<div style="margin-top: 10px; padding: 0 10px; display: flex; gap: 8px">
+<span class="dn"><span style="display: flex; align-items: center; gap: 6px"><svg width="24" height="24" role="img" aria-label="Calories burned"><use href="#xd-flame"></use></svg><b>412</b></span><span>kcal</span></span>
+<span class="dn"><b>7,950</b><span>steps</span></span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+renderVals() {
+const beat = ' l12 0 q4 -7 8 0 l6 0 l3 6 l5 -40 l6 52 l5 -18 l7 0 q6 -12 12 0 l2 0';
+let line = 'M0 56';
+for (let i = 0; i < 6; i++) line += beat;
+return { ecg: line };
+}
+}
+</script>
+</body>
+</html>

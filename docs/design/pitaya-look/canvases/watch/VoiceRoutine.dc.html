@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, heard, a routine (proposal)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="vr-mic" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-mic-vr" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" d="M13.3 6.4h2.8m-2.8 2.75h2.8"></path></g></mask></defs><g mask="url(#pitaya-mic-vr)"><rect x="8.2" y="1.92" width="7.6" height="13.07" rx="3.8"></rect></g><path fill="none" stroke="currentColor" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round" d="M5.46 10.96a6.54 6.54 0 0 0 13.08 0M12 17.5v3.3m-3.0.37h6"></path></g></symbol>
+<symbol id="vr-emom" viewBox="0 0 24 24"><g fill="currentColor"><rect x="8.86" y="1.28" width="6.28" height="2.22" rx="0.85"></rect><rect x="10.97" y="2.53" width="2.06" height="2.93" rx="0.35"></rect><path fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="m18.04 6.97 1.63-1.56"></path><circle cx="12" cy="13.58" r="7.71" fill="none" stroke="currentColor" stroke-width="2.51"></circle><path d="M11.93 7.94c1.68 0 3.11.6 4.15 1.69l-3.39 4.49c-.26.37-.63.5-1.04.37-.37-.1-.63-.46-.63-.91V8.94c0-.65.29-1 .91-1Z"></path></g></symbol>
+<symbol id="vr-time" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="9.14" fill="none" stroke="currentColor" stroke-width="2.35"></circle><path fill="none" stroke="currentColor" stroke-width="2.03" stroke-linecap="round" stroke-linejoin="round" d="M11.76 6.21v6.09l4.5 2.87"></path><circle cx="11.76" cy="12.22" r="1.26"></circle></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap"><svg width="24" height="24" aria-hidden="true"><use href="#vr-mic"></use></svg>Heard · routine</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div class="sg" style="margin-top: 8px; padding: 0 12px; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums">10 swing<br>5 clean and press</div>
+<div style="margin-top: 8px; padding: 0 12px; display: flex; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums">
+<span style="height: 40px; padding: 0 12px; border-radius: 8px; background: var(--panel); display: flex; align-items: center; gap: 6px"><svg width="22" height="22" aria-hidden="true"><use href="#vr-emom"></use></svg>every :60</span>
+<span style="height: 40px; padding: 0 12px; border-radius: 8px; background: var(--panel); display: flex; align-items: center; gap: 6px"><svg width="22" height="22" aria-hidden="true"><use href="#vr-time"></use></svg>20:00</span>
+</div>
+<div style="margin-top: 8px; padding: 0 12px; font-size: 24px; line-height: 30px; font-weight: 500">“10 swings, 5 clean and press, every minute for 20”</div>
+
+<div style="position: absolute; left: 34px; top: 298px; width: 328px; display: flex; gap: 10px">
+<a href="Countdown.dc.html" onClick="{{ toStart }}" class="sg" style="flex: 1; min-width: 0; height: 76px; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#8C2F51" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"></path></svg>Start</a>
+<a href="RoutineList.dc.html" class="sg" style="width: 136px; flex: none; height: 76px; border-radius: 12px; background: var(--panel); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 36px; font-weight: 700; text-decoration: none; white-space: nowrap">Not this</a>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+renderVals() {
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+return {
+toStart: pass('Countdown.dc.html', { to: 'Emom.dc.html', kind: 'emom', pages: ['Emom.dc.html', 'Controls.dc.html'], paused: false })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, recovery: the minute after a workout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+@keyframes hb{0%{transform:scale(1)}18%{transform:scale(1.2)}42%{transform:scale(1)}100%{transform:scale(1)}}
+.hb{transform-origin:center;animation:hb 0.4s ease-out infinite;filter:drop-shadow(0 0 10px rgba(255,255,255,0.55))}
+@keyframes rin{0%{transform:scale(0.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.rin{animation:rin 0.35s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column; align-items: center">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="rc-heart" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></symbol>
+</defs></svg>
+
+<div style="align-self: stretch; height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">Recovery · {{ left }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div style="position: relative; margin-top: 6px; width: 264px; height: 264px; flex: none">
+<svg width="264" height="264" viewBox="0 0 264 264" fill="none" role="img" aria-label="The minute after you stopped, running down" style="transform: rotate(-90deg); overflow: visible"><circle cx="132" cy="132" r="122" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="14"></circle><circle cx="132" cy="132" r="122" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" style="display: {{ arcShow }}; stroke-dasharray: {{ arc }} 766.6; transition: stroke-dasharray 250ms linear; filter: drop-shadow(0 0 8px rgba(255,255,255,0.8))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 264px; height: 264px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+
+<div aria-live="off" style="display: {{ liveBox }}; flex-direction: column; align-items: center">
+<span style="display: flex; align-items: center; gap: 8px"><svg class="hb" width="40" height="40" role="img" aria-label="Heart, beating in time" style="flex: none; animation-duration: {{ beatS }}"><use href="#rc-heart"></use></svg><b class="sg" style="font-size: 72px; line-height: 72px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">{{ bpm }}</b></span>
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">bpm · falling</span>
+<svg width="150" height="40" viewBox="0 0 150 40" role="img" aria-label="Your heart rate since you stopped, coming down" style="margin-top: 6px; overflow: visible"><path d="{{ spark }}" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 5px rgba(255,255,255,0.7))"></path></svg>
+</div>
+
+<div class="rin" aria-live="polite" style="display: {{ resBox }}; flex-direction: column; align-items: center">
+<b class="sg" style="font-size: 104px; line-height: 100px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">−28</b>
+<span style="margin-top: 4px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums">in 1:00 · quick</span>
+</div>
+
+</div>
+</div>
+
+<a data-go="{{ goName }}" ref="{{ goRef }}" href="{{ nextHref }}" onClick="{{ toNext }}" class="sg" style="align-self: stretch; flex: none; margin: 10px 14px 0; height: 76px; border-radius: 12px; background: var(--panel); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 34px; font-weight: 700; text-decoration: none">Skip</a>
+<a href="{{ nextHref }}" onClick="{{ toNext }}" aria-label="On to what comes next" style="display: {{ coverShow }}; position: absolute; left: 0; top: 0; width: 396px; height: 484px; text-decoration: none"></a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"result":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+const p = this.props || {};
+if (!p.result && !this.timer) this.run(false);
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearInterval(this.timer);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Recovery.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.run(true);
+}
+run(leave) {
+/* 32 ticks stand for the minute, then the result is held for 8 more: about 10 s on the canvas.
+   In Play the same 40 ticks take 3.4 s, because a board may only move on by itself within
+   about 5 s of the last tap. If it still cannot, the result waits and a tap moves it on. */
+clearInterval(this.timer);
+this.setState({ i: 0, at: Date.now() });
+this.timer = setInterval(() => {
+const s = this.state || {};
+const i = (s.i || 0) + 1;
+if (i > 40) {
+if (leave) {
+clearInterval(this.timer);
+const a = this.goEl || document.querySelector('a[data-go="recovery"]');
+if (a) a.click();
+return;
+}
+this.setState({ i: 0 });
+return;
+}
+this.setState({ i: i });
+}, leave ? 85 : 250);
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const i = p.result ? 40 : (s.i || 0);
+const done = i >= 32;
+const f = Math.min(i, 32) / 32;
+const fall = (x) => (1 - Math.exp(-3 * x)) / (1 - Math.exp(-3));
+const secs = Math.round(52 * (1 - f));
+const bpm = Math.round(164 - 28 * fall(f));
+let spark = 'M4 5';
+for (let j = 2; j <= Math.min(i, 32); j += 2) spark += ' L' + (4 + 142 * j / 32).toFixed(1) + ' ' + (5 + 30 * fall(j / 32)).toFixed(1);
+if (i < 2) spark += ' L5 5';
+const kind = hand.kind || 'rounds';
+/* a hike that followed a saved trail is not asked to save its track again, as today */
+const nextHref = ((kind === 'walk' || kind === 'hike' || kind === 'run') && !hand.trail) ? 'SaveTrack.dc.html' : kind === 'freestyle' ? 'Match.dc.html' : 'Summary.dc.html';
+return {
+left: '0:' + (secs < 10 ? '0' : '') + secs,
+arc: (secs / 60 * 766.6).toFixed(1),
+arcShow: secs > 0 ? 'block' : 'none',
+liveBox: done ? 'none' : 'flex',
+resBox: done ? 'flex' : 'none',
+coverShow: (done && !p.result) ? 'block' : 'none',
+bpm: bpm,
+beatS: (60 / bpm).toFixed(3) + 's',
+spark: spark,
+goName: p.result ? 'recovery-copy' : 'recovery',
+goRef: (el) => { this.goEl = el; },
+nextHref: nextHref,
+toNext: pass(nextHref, {})
+};
+}
+}
+</script>
+</body>
+</html>

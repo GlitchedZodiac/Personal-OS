@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, settings, pick one</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.op{height:76px;box-sizing:border-box;padding:0 16px 0 18px;border-radius:12px;background:var(--panel);align-items:center;justify-content:space-between;text-decoration:none;color:#FFFFFF;font-size:28px;line-height:32px;font-weight:700;letter-spacing:-0.01em}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<div style="height: 40px; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between">
+<a href="Settings.dc.html" onClick="{{ toBack }}" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Settings</a>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<h1 class="sg" style="margin: 4px 0 0; padding: 0 12px; font-size: 29px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">{{ title }}</h1>
+
+<div role="radiogroup" aria-label="{{ title }}" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px">
+<a href="Settings.dc.html" onClick="{{ p0 }}" role="radio" aria-checked="{{ s0 }}" class="op sg" style="display: {{ d0 }}"><span>{{ o0 }}</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none; display: {{ t0 }}"><path d="m5 12.5 4.6 4.7L19 7.4" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="Settings.dc.html" onClick="{{ p1 }}" role="radio" aria-checked="{{ s1 }}" class="op sg" style="display: {{ d1 }}"><span>{{ o1 }}</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none; display: {{ t1 }}"><path d="m5 12.5 4.6 4.7L19 7.4" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="Settings.dc.html" onClick="{{ p2 }}" role="radio" aria-checked="{{ s2 }}" class="op sg" style="display: {{ d2 }}"><span>{{ o2 }}</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none; display: {{ t2 }}"><path d="m5 12.5 4.6 4.7L19 7.4" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="Settings.dc.html" onClick="{{ p3 }}" role="radio" aria-checked="{{ s3 }}" class="op sg" style="display: {{ d3 }}"><span>{{ o3 }}</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none; display: {{ t3 }}"><path d="m5 12.5 4.6 4.7L19 7.4" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'SettingsOption.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.setState({ seen: h.t });
+}
+renderVals() {
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const variant = false;
+let prefs = {};
+if (!variant) { try { prefs = JSON.parse(sessionStorage.getItem('pitaya.prefs') || '{}') || {}; } catch (e) {} }
+const keep = (o) => { if (variant) return; try { sessionStorage.setItem('pitaya.prefs', JSON.stringify(Object.assign({}, prefs, o))); } catch (e) {} };
+const all = {
+still: { title: 'Still training?', key: 'still', list: ['after 5 min', 'after 8 min', 'after 12 min', 'off'], first: 'after 8 min' },
+haptics: { title: 'Haptics', key: 'haptics', list: ['key moments', 'everything', 'off'], first: 'key moments' },
+reps: { title: 'Start reps at', key: 'reps', list: ['last logged', 'routine default'], first: 'last logged' }
+};
+const o = all[hand.opt] || all.still;
+const now = prefs[o.key] || o.first;
+const home = pass('Settings.dc.html', { keep: true });
+const pick = (i) => () => { const v = {}; v[o.key] = o.list[i]; keep(v); home(); };
+const show = (i) => (i < o.list.length ? 'flex' : 'none');
+const tick = (i) => (o.list[i] === now ? 'block' : 'none');
+const said = (i) => (o.list[i] === now ? 'true' : 'false');
+return {
+title: o.title,
+toBack: home,
+o0: o.list[0] || '', o1: o.list[1] || '', o2: o.list[2] || '', o3: o.list[3] || '',
+d0: show(0), d1: show(1), d2: show(2), d3: show(3),
+t0: tick(0), t1: tick(1), t2: tick(2), t3: tick(3),
+s0: said(0), s1: said(1), s2: said(2), s3: said(3),
+p0: pick(0), p1: pick(1), p2: pick(2), p3: pick(3)
+};
+}
+}
+</script>
+</body>
+</html>
