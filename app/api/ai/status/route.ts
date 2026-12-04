@@ -8,6 +8,14 @@ import {
 } from "@/lib/openai";
 import { prisma } from "@/lib/prisma";
 import { classifyOpenAIError, getAISpend } from "@/lib/ai-usage";
+import {
+  CLAUDE_CHAT_MODEL,
+  CLAUDE_COACH_MODEL,
+  getAnthropic,
+  getMonthlyCapStatus,
+  hasAnthropicKey,
+  resolveEngine,
+} from "@/lib/ai/engine";
 
 export const maxDuration = 15;
 
@@ -29,11 +37,13 @@ function withDeadline<T>(promise: Promise<T>, ms: number, fallback: T): Promise<
 export async function GET() {
   // A diagnostics endpoint must never hang: every check races a deadline so
   // the response always arrives, reporting the slow dependency as down.
-  const [ai, db, spend] = await Promise.all([
-    withDeadline(checkOpenAI(), 8_000, {
+  const engine = await resolveEngine().catch(() => "openai" as const);
+  const claude = engine === "anthropic";
+  const [ai, db, spend, cap] = await Promise.all([
+    withDeadline(claude ? checkAnthropic() : checkOpenAI(), 8_000, {
       ok: false,
       kind: "network" as const,
-      detail: "OpenAI check timed out after 8s.",
+      detail: `${claude ? "Anthropic" : "OpenAI"} check timed out after 8s.`,
       latencyMs: 8_000,
     }),
     withDeadline(checkDatabase(), 8_000, {
@@ -42,14 +52,24 @@ export async function GET() {
       latencyMs: 8_000,
     }),
     withDeadline(getAISpend().catch(() => null), 8_000, null),
+    withDeadline(getMonthlyCapStatus().catch(() => null), 8_000, null),
   ]);
 
   return NextResponse.json({
     ai,
     db,
-    models: { chat: CHAT_MODEL, coach: COACH_MODEL, transcribe: TRANSCRIBE_MODEL },
+    engine,
+    models: {
+      chat: claude ? CLAUDE_CHAT_MODEL : CHAT_MODEL,
+      coach: claude ? CLAUDE_COACH_MODEL : COACH_MODEL,
+      // Speech-to-text is OpenAI-only on either engine.
+      transcribe: hasOpenAIKey ? TRANSCRIBE_MODEL : "unavailable (needs an OpenAI key)",
+    },
     spend,
-    billingUrl: "https://platform.openai.com/settings/organization/billing/overview",
+    cap,
+    billingUrl: claude
+      ? "https://platform.claude.com/settings/billing"
+      : "https://platform.openai.com/settings/organization/billing/overview",
     checkedAt: new Date().toISOString(),
   });
 }
@@ -67,6 +87,26 @@ async function checkOpenAI() {
   try {
     // models.list is free and fast — proves key validity + reachability.
     await openai.models.list({ timeout: 6_000, maxRetries: 0 });
+    return { ok: true, kind: null, detail: "Connected", latencyMs: Date.now() - t0 };
+  } catch (error) {
+    const { kind, userMessage } = classifyOpenAIError(error);
+    return { ok: false, kind, detail: userMessage, latencyMs: Date.now() - t0 };
+  }
+}
+
+async function checkAnthropic() {
+  if (!hasAnthropicKey) {
+    return {
+      ok: false,
+      kind: "auth" as const,
+      detail: "No ANTHROPIC_API_KEY configured.",
+      latencyMs: null,
+    };
+  }
+  const t0 = Date.now();
+  try {
+    // Listing models is free and fast — proves key validity + reachability.
+    await getAnthropic().models.list({ limit: 1 }, { timeout: 6_000, maxRetries: 0 });
     return { ok: true, kind: null, detail: "Connected", latencyMs: Date.now() - t0 };
   } catch (error) {
     const { kind, userMessage } = classifyOpenAIError(error);

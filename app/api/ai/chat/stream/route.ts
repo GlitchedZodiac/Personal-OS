@@ -11,6 +11,15 @@ import { type AppDataArgs, executeAppData } from "@/lib/ai/data-access";
 import { normalizeFoodItemsWithTiming } from "@/lib/food-timing";
 import { matchUsual } from "@/lib/food-match";
 import { classifyOpenAIError, recordAIUsage } from "@/lib/ai-usage";
+import type Anthropic from "@anthropic-ai/sdk";
+import {
+  assertUnderSpendCap,
+  CLAUDE_CHAT_MODEL,
+  claudeFallbacks,
+  getAnthropic,
+  resolveEngine,
+} from "@/lib/ai/engine";
+import { CLAUDE_CHAT_TOOLS, claudeUserContent } from "@/lib/ai/claude-chat";
 
 // Chat 2b — the Responses-API agentic loop with SSE streaming.
 // chat-completions rejects tools+reasoning on GPT-5.6; here they combine.
@@ -51,6 +60,9 @@ const NEW_CHAT_NOTE =
   "Everything he has logged is — food, measurements, workouts, routines, plans. " +
   "If the message leans on something from before (\"same as yesterday\", \"that " +
   "trail run\"), read it with get_app_data rather than assuming or asking him to say it again.]";
+
+const OUT_OF_TIME =
+  "You are out of time. Answer NOW from what you already retrieved. Do not call any more tools. If you did not get enough, say so in one line and suggest a narrower question.";
 
 interface FunctionCallItem {
   type: "function_call";
@@ -198,6 +210,7 @@ export async function POST(request: NextRequest) {
       const send = (payload: object) => controller.enqueue(encoder.encode(sse(payload)));
       let totalIn = 0;
       let totalOut = 0;
+      let usageModel = CHAT_MODEL;
 
       // First byte immediately: defeats intermediary buffering and lets the
       // client swap its spinner for a live typing indicator before the model
@@ -214,173 +227,238 @@ export async function POST(request: NextRequest) {
       });
 
       try {
-        // Responses API input list — grows with each loop turn.
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        let input: any[] = [...history, { role: "user", content: userContent }];
-        let finalText = "";
+        await assertUnderSpendCap();
+        const engine = await resolveEngine();
+        usageModel = engine === "anthropic" ? CLAUDE_CHAT_MODEL : CHAT_MODEL;
 
+        let finalText = "";
         const startedAt = Date.now();
 
-        for (let turn = 0; turn < MAX_TURNS; turn++) {
-          // Out of time: stop reading, force one final text turn so he gets an
-          // answer (or an honest "ask me more narrowly") instead of silence.
-          const outOfTime =
-            turn > 0 && Date.now() - startedAt > SOFT_DEADLINE_MS;
-          if (outOfTime) {
-            input.push({
-              role: "system",
-              content:
-                "You are out of time. Answer NOW from what you already retrieved. Do not call any more tools. If you did not get enough, say so in one line and suggest a narrower question.",
-            });
-          }
-
-          const response = await openai.responses.create({
-            model: CHAT_MODEL,
-            instructions,
-            input,
-            tools: outOfTime ? [] : (CHAT_RESPONSES_TOOLS as never),
-            reasoning: { effort: "low" },
-            include: ["reasoning.encrypted_content"],
-            store: false,
-            stream: true,
-            max_output_tokens: 1600,
-          });
-
-          let turnText = "";
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          let completed: any = null;
-
-          for await (const event of response) {
-            if (event.type === "response.output_text.delta") {
-              turnText += event.delta;
-              send({ type: "delta", text: event.delta });
-            } else if (event.type === "response.completed") {
-              completed = event.response;
-            } else if (event.type === "error") {
-              throw new Error(event.message ?? "stream error");
-            }
-          }
-
-          totalIn += completed?.usage?.input_tokens ?? 0;
-          totalOut += completed?.usage?.output_tokens ?? 0;
-
-          const outputItems: FunctionCallItem[] = (completed?.output ?? []).filter(
-            (item: { type?: string }) => item.type === "function_call"
-          );
-
-          if (turnText) finalText = turnText;
-
-          if (outputItems.length === 0) break; // plain text turn — done
-
-          // Echo the model's output (incl. reasoning items) back into input,
-          // then answer every function call — ALL of them, not just [0].
-          input = [...input, ...(completed?.output ?? [])];
-
-          let proposalsEmitted = 0;
-          for (const call of outputItems) {
-            let args: Record<string, unknown> = {};
-            try {
-              args = JSON.parse(call.arguments || "{}");
-            } catch {
-              args = {};
-            }
-
-            const kind = proposalKindFor(call.name);
-            if (kind) {
-              // Zero-filled measurement fields never reach the card or the DB.
-              args = sanitizeProposalArgs(call.name, args);
-              if (call.name === "log_food") {
-                const items = normalizeFoodItemsWithTiming(
-                  args.items as never,
-                  message,
-                  timeZone,
-                  now
-                );
-                // v4 (token ROI): fuzzy-match each item against saved usuals
-                // so the card can offer the zero-token path. Deterministic,
-                // one small query, never blocks the proposal.
-                let annotated = items as Array<Record<string, unknown>>;
-                try {
-                  const usuals = await prisma.favoriteFoods.findMany({
-                    select: {
-                      id: true,
-                      foodDescription: true,
-                      mealType: true,
-                      calories: true,
-                      proteinG: true,
-                      carbsG: true,
-                      fatG: true,
-                      kind: true,
-                      servingLabel: true,
-                    },
-                    take: 40,
-                  });
-                  if (usuals.length > 0) {
-                    annotated = (items as Array<Record<string, unknown>>).map((it) => {
-                      const desc = String(it.foodDescription ?? "");
-                      const match = desc ? matchUsual(desc, usuals) : null;
-                      if (!match) return it;
-                      const full = usuals.find((u) => u.id === match.id);
-                      return full ? { ...it, usual: full } : it;
-                    });
-                  }
-                } catch {
-                  // favorites unavailable — the card just shows no shortcut
-                }
-                args = { ...args, items: annotated };
-              }
-              // Same ordering guard as the assistant row — a proposal must
-              // not land ahead of the message that prompted it.
-              await userRowWrite;
-              const saved = await prisma.chatMessage.create({
-                data: {
-                  role: "proposal",
-                  content: String(args.message ?? ""),
-                  conversationId: conversation.id,
-                  meta: { kind, data: args as object, status: "pending" },
-                },
-              });
-              send({ type: "proposal", id: saved.id, kind, data: args });
-              proposalsEmitted++;
-              input.push({
-                type: "function_call_output",
-                call_id: call.call_id,
-                output: "Card shown to the user for confirmation.",
-              });
-              continue;
-            }
-
-            // `get_health_data` is still accepted so a turn already in flight
-            // against the previous deploy cannot break mid-stream.
-            if (call.name === "get_app_data" || call.name === "get_health_data") {
-              const dataset = String(args.dataset ?? args.query ?? "");
-              send({ type: "tool", name: "get_app_data", query: dataset });
-              const result = await executeAppData(
-                { ...(args as AppDataArgs), dataset },
-                { timeZone, todayStr }
+        // One tool call, whichever engine asked for it. Proposals become cards
+        // (saved only after he confirms); reads run here and feed back.
+        const handleCall = async (
+          name: string,
+          rawArgs: Record<string, unknown>
+        ): Promise<{ output: string; proposal: boolean }> => {
+          let args = rawArgs;
+          const kind = proposalKindFor(name);
+          if (kind) {
+            // Zero-filled measurement fields never reach the card or the DB.
+            args = sanitizeProposalArgs(name, args);
+            if (name === "log_food") {
+              const items = normalizeFoodItemsWithTiming(
+                args.items as never,
+                message,
+                timeZone,
+                now
               );
-              input.push({
-                type: "function_call_output",
-                call_id: call.call_id,
-                output: JSON.stringify(result),
-              });
-              continue;
+              // v4 (token ROI): fuzzy-match each item against saved usuals
+              // so the card can offer the zero-token path. Deterministic,
+              // one small query, never blocks the proposal.
+              let annotated = items as Array<Record<string, unknown>>;
+              try {
+                const usuals = await prisma.favoriteFoods.findMany({
+                  select: {
+                    id: true,
+                    foodDescription: true,
+                    mealType: true,
+                    calories: true,
+                    proteinG: true,
+                    carbsG: true,
+                    fatG: true,
+                    kind: true,
+                    servingLabel: true,
+                  },
+                  take: 40,
+                });
+                if (usuals.length > 0) {
+                  annotated = (items as Array<Record<string, unknown>>).map((it) => {
+                    const desc = String(it.foodDescription ?? "");
+                    const match = desc ? matchUsual(desc, usuals) : null;
+                    if (!match) return it;
+                    const full = usuals.find((u) => u.id === match.id);
+                    return full ? { ...it, usual: full } : it;
+                  });
+                }
+              } catch {
+                // favorites unavailable — the card just shows no shortcut
+              }
+              args = { ...args, items: annotated };
             }
-
-            // (set_reminder's inline write was removed 2026-08-29 — it now
-            // rides proposalKindFor like every other write: card → confirm
-            // → POST /api/reminders.)
-
-            input.push({
-              type: "function_call_output",
-              call_id: call.call_id,
-              output: "Unknown tool.",
+            // Same ordering guard as the assistant row — a proposal must
+            // not land ahead of the message that prompted it.
+            await userRowWrite;
+            const saved = await prisma.chatMessage.create({
+              data: {
+                role: "proposal",
+                content: String(args.message ?? ""),
+                conversationId: conversation.id,
+                meta: { kind, data: args as object, status: "pending" },
+              },
             });
+            send({ type: "proposal", id: saved.id, kind, data: args });
+            return { output: "Card shown to the user for confirmation.", proposal: true };
           }
 
-          // Proposals are terminal — cards are on screen; the accompanying
-          // bubble (if any) already streamed.
-          if (proposalsEmitted > 0) break;
+          // `get_health_data` is still accepted so a turn already in flight
+          // against the previous deploy cannot break mid-stream.
+          if (name === "get_app_data" || name === "get_health_data") {
+            const dataset = String(args.dataset ?? args.query ?? "");
+            send({ type: "tool", name: "get_app_data", query: dataset });
+            const result = await executeAppData(
+              { ...(args as AppDataArgs), dataset },
+              { timeZone, todayStr }
+            );
+            return { output: JSON.stringify(result), proposal: false };
+          }
+
+          // (set_reminder's inline write was removed 2026-08-29 — it now
+          // rides proposalKindFor like every other write: card → confirm
+          // → POST /api/reminders.)
+          return { output: "Unknown tool.", proposal: false };
+        };
+
+        if (engine === "anthropic") {
+          // Claude: the same loop on the Messages API. Thinking blocks are
+          // echoed back unchanged with each assistant turn, and every tool
+          // result of a turn goes back in ONE user message.
+          const client = getAnthropic();
+          const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
+            ...history.filter((m) => m.content.trim() !== ""),
+            { role: "user", content: claudeUserContent(userContent) },
+          ];
+          while (messages.length > 1 && messages[0].role === "assistant") messages.shift();
+
+          for (let turn = 0; turn < MAX_TURNS; turn++) {
+            const outOfTime = turn > 0 && Date.now() - startedAt > SOFT_DEADLINE_MS;
+            if (outOfTime) messages.push({ role: "system" as never, content: OUT_OF_TIME });
+
+            const stream = client.beta.messages.stream(
+              {
+                model: CLAUDE_CHAT_MODEL,
+                max_tokens: 8000,
+                system: instructions,
+                messages,
+                tools: CLAUDE_CHAT_TOOLS,
+                tool_choice: outOfTime ? { type: "none" } : { type: "auto" },
+                output_config: { effort: "low" },
+                ...claudeFallbacks(CLAUDE_CHAT_MODEL),
+              } as never
+            );
+
+            let turnText = "";
+            for await (const event of stream) {
+              if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+                turnText += event.delta.text;
+                send({ type: "delta", text: event.delta.text });
+              }
+            }
+            const final = await stream.finalMessage();
+            const u = final.usage;
+            totalIn += (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
+            totalOut += u.output_tokens ?? 0;
+            usageModel = final.model;
+
+            if (final.stop_reason === "refusal" && !turnText) {
+              turnText = "I can't help with that one.";
+              send({ type: "delta", text: turnText });
+            }
+            if (turnText) finalText = turnText;
+
+            const calls = final.content.filter(
+              (b): b is Anthropic.Beta.Messages.BetaToolUseBlock => b.type === "tool_use"
+            );
+            if (calls.length === 0) break;
+
+            messages.push({ role: "assistant", content: final.content as never });
+            const results: Anthropic.Beta.Messages.BetaToolResultBlockParam[] = [];
+            let proposals = 0;
+            for (const call of calls) {
+              const { output, proposal } = await handleCall(
+                call.name,
+                (call.input ?? {}) as Record<string, unknown>
+              );
+              if (proposal) proposals++;
+              results.push({ type: "tool_result", tool_use_id: call.id, content: output });
+            }
+            messages.push({ role: "user", content: results });
+
+            // Proposals are terminal — cards are on screen.
+            if (proposals > 0) break;
+          }
+        } else {
+          // Responses API input list — grows with each loop turn.
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          let input: any[] = [...history, { role: "user", content: userContent }];
+
+          for (let turn = 0; turn < MAX_TURNS; turn++) {
+            // Out of time: stop reading, force one final text turn so he gets an
+            // answer (or an honest "ask me more narrowly") instead of silence.
+            const outOfTime =
+              turn > 0 && Date.now() - startedAt > SOFT_DEADLINE_MS;
+            if (outOfTime) {
+              input.push({ role: "system", content: OUT_OF_TIME });
+            }
+
+            const response = await openai.responses.create({
+              model: CHAT_MODEL,
+              instructions,
+              input,
+              tools: outOfTime ? [] : (CHAT_RESPONSES_TOOLS as never),
+              reasoning: { effort: "low" },
+              include: ["reasoning.encrypted_content"],
+              store: false,
+              stream: true,
+              max_output_tokens: 1600,
+            });
+
+            let turnText = "";
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            let completed: any = null;
+
+            for await (const event of response) {
+              if (event.type === "response.output_text.delta") {
+                turnText += event.delta;
+                send({ type: "delta", text: event.delta });
+              } else if (event.type === "response.completed") {
+                completed = event.response;
+              } else if (event.type === "error") {
+                throw new Error(event.message ?? "stream error");
+              }
+            }
+
+            totalIn += completed?.usage?.input_tokens ?? 0;
+            totalOut += completed?.usage?.output_tokens ?? 0;
+
+            const outputItems: FunctionCallItem[] = (completed?.output ?? []).filter(
+              (item: { type?: string }) => item.type === "function_call"
+            );
+
+            if (turnText) finalText = turnText;
+
+            if (outputItems.length === 0) break; // plain text turn — done
+
+            // Echo the model's output (incl. reasoning items) back into input,
+            // then answer every function call — ALL of them, not just [0].
+            input = [...input, ...(completed?.output ?? [])];
+
+            let proposalsEmitted = 0;
+            for (const call of outputItems) {
+              let args: Record<string, unknown> = {};
+              try {
+                args = JSON.parse(call.arguments || "{}");
+              } catch {
+                args = {};
+              }
+              const { output, proposal } = await handleCall(call.name, args);
+              if (proposal) proposalsEmitted++;
+              input.push({ type: "function_call_output", call_id: call.call_id, output });
+            }
+
+            // Proposals are terminal — cards are on screen; the accompanying
+            // bubble (if any) already streamed.
+            if (proposalsEmitted > 0) break;
+          }
         }
 
         if (finalText) {
@@ -395,7 +473,7 @@ export async function POST(request: NextRequest) {
 
         recordAIUsage({
           surface: "chat",
-          model: CHAT_MODEL,
+          model: usageModel,
           inputTokens: totalIn,
           outputTokens: totalOut,
         });

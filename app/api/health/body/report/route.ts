@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { ChatCompletionContentPart } from "openai/resources/chat/completions";
-import { classifyOpenAIError, recordAIUsage } from "@/lib/ai-usage";
+import { classifyOpenAIError } from "@/lib/ai-usage";
 import { saveScaleReport } from "@/lib/body-ingest";
 import { MEASURED_FIELDS } from "@/lib/body-measurements";
-import { CHAT_MODEL, openai } from "@/lib/openai";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import { prisma } from "@/lib/prisma";
 import {
   type ExtractedReport,
@@ -157,7 +158,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const completion = await openai.chat.completions.create({
+    const completion = await aiChatCompletion({
+      surface: "photo",
       model: CHAT_MODEL,
       messages: [
         { role: "system", content: REPORT_PROMPT },
@@ -167,12 +169,6 @@ export async function POST(request: NextRequest) {
         type: "json_schema",
         json_schema: { name: "scale_report", schema: REPORT_SCHEMA, strict: true },
       },
-    });
-    recordAIUsage({
-      surface: "photo",
-      model: CHAT_MODEL,
-      inputTokens: completion.usage?.prompt_tokens ?? 0,
-      outputTokens: completion.usage?.completion_tokens ?? 0,
     });
 
     const raw = completion.choices[0]?.message?.content;

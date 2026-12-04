@@ -72,6 +72,9 @@ function relativeTime(iso: string) {
   return `${Math.floor(hours / 24)} d ago`;
 }
 
+// Monthly AI caps offered in Settings (USD); null = no cap.
+const AI_CAP_CHOICES = [null, 5, 10, 25, 50] as const;
+
 export default function SettingsPage() {
   const [settings, setSettings] = useState<AppSettings>(getSettings());
   const [saved, setSaved] = useState(false);
@@ -496,6 +499,43 @@ export default function SettingsPage() {
               if (hours === 0) return "Never";
               return hours === 24 ? "1 day quiet" : `${hours} h quiet`;
             })()}
+          </span>
+        </button>
+        {/* AI engine + monthly cap (2026-12, multi-user phase 1). Tap to
+            step through, like the rows above. */}
+        <button
+          onClick={() =>
+            update({ aiEngine: settings.aiEngine === "anthropic" ? "openai" : "anthropic" })
+          }
+          className="flex items-center justify-between gap-3 bg-card px-3.5 py-3 text-left"
+        >
+          <span className="min-w-0">
+            <span className="block text-[12.5px] text-foreground/85">AI engine</span>
+            <span className="mt-px block text-[11px] text-muted-foreground">
+              voice still uses OpenAI either way
+            </span>
+          </span>
+          <span className="flex-none text-xs font-semibold text-foreground">
+            {settings.aiEngine === "anthropic" ? "Claude" : "OpenAI"}
+          </span>
+        </button>
+        <button
+          onClick={() => {
+            const at = AI_CAP_CHOICES.indexOf(
+              (settings.aiMonthlyCapUsd ?? null) as (typeof AI_CAP_CHOICES)[number]
+            );
+            update({ aiMonthlyCapUsd: AI_CAP_CHOICES[(at + 1) % AI_CAP_CHOICES.length] });
+          }}
+          className="flex items-center justify-between gap-3 bg-card px-3.5 py-3 text-left"
+        >
+          <span className="min-w-0">
+            <span className="block text-[12.5px] text-foreground/85">AI spending cap</span>
+            <span className="mt-px block text-[11px] text-muted-foreground">
+              AI pauses once this month&apos;s spend reaches it
+            </span>
+          </span>
+          <span className="flex-none text-xs font-semibold text-foreground">
+            {settings.aiMonthlyCapUsd ? `$${settings.aiMonthlyCapUsd} / month` : "No cap"}
           </span>
         </button>
       </div>

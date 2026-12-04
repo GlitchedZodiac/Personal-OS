@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { reconcileTargetsOnSave } from "@/lib/settings-patch";
 import { recordChanges } from "@/lib/record-changes";
+import { clearAISettingsCache } from "@/lib/ai/engine";
 
 // GET /api/settings — fetch stored settings
 export async function GET() {
@@ -55,6 +56,8 @@ export async function PUT(request: NextRequest) {
       create: { id: "default", data: body as object },
       update: { data: body as object },
     });
+    // The AI engine and spending cap are read through a short cache.
+    clearAISettingsCache();
     if (reconciled.appEdit) {
       // The same history the connector writes, so "undo that" covers it too.
       await recordChanges(

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 
 // Every study carries a written assignment (his 2026-08-22 rule). New terms
 // get it from the generator; this backfills the studies already written,
@@ -45,7 +45,8 @@ export async function POST(request: NextRequest) {
       orderBy: [{ weekIndex: "asc" }, { dayIndex: "asc" }],
     });
     if (!days.length) return NextResponse.json({ updated: 0 });
-    const completion = await openai.chat.completions.create({
+    const completion = await aiChatCompletion({
+      surface: "spirit-generate",
       model: CHAT_MODEL,
       messages: [
         {
@@ -70,7 +71,6 @@ export async function POST(request: NextRequest) {
       max_completion_tokens: 2000,
       response_format: { type: "json_schema", json_schema: { name: "written_prompts", strict: true, schema: SCHEMA as unknown as Record<string, unknown> } },
     });
-    recordAIUsage({ surface: "spirit-generate", model: CHAT_MODEL, inputTokens: completion.usage?.prompt_tokens ?? 0, outputTokens: completion.usage?.completion_tokens ?? 0 });
     const parsed = JSON.parse(completion.choices[0]?.message?.content ?? "{}") as { items?: { id: string; writtenPrompt: string }[] };
     let updated = 0;
     for (const it of parsed.items ?? []) {

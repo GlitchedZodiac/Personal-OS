@@ -4,8 +4,8 @@
 // Each is a single metered AI call at most; nothing runs automatically.
 
 import { prisma } from "@/lib/prisma";
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import { ensureSystemNotebooks, headerObject, promptObject, json } from "@/lib/spirit-notebooks";
 import type { PageObject, Stroke } from "@/lib/ink";
 
@@ -64,7 +64,8 @@ export async function summarizeRecording(id?: string, opts: { force?: boolean } 
   const text = transcriptText(rec);
   if (text.length < 200) return { error: "no transcript yet — transcribe the recording first" as const };
 
-  const completion = await openai.chat.completions.create({
+  const completion = await aiChatCompletion({
+    surface: "spirit-recording",
     model: CHAT_MODEL,
     messages: [
       {
@@ -76,12 +77,6 @@ export async function summarizeRecording(id?: string, opts: { force?: boolean } 
     ],
     max_completion_tokens: 1200,
     response_format: { type: "json_schema", json_schema: SUMMARY_SCHEMA },
-  });
-  recordAIUsage({
-    surface: "spirit-recording",
-    model: CHAT_MODEL,
-    inputTokens: completion.usage?.prompt_tokens ?? 0,
-    outputTokens: completion.usage?.completion_tokens ?? 0,
   });
   const parsed = JSON.parse(completion.choices[0]?.message?.content ?? "{}") as {
     bigIdea?: string; points?: string[]; scriptures?: string[]; application?: string;
@@ -197,7 +192,8 @@ export async function createRecordingWorksheet(id?: string) {
   const source = transcriptText(rec) || rec.summary || "";
   if (source.length < 200) return { error: "no transcript or summary to work from — transcribe first" as const };
 
-  const completion = await openai.chat.completions.create({
+  const completion = await aiChatCompletion({
+    surface: "spirit-recording",
     model: CHAT_MODEL,
     messages: [
       {
@@ -209,12 +205,6 @@ export async function createRecordingWorksheet(id?: string) {
     ],
     max_completion_tokens: 900,
     response_format: { type: "json_schema", json_schema: WORKSHEET_SCHEMA },
-  });
-  recordAIUsage({
-    surface: "spirit-recording",
-    model: CHAT_MODEL,
-    inputTokens: completion.usage?.prompt_tokens ?? 0,
-    outputTokens: completion.usage?.completion_tokens ?? 0,
   });
   const parsed = JSON.parse(completion.choices[0]?.message?.content ?? "{}") as {
     title?: string; aim?: string; questions?: WorksheetQuestion[];

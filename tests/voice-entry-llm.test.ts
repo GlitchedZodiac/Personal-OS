@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({ create: vi.fn(), recordAIUsage: vi.fn() }));
 vi.mock("@/lib/openai", () => ({
   openai: { chat: { completions: { create: mocks.create } } },
   CHAT_MODEL: "test-model",
+  COACH_MODEL: "test-coach-model",
+  hasOpenAIKey: true,
 }));
 vi.mock("@/lib/ai-usage", () => ({ recordAIUsage: mocks.recordAIUsage }));
 

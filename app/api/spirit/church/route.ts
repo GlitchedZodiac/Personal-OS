@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import { WEEK_SCHEMA, prepareNextWeek } from "@/lib/spirit-church";
 
 // The Sunday track. He tells the app what his church announced — spoken,
@@ -81,7 +81,8 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const completion = await openai.chat.completions.create({
+    const completion = await aiChatCompletion({
+      surface: "spirit-church",
       model: CHAT_MODEL,
       messages: [
         {
@@ -96,12 +97,6 @@ export async function POST(request: NextRequest) {
         type: "json_schema",
         json_schema: { name: "series_parse", strict: true, schema: PARSE_SCHEMA as unknown as Record<string, unknown> },
       },
-    });
-    recordAIUsage({
-      surface: "spirit-church",
-      model: CHAT_MODEL,
-      inputTokens: completion.usage?.prompt_tokens ?? 0,
-      outputTokens: completion.usage?.completion_tokens ?? 0,
     });
 
     const raw = completion.choices[0]?.message?.content?.trim() || "";
@@ -146,7 +141,8 @@ export async function PUT(request: NextRequest) {
 
     let week: Record<string, unknown> | null = null;
     if (next?.ref) {
-      const completion = await openai.chat.completions.create({
+      const completion = await aiChatCompletion({
+        surface: "spirit-church",
         model: CHAT_MODEL,
         messages: [
           {
@@ -164,12 +160,6 @@ export async function PUT(request: NextRequest) {
           type: "json_schema",
           json_schema: { name: "week_prep", strict: true, schema: WEEK_SCHEMA as unknown as Record<string, unknown> },
         },
-      });
-      recordAIUsage({
-        surface: "spirit-church",
-        model: CHAT_MODEL,
-        inputTokens: completion.usage?.prompt_tokens ?? 0,
-        outputTokens: completion.usage?.completion_tokens ?? 0,
       });
       try {
         week = JSON.parse(completion.choices[0]?.message?.content?.trim() || "null");

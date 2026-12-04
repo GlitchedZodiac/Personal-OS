@@ -73,6 +73,12 @@ export interface AppSettings {
   /// Hours of quiet after which the next message starts a NEW chat instead
   /// of continuing the last one. 0 = never. Why 6: lib/chat-history.ts.
   chatNewChatGapHours: number;
+  /// Which AI answers: OpenAI or Claude (Anthropic). null = the server
+  /// default (AI_ENGINE, else OpenAI). Voice transcription is OpenAI either way.
+  aiEngine: "openai" | "anthropic" | null;
+  /// Monthly AI spending cap in USD; null = no cap. Checked before every call
+  /// against the metered cost log (lib/ai/engine.ts).
+  aiMonthlyCapUsd: number | null;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -108,6 +114,8 @@ const DEFAULT_SETTINGS: AppSettings = {
   timeZone: DEFAULT_TIME_ZONE,
   hrZoneTops: [122, 152, 167, 182],
   chatNewChatGapHours: DEFAULT_NEW_CHAT_GAP_HOURS,
+  aiEngine: null,
+  aiMonthlyCapUsd: null,
   finance: {
     defaultCurrency: "COP",
     syncIntervalMinutes: 15,

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import { getFinanceReportSummary } from "@/lib/finance/reports";
 import {
   capDemoCompletionTokens,
@@ -32,7 +32,8 @@ export async function GET(req: NextRequest) {
     const blocked = await enforceDemoAIBudget();
     if (blocked) return blocked;
 
-    const response = await openai.chat.completions.create({
+    const response = await aiChatCompletion({
+      surface: "finance_advisor",
       model: getDemoChatModel(CHAT_MODEL),
       max_completion_tokens: capDemoCompletionTokens(1800),
       messages: [
@@ -47,12 +48,6 @@ export async function GET(req: NextRequest) {
       ],
     });
     await recordDemoAISpend(response.usage);
-    recordAIUsage({
-      surface: "finance_advisor",
-      model: getDemoChatModel(CHAT_MODEL),
-      inputTokens: response.usage?.prompt_tokens ?? 0,
-      outputTokens: response.usage?.completion_tokens ?? 0,
-    });
 
     return NextResponse.json({
       type,

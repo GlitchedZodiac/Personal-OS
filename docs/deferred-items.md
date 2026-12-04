@@ -4,6 +4,10 @@ Cross-session queue. Format:
 `- **[YYYY-MM-DD] [source]** — what | why deferred | where to pick it up`
 Newest at top. Annotate `[resolved by X, date]` instead of deleting.
 
+- **[2026-12-04] [main — multi-user phase 2: accounts + admin screen]** — Michael asked for a small admin view of the people using Pitaya: created, last login, watch connected yes/no, last use. It needs the `User` table, so it lands with phase 2 (plan: https://claude.ai/artifact/4GwTjuugRgUdRgxsmu6SDU) | depends on accounts | `DeviceSession` (platform, lastSeenAt), `OAuthCode`/connector tokens, and `ai_usage_events` give the columns once each carries a user
+
+- **[2026-12-04] [main — first real Claude answer]** — phase 1 was smoked against the real Anthropic API with a fake key only. Add `ANTHROPIC_API_KEY` to the Vercel preview, switch Settings → AI engine to Claude, then log a meal by text and by photo, scan a label, and ask a data question | needs his key | Settings → AI status shows the engine and connection
+
 - **[2026-11-13] [MICHAEL — merge order for MCP v2]** — `claude/mcp-v2` is stacked on `claude/security-audit-2026-10`, which must go first with its documented secret rollout (merge, let the prod build fail on the preflight, add `APP_AUTH_SECRET`/`AUTH_COOKIE_SECRET`, redeploy). Then merge `claude/mcp-v2`; its three migrations are additive. Then remove and re-add the claude.ai connector (or start a new chat) so it reads the new tool list | needs his go and the Vercel secrets | the two draft PRs
 
 - **[2026-11-13] [main — history cleanup after MCP v2 lands]** — rows logged through the connector before the guarded matcher stored the matched name, not what was said, so old mismaps (seated dumbbell press → overhead press, bodyweight squat → squat, thrust jerk → jerk) can't be re-matched automatically. It's a supervised chat: list them from descriptions and the voice audit, then `edit_workout`/`merge_exercises` and `upsert_exercise { load: "bodyweight" }` for his handle-bell push-up. `renormalize_history` (dry run) finds the wrist rows that kept raw names | his confirmations | spec §6.6

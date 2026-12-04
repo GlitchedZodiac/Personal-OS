@@ -5,6 +5,21 @@ first. Update the top of this file whenever a session ships.
 
 ---
 
+**Multi-user phase 1: Claude as an AI engine, plus a monthly spending cap (2026-12-04). Branch `claude/project-thread-rzsge6`, draft PR; NOT merged, production unchanged.** First phase of the multi-user plan (accounts for a friend pilot, then open sign-up). `ios/**` untouched.
+
+**Shipped on the branch:**
+- `lib/ai/engine.ts`: one door for every text and vision AI call. `aiChatCompletion` takes the same chat-completions params the call sites already used. On OpenAI they pass through untouched; on Anthropic they become a Messages API request (system text lifted out, images and PDFs as blocks, `json_schema` as structured output, `functions` as tools, refusal fallbacks on Sonnet/Opus). The answer comes back in the chat-completions shape. Tiers: Sonnet 5.5 everyday, Opus 5.5 coach, Haiku 5.5 for `reasoning_effort: "none"` calls.
+- All 23 chat-completions call sites moved onto it; each meters through the engine (`surface` param) instead of its own `recordAIUsage`.
+- Chat stream (`/api/ai/chat/stream`): a Claude loop beside the Responses-API loop, sharing one tool handler (`handleCall`), so proposals, reads and the confirmation dock behave the same. Tools come from `CHAT_RESPONSES_TOOLS` via `lib/ai/claude-chat.ts`.
+- Monthly cap: `aiMonthlyCapUsd` in settings (or `AI_MONTHLY_CAP_USD`), checked against `ai_usage_events` before every call, transcription included. Errors name the cap.
+- Settings: AI engine and AI spending cap rows; the AI status card shows the engine and this month vs the cap. `classifyAIError` names Anthropic errors.
+- Voice stays OpenAI (no Anthropic speech-to-text); with no OpenAI key it says so.
+
+**Verified:** 1,827 tests (+16), tsc, eslint on changed files, `npm run build` against a local Postgres. Self-smoke through `next start`: settings switched the engine to Claude; the status card's check, the chat stream and the label scan each sent a real request to api.anthropic.com (401 on a fake key, worded correctly); with $5.25 metered against a $5 cap, chat and label scan stopped with the cap message before any call. **Self-smoke caught and fixed:** `timeout: undefined` made every non-chat Claude call fail before sending.
+**NOT verified:** a successful Claude answer (needs a real `ANTHROPIC_API_KEY`), on the preview deploy.
+
+---
+
 **MCP v2 — Claude can change Pitaya without a code release (2026-11-12/13). Built on branch `claude/mcp-v2`, stacked on the unmerged `claude/security-audit-2026-10`; NOT merged, production unchanged.** From the 18-item gap review he wrote with Claude; spec and build notes in [`docs/mcp-v2-spec.md`](mcp-v2-spec.md). Built on this PC in a worktree (not the Mac lanes): `ios/**` untouched, so no TestFlight build is involved.
 
 **Shipped on the branch (one commit per phase):**

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 
 export const maxDuration = 60;
 
@@ -69,7 +69,8 @@ export async function POST(request: NextRequest) {
       })),
     ];
 
-    const completion = await openai.chat.completions.create({
+    const completion = await aiChatCompletion({
+      surface: "spirit-hymn",
       model: CHAT_MODEL,
       messages: [
         { role: "system", content: "You transcribe printed hymn sheets (Spanish and English) into exact, line-faithful text." },
@@ -77,12 +78,6 @@ export async function POST(request: NextRequest) {
       ],
       max_completion_tokens: 2400,
       response_format: { type: "json_schema", json_schema: SCHEMA },
-    });
-    recordAIUsage({
-      surface: "spirit-hymn",
-      model: CHAT_MODEL,
-      inputTokens: completion.usage?.prompt_tokens ?? 0,
-      outputTokens: completion.usage?.completion_tokens ?? 0,
     });
     const parsed = JSON.parse(completion.choices[0]?.message?.content ?? "{}") as {
       hymns?: { title: string; stanzas: { label: string | null; lines: string[] }[]; partial: boolean }[];
