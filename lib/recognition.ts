@@ -3,8 +3,8 @@
 // It reads context — "Ro 8 28" is Romans 8:28; names are names — and
 // proposes, never saves (the confirm card decides).
 
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import { findReferences, type FoundRef } from "@/lib/ink-refs";
 import { parseReadingRef } from "@/lib/spirit-refs";
 
@@ -79,7 +79,8 @@ export async function recognizeInk(opts: {
   context?: string;
 }): Promise<RecognitionResult> {
   const lang = opts.inkLang || "en";
-  const completion = await openai.chat.completions.create({
+  const completion = await aiChatCompletion({
+    surface: "spirit-ink",
     model: CHAT_MODEL,
     messages: [
       {
@@ -106,12 +107,6 @@ export async function recognizeInk(opts: {
       type: "json_schema",
       json_schema: { name: "ink_recognition", strict: true, schema: SCHEMA as unknown as Record<string, unknown> },
     },
-  });
-  recordAIUsage({
-    surface: "spirit-ink",
-    model: CHAT_MODEL,
-    inputTokens: completion.usage?.prompt_tokens ?? 0,
-    outputTokens: completion.usage?.completion_tokens ?? 0,
   });
   if (completion.choices[0]?.finish_reason === "length") {
     // truncated JSON parses to {} below — say so instead of returning a silent blank

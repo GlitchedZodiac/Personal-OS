@@ -1,5 +1,5 @@
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 
 type ChatTextMessage = {
   role: "system" | "user" | "assistant";
@@ -39,18 +39,12 @@ export async function generateChatText({
   let finishReason: string | null = null;
 
   for (const budget of budgets) {
-    const completion = await openai.chat.completions.create({
+    const completion = await aiChatCompletion({
+ surface,
       model,
       messages,
       reasoning_effort: reasoningEffort,
       max_completion_tokens: budget,
-    });
-
-    recordAIUsage({
-      surface,
-      model,
-      inputTokens: completion.usage?.prompt_tokens ?? 0,
-      outputTokens: completion.usage?.completion_tokens ?? 0,
     });
 
     const choice = completion.choices[0];

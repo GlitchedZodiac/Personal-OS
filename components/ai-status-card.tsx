@@ -8,7 +8,9 @@ import { Activity, ExternalLink, Loader2, RefreshCw } from "lucide-react";
 type Status = {
   ai: { ok: boolean; kind: string | null; detail: string; latencyMs: number | null };
   db: { ok: boolean; detail: string; latencyMs: number | null };
+  engine?: "openai" | "anthropic";
   models: { chat: string; coach: string; transcribe: string };
+  cap?: { capUsd: number | null; spentUsd: number } | null;
   spend: {
     todayUsd: number;
     todayCalls: number;
@@ -149,6 +151,18 @@ export function AIStatusCard() {
             </div>
 
             <div className="rounded-lg bg-secondary/50 px-3 py-2 text-xs space-y-1">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Engine</span>
+                <span>{status.engine === "anthropic" ? "Claude (Anthropic)" : "OpenAI"}</span>
+              </div>
+              {status.cap?.capUsd ? (
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">This month</span>
+                  <span>
+                    {usd(status.cap.spentUsd)} of {usd(status.cap.capUsd)} cap
+                  </span>
+                </div>
+              ) : null}
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Everyday model</span>
                 <span className="font-mono">{status.models.chat}</span>

@@ -6,6 +6,7 @@
 import { toFile } from "openai";
 import { prisma } from "@/lib/prisma";
 import { openai, TRANSCRIBE_MODEL, TRANSCRIBE_FALLBACK_MODEL, CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion, assertTranscriptionAvailable, assertUnderSpendCap } from "@/lib/ai/engine";
 import { recordAIUsage } from "@/lib/ai-usage";
 
 export interface TranscriptLine {
@@ -64,6 +65,8 @@ async function transcribeOne(
   index: number,
   prompt: string,
 ): Promise<{ lines: { start: number; end: number; text: string }[]; duration: number | null; model: string }> {
+  assertTranscriptionAvailable();
+  await assertUnderSpendCap();
   const attempt = async (model: string) => {
     // Rebuild the File per attempt — handing the same one to a second call after its stream
     // has been consumed is not reliable, and the fallback path is exactly a second call.
@@ -172,7 +175,8 @@ export async function transcribeRecording(recordingId: string, opts: { maxSegmen
     for (let off = 0; off < needs.length; off += 120) {
       const chunk = needs.slice(off, off + 120);
       try {
-        const completion = await openai.chat.completions.create({
+        const completion = await aiChatCompletion({
+          surface: "spirit-ink",
           model: CHAT_MODEL,
           messages: [
             { role: "system", content: "Translate each Spanish sermon line into plain English, one gloss per line, same order, no commentary. Return JSON {\"glosses\": string[]} with exactly as many items as lines given." },
@@ -181,7 +185,6 @@ export async function transcribeRecording(recordingId: string, opts: { maxSegmen
           max_completion_tokens: 4000,
           response_format: { type: "json_object" },
         });
-        recordAIUsage({ surface: "spirit-ink", model: CHAT_MODEL, inputTokens: completion.usage?.prompt_tokens ?? 0, outputTokens: completion.usage?.completion_tokens ?? 0 });
         const parsed = JSON.parse(completion.choices[0]?.message?.content ?? "{}") as { glosses?: string[] };
         (parsed.glosses ?? []).forEach((g, k) => {
           const target = chunk[k];

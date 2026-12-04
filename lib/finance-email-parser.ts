@@ -1,5 +1,5 @@
-import { hasOpenAIKey, openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion, hasAnyAIKey } from "@/lib/ai/engine";
 import type { FinanceInboxParsedTransaction, FinanceTransactionType } from "@/lib/finance-inbox";
 
 export const FINANCE_CATEGORY_OPTIONS = [
@@ -223,12 +223,13 @@ export async function parseTransactionsFromEmail(input: {
   const compactBody = input.bodyText.slice(0, 8000);
   const fallbackText = `${input.subject || ""}\n${compactBody}`;
 
-  if (!hasOpenAIKey) {
+  if (!hasAnyAIKey) {
     return fallbackParse(input);
   }
 
   try {
-    const response = await openai.chat.completions.create({
+    const response = await aiChatCompletion({
+      surface: "finance_email",
       model: CHAT_MODEL,
       max_completion_tokens: 2500,
       response_format: { type: "json_object" },
@@ -249,12 +250,6 @@ export async function parseTransactionsFromEmail(input: {
       ],
     });
 
-    recordAIUsage({
-      surface: "finance_email",
-      model: CHAT_MODEL,
-      inputTokens: response.usage?.prompt_tokens ?? 0,
-      outputTokens: response.usage?.completion_tokens ?? 0,
-    });
 
     const parsed = JSON.parse(response.choices[0].message.content || "{}");
     const transactions = sanitizeParsedTransactions(parsed.transactions, fallbackText);

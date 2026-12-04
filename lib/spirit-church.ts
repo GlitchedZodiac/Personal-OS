@@ -2,8 +2,8 @@
 // sermon page's closing pass: mark a week preached, prepare the next one.
 
 import { prisma } from "@/lib/prisma";
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 
 export const WEEK_SCHEMA = {
   type: "object",
@@ -28,7 +28,8 @@ export async function prepareNextWeek(series: SeriesRow) {
     passages[passages.length - 1] ??
     null;
 
-  const completion = await openai.chat.completions.create({
+  const completion = await aiChatCompletion({
+    surface: "spirit-church",
     model: CHAT_MODEL,
     messages: [
       {
@@ -48,12 +49,6 @@ export async function prepareNextWeek(series: SeriesRow) {
       type: "json_schema",
       json_schema: { name: "week_prep", strict: true, schema: WEEK_SCHEMA as unknown as Record<string, unknown> },
     },
-  });
-  recordAIUsage({
-    surface: "spirit-church",
-    model: CHAT_MODEL,
-    inputTokens: completion.usage?.prompt_tokens ?? 0,
-    outputTokens: completion.usage?.completion_tokens ?? 0,
   });
   let week: Record<string, unknown> | null = null;
   try {

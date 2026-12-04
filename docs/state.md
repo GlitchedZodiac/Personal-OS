@@ -5,6 +5,47 @@ first. Update the top of this file whenever a session ships.
 
 ---
 
+**Multi-user phase 2b: Pitaya's own login (email + password, invites, reset links) (2026-12-04). Same branch and PR (#46); NOT merged.** Michael chose Pitaya's own login code over Supabase Auth.
+- Migration `20261204170000_accounts_login`, additive only: `users.passwordHash`, `passwordUpdatedAt`, `sessionVersion`, and a new `user_tokens` table (invite and reset links, SHA-256 of the token only, single use). NOTE: `npm run build` runs `prisma migrate deploy`, so a Vercel preview build applies it to whatever database the preview env points at.
+- `lib/password.ts` (scrypt, Node crypto, no native dependency). `lib/accounts.ts`: `sessionUser()` checks the cookie against the database (turned-off account or a cookie older than a password reset → signed out), invites, reset links, turning an account off (also revokes its device and connector tokens; the owner can't be turned off).
+- The sign-in cookie now names the person (`uid`, `r`, `v`). A cookie from before this reads as the owner, so nobody is signed out. The PIN signs an owner cookie; if the users table is unreachable it falls back to the old cookie, so the PIN never depends on it.
+- **Member wall (`proxy.ts`):** until phase 3 scopes the data, a member's cookie reaches ONLY `/api/account`; every other `/api/*` answers 403 `account_not_ready`. Members see a waiting-room screen (`components/member-waiting-room.tsx`).
+- New public routes (exact paths in the proxy allowlist): `/api/auth/login` (same limiter as the PIN door, own scope `auth-email`), `/api/auth/signup`, `/api/auth/reset`, `/api/auth/link`. Owner-only: `/api/admin/invites`, `/api/admin/users/:id` (reset-link, disable, enable).
+- UI: "Sign in with email" on the login card; `/join` and `/reset` pages (no-referrer, noindex); People screen gains "Your email sign-in", "Invite someone" (copy link, open invites, withdraw) and per-member reset link / turn off. These screens are not in the Claude design yet (built from existing shadcn primitives and the Pitaya mark); they need a design pass before open sign-up.
+- **Verified:** 1,841 tests (+10, `tests/accounts.test.ts`). Build passes. Self-smoke on `next start` + local Postgres: PIN login → set owner email/password → invite → sign-up → reuse refused (410) → member blocked from food/admin (403) but reaches /api/account → email logins (case-insensitive) → reset link ends the old cookie and the old password → turn off ends the cookie and blocks login → owner can't be turned off → 6th wrong login answers 429. Browser: invite made on People, joined from the link, landed in the waiting room, email sign-in and sign-out from a fresh browser.
+- **Not yet:** Sign in with Apple (needs Michael's Services ID and key), self-serve "forgot password" (Pitaya sends no email), per-request revocation of OWNER cookies (the proxy trusts the signature; same as before accounts).
+
+---
+
+**Multi-user phase 2, first slice: a users table, owner stamping, and the People screen (2026-12-04). Same branch and PR as phase 1; NOT merged.**
+- New `users` table (`role` owner|member, `lastLoginAt`; one owner at most via a partial unique index). `device_sessions.userId` and `ai_usage_events.userId` are new, nullable columns. Migration `20261204154531_users_foundation` is additive only.
+- `lib/users.ts`: `ensureOwnerUser()`. PIN login records `lastLoginAt`. New device and connector tokens and new AI usage rows are stamped with the owner.
+- `scripts/multi-user/stamp-owner.sql` stamps existing rows. It is idempotent, prints counts before and after, and was run twice locally (3 → 0 unstamped, then a no-op).
+- **People screen** (Settings → System → People using Pitaya, `/settings/people`; API `/api/admin/users`, cookie-gated). Per person it shows: joined, last login, last use, watch / iPhone / Claude connected (live, unrevoked token), and AI spend this month.
+- **Verified:** 1,831 tests (+4). Build passes. Self-smoke on `next start` with a local Postgres:
+  - A PIN login set `lastLoginAt`.
+  - Watch pairing created a token stamped with the owner, and the API showed watch connected = yes.
+  - The API returns 401 without the cookie.
+  - The page renders behind the PIN gate (screenshot taken).
+- **Next in phase 2:** real accounts (Supabase Auth: sign-up, login, Apple), then `userId` on every personal table plus the owner stamp for each.
+
+---
+
+**Multi-user phase 1: Claude as an AI engine, plus a monthly spending cap (2026-12-04). Branch `claude/project-thread-rzsge6`, draft PR; NOT merged, production unchanged.** First phase of the multi-user plan (accounts for a friend pilot, then open sign-up). `ios/**` untouched.
+
+**Shipped on the branch:**
+- `lib/ai/engine.ts`: one door for every text and vision AI call. `aiChatCompletion` takes the same chat-completions params the call sites already used. On OpenAI they pass through untouched; on Anthropic they become a Messages API request (system text lifted out, images and PDFs as blocks, `json_schema` as structured output, `functions` as tools, refusal fallbacks on Sonnet/Opus). The answer comes back in the chat-completions shape. Tiers: Sonnet 5.5 everyday, Opus 5.5 coach, Haiku 5.5 for `reasoning_effort: "none"` calls.
+- All 23 chat-completions call sites moved onto it; each meters through the engine (`surface` param) instead of its own `recordAIUsage`.
+- Chat stream (`/api/ai/chat/stream`): a Claude loop beside the Responses-API loop, sharing one tool handler (`handleCall`), so proposals, reads and the confirmation dock behave the same. Tools come from `CHAT_RESPONSES_TOOLS` via `lib/ai/claude-chat.ts`.
+- Monthly cap: `aiMonthlyCapUsd` in settings (or `AI_MONTHLY_CAP_USD`), checked against `ai_usage_events` before every call, transcription included. Errors name the cap.
+- Settings: AI engine and AI spending cap rows; the AI status card shows the engine and this month vs the cap. `classifyAIError` names Anthropic errors.
+- Voice stays OpenAI (no Anthropic speech-to-text); with no OpenAI key it says so.
+
+**Verified:** 1,827 tests (+16), tsc, eslint on changed files, `npm run build` against a local Postgres. Self-smoke through `next start`: settings switched the engine to Claude; the status card's check, the chat stream and the label scan each sent a real request to api.anthropic.com (401 on a fake key, worded correctly); with $5.25 metered against a $5 cap, chat and label scan stopped with the cap message before any call. **Self-smoke caught and fixed:** `timeout: undefined` made every non-chat Claude call fail before sending.
+**NOT verified:** a successful Claude answer (needs a real `ANTHROPIC_API_KEY`), on the preview deploy.
+
+---
+
 **MCP v2 — Claude can change Pitaya without a code release (2026-11-12/13). Built on branch `claude/mcp-v2`, stacked on the unmerged `claude/security-audit-2026-10`; NOT merged, production unchanged.** From the 18-item gap review he wrote with Claude; spec and build notes in [`docs/mcp-v2-spec.md`](mcp-v2-spec.md). Built on this PC in a worktree (not the Mac lanes): `ios/**` untouched, so no TestFlight build is involved.
 
 **Shipped on the branch (one commit per phase):**

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { ownerIdOrNull } from "@/lib/users";
 
 // Published OpenAI prices per 1M tokens (input, output) — July 2026 rates.
 // Unknown models fall back to terra rates and are flagged as estimates.
@@ -6,6 +7,10 @@ const MODEL_PRICES_PER_M: Record<string, { input: number; output: number }> = {
   "gpt-5.6-sol": { input: 5, output: 30 },
   "gpt-5.6-terra": { input: 2, output: 12 },
   "gpt-5.6-luna": { input: 0.2, output: 1.2 },
+  // Anthropic list prices (Claude API, 2026-11). Thinking tokens bill as output.
+  "claude-opus-5-5": { input: 4, output: 20 },
+  "claude-sonnet-5-5": { input: 2, output: 10 },
+  "claude-haiku-5-5": { input: 0.1, output: 0.5 },
 };
 
 const FALLBACK_PRICE = MODEL_PRICES_PER_M["gpt-5.6-terra"];
@@ -56,10 +61,12 @@ export function recordAIUsage({
           : TRANSCRIBE_FLAT_ESTIMATE_USD
         : estimateChatCostUsd(model, inputTokens, outputTokens);
 
-    void prisma.aIUsageEvent
-      .create({
-        data: { surface, model, inputTokens, outputTokens, audioSeconds, costUsd },
-      })
+    void ownerIdOrNull()
+      .then((userId) =>
+        prisma.aIUsageEvent.create({
+          data: { surface, model, inputTokens, outputTokens, audioSeconds, costUsd, ...(userId ? { userId } : {}) },
+        })
+      )
       .catch((error: Error) => {
         console.warn("[ai-usage] failed to record usage:", error.message);
       });
@@ -101,57 +108,88 @@ export type AIErrorKind =
   | "rate_limit"
   | "network"
   | "server"
+  | "cap"
+  | "no_transcription"
   | "unknown";
 
 /**
- * Turn an OpenAI SDK error into something Michael can act on. The generic
- * "Failed to process message" told him nothing when the account/connection
- * was the problem.
+ * Turn an OpenAI or Anthropic SDK error (or our own cap error) into something
+ * Michael can act on. The generic "Failed to process message" told him
+ * nothing when the account/connection was the problem.
  */
-export function classifyOpenAIError(error: unknown): {
+export function classifyAIError(error: unknown): {
   kind: AIErrorKind;
   userMessage: string;
 } {
   const e = error as {
+    name?: string;
     status?: number;
     code?: string | null;
-    error?: { type?: string; code?: string | null; message?: string };
+    error?: {
+      type?: string;
+      code?: string | null;
+      message?: string;
+      error?: { type?: string; message?: string };
+    };
     message?: string;
+    capUsd?: number;
   };
-  const code = e?.error?.code || e?.code || "";
-  const type = e?.error?.type || "";
-  const msg = e?.error?.message || e?.message || "";
 
-  if (code === "insufficient_quota" || /exceeded your current quota/i.test(msg)) {
+  if (e?.name === "AISpendCapError") {
+    return {
+      kind: "cap",
+      userMessage: `This month's AI spending cap ($${(e.capUsd ?? 0).toFixed(2)}) is used up. Raise it in Settings, or wait for next month.`,
+    };
+  }
+  if (e?.name === "AITranscriptionUnavailableError") {
+    return {
+      kind: "no_transcription",
+      userMessage:
+        "Voice needs an OpenAI key (Claude has no speech-to-text). Type it instead, or add OPENAI_API_KEY.",
+    };
+  }
+
+  // Anthropic errors carry a body of { type: "error", error: { type, message } }.
+  const isAnthropic = e?.error?.type === "error" || Boolean(e?.error?.error);
+  const provider = isAnthropic ? "Anthropic" : "OpenAI";
+  const keyVar = isAnthropic ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";
+  const billing = isAnthropic ? "platform.claude.com → Billing" : "platform.openai.com → Billing";
+
+  const code = e?.error?.code || e?.code || "";
+  const type = e?.error?.error?.type || e?.error?.type || "";
+  const msg = e?.error?.error?.message || e?.error?.message || e?.message || "";
+
+  if (
+    code === "insufficient_quota" ||
+    /exceeded your current quota|credit balance is too low|spend limit/i.test(msg)
+  ) {
     return {
       kind: "quota",
-      userMessage:
-        "OpenAI balance is empty — top up at platform.openai.com → Billing, then retry.",
+      userMessage: `${provider} balance or spend limit is used up. Top up at ${billing}, then retry.`,
     };
   }
   if (e?.status === 401 || type === "authentication_error") {
     return {
       kind: "auth",
-      userMessage:
-        "OpenAI rejected the API key. Check OPENAI_API_KEY in Vercel → Settings → Environment Variables.",
+      userMessage: `${provider} rejected the API key. Check ${keyVar} in Vercel → Settings → Environment Variables.`,
     };
   }
-  if (e?.status === 429) {
+  if (e?.status === 429 || type === "rate_limit_error") {
     return {
       kind: "rate_limit",
-      userMessage: "OpenAI rate limit hit — wait a few seconds and retry.",
+      userMessage: `${provider} rate limit hit — wait a few seconds and retry.`,
     };
   }
-  if (e?.status && e.status >= 500) {
+  if ((e?.status && e.status >= 500) || type === "overloaded_error" || type === "api_error") {
     return {
       kind: "server",
-      userMessage: "OpenAI is having a moment (server error). Retry shortly.",
+      userMessage: `${provider} is having a moment (server error). Retry shortly.`,
     };
   }
   if (/fetch failed|ENOTFOUND|ECONNRE|ETIMEDOUT/i.test(msg)) {
     return {
       kind: "network",
-      userMessage: "Couldn't reach OpenAI (network). Check connectivity and retry.",
+      userMessage: `Couldn't reach ${provider} (network). Check connectivity and retry.`,
     };
   }
   return {
@@ -159,3 +197,6 @@ export function classifyOpenAIError(error: unknown): {
     userMessage: "AI request failed. Check Settings → AI status for diagnostics.",
   };
 }
+
+/** The older name, kept so existing callers read the same. */
+export const classifyOpenAIError = classifyAIError;

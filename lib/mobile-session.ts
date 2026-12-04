@@ -1,6 +1,7 @@
 import { after, NextRequest } from "next/server";
 import { sweepSoon } from "@/lib/notify";
 import { prisma } from "@/lib/prisma";
+import { ownerIdOrNull } from "@/lib/users";
 import {
   assertHashWritesAllowed,
   canRewriteHashes,
@@ -32,8 +33,11 @@ export async function createDeviceSession(input: {
   const accessToken = createOpaqueToken();
   const refreshToken = createOpaqueToken();
 
+  // Every token belongs to a person; today that is always the owner.
+  const userId = await ownerIdOrNull();
   const session = await prisma.deviceSession.create({
     data: {
+      ...(userId ? { userId } : {}),
       deviceLabel: input.deviceLabel,
       platform: input.platform || null,
       deviceType: input.deviceType || null,

@@ -6,6 +6,7 @@ import {
 } from "@/lib/openai";
 import { TRANSCRIBE_PROMPT } from "@/lib/ai-prompts";
 import { classifyOpenAIError, recordAIUsage } from "@/lib/ai-usage";
+import { assertTranscriptionAvailable, assertUnderSpendCap } from "@/lib/ai/engine";
 import path from "path";
 import { toFile } from "openai";
 import {
@@ -57,6 +58,8 @@ export async function POST(request: NextRequest) {
 
     const blocked = await enforceDemoAIBudget();
     if (blocked) return blocked;
+    assertTranscriptionAvailable();
+    await assertUnderSpendCap();
 
     // Don't specify language — auto-detect handles the English/Spanish mix.
     // The prompt biases recognition toward this app's domain vocabulary.

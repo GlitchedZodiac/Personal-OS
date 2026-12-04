@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { classifyOpenAIError, recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
+import { classifyOpenAIError } from "@/lib/ai-usage";
 
 // Nutrition-label scan. Unlike analyze-photo (a plated meal → estimated
 // items), a label states exact PER-SERVING numbers, so the model reads
@@ -61,7 +62,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Image data required" }, { status: 400 });
     }
 
-    const completion = await openai.chat.completions.create({
+    const completion = await aiChatCompletion({
+      surface: "photo",
       model: CHAT_MODEL,
       messages: [
         {
@@ -102,12 +104,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Couldn't read the label" }, { status: 502 });
     }
 
-    recordAIUsage({
-      surface: "photo",
-      model: CHAT_MODEL,
-      inputTokens: completion.usage?.prompt_tokens ?? 0,
-      outputTokens: completion.usage?.completion_tokens ?? 0,
-    });
 
     return NextResponse.json(JSON.parse(raw));
   } catch (error) {

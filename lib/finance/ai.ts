@@ -1,5 +1,5 @@
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import {
   capDemoCompletionTokens,
   enforceDemoAIBudget,
@@ -173,7 +173,8 @@ export async function analyzeFinanceText(message: string, aiLanguage = "english"
   const blocked = await enforceDemoAIBudget();
   if (blocked) return blocked;
 
-  const response = await openai.chat.completions.create({
+  const response = await aiChatCompletion({
+    surface: "finance_text",
     model: getDemoChatModel(CHAT_MODEL),
     response_format: { type: "json_object" },
     max_completion_tokens: capDemoCompletionTokens(800),
@@ -183,12 +184,6 @@ export async function analyzeFinanceText(message: string, aiLanguage = "english"
     ],
   });
   await recordDemoAISpend(response.usage);
-  recordAIUsage({
-    surface: "finance_text",
-    model: getDemoChatModel(CHAT_MODEL),
-    inputTokens: response.usage?.prompt_tokens ?? 0,
-    outputTokens: response.usage?.completion_tokens ?? 0,
-  });
 
   return parseJSONResponse<ParsedFinanceText>(response.choices[0].message.content || "{}");
 }
@@ -197,7 +192,8 @@ export async function analyzeFinanceReceipt(image: string, aiLanguage = "english
   const blocked = await enforceDemoAIBudget();
   if (blocked) return blocked;
 
-  const response = await openai.chat.completions.create({
+  const response = await aiChatCompletion({
+    surface: "finance_receipt",
     model: getDemoChatModel(CHAT_MODEL),
     response_format: { type: "json_object" },
     max_completion_tokens: capDemoCompletionTokens(1000),
@@ -219,12 +215,6 @@ export async function analyzeFinanceReceipt(image: string, aiLanguage = "english
     ],
   });
   await recordDemoAISpend(response.usage);
-  recordAIUsage({
-    surface: "finance_receipt",
-    model: getDemoChatModel(CHAT_MODEL),
-    inputTokens: response.usage?.prompt_tokens ?? 0,
-    outputTokens: response.usage?.completion_tokens ?? 0,
-  });
 
   return parseJSONResponse<ParsedReceipt>(response.choices[0].message.content || "{}");
 }
@@ -240,7 +230,8 @@ export async function analyzeFinanceDocument(input: {
     throw new Error("Finance AI budget unavailable");
   }
 
-  const response = await openai.chat.completions.create({
+  const response = await aiChatCompletion({
+    surface: "finance_document",
     model: getDemoChatModel(CHAT_MODEL),
     response_format: { type: "json_object" },
     max_completion_tokens: capDemoCompletionTokens(900),
@@ -253,12 +244,6 @@ export async function analyzeFinanceDocument(input: {
     ],
   });
   await recordDemoAISpend(response.usage);
-  recordAIUsage({
-    surface: "finance_document",
-    model: getDemoChatModel(CHAT_MODEL),
-    inputTokens: response.usage?.prompt_tokens ?? 0,
-    outputTokens: response.usage?.completion_tokens ?? 0,
-  });
 
   return parseJSONResponse<ParsedFinanceDocument>(response.choices[0].message.content || "{}");
 }

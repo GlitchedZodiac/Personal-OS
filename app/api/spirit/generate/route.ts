@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { openai, COACH_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { COACH_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import { getPassage } from "@/lib/esv";
 import { BOOKS, syllabusTarget, unitDays } from "@/lib/bible-refs";
 import { STYLE_SPECIMEN } from "@/lib/spirit-style-specimen";
@@ -251,7 +251,8 @@ export async function POST(request: NextRequest) {
       .map((s) => `- key "${s.key}": ${s.title}\n  ${s.body.slice(0, 500)}`)
       .join("\n");
 
-    const completion = await openai.chat.completions.create({
+    const completion = await aiChatCompletion({
+      surface: "spirit-generate",
       model: COACH_MODEL,
       messages: [
         {
@@ -305,12 +306,6 @@ Produce exactly ${nDays} days (dayIndex 1-${nDays}).`,
         type: "json_schema",
         json_schema: { name: "week_studies", strict: true, schema: WEEK_SCHEMA as unknown as Record<string, unknown> },
       },
-    });
-    recordAIUsage({
-      surface: "spirit-generate",
-      model: COACH_MODEL,
-      inputTokens: completion.usage?.prompt_tokens ?? 0,
-      outputTokens: completion.usage?.completion_tokens ?? 0,
     });
 
     const raw = completion.choices[0]?.message?.content?.trim() || "";

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { openai, COACH_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { COACH_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import { unitDays } from "@/lib/bible-refs";
 
 // The term's objectives — "what you walk away with".
@@ -75,7 +75,8 @@ homework: ${hw?.text ?? "—"}`;
     })
     .join("\n\n---\n\n");
 
-  const completion = await openai.chat.completions.create({
+  const completion = await aiChatCompletion({
+    surface: "spirit-aims",
     model: COACH_MODEL,
     messages: [
       {
@@ -101,12 +102,6 @@ RULES:
     },
   });
 
-  recordAIUsage({
-    surface: "spirit-aims",
-    model: COACH_MODEL,
-    inputTokens: completion.usage?.prompt_tokens ?? 0,
-    outputTokens: completion.usage?.completion_tokens ?? 0,
-  });
 
   const parsed = JSON.parse(completion.choices[0]?.message?.content?.trim() || "{}") as {
     aims?: { dayId: string; aim: string }[];
@@ -144,7 +139,8 @@ export async function POST(request: Request) {
       .map((u) => `- ${u.label} · ${u.ref} · ${unitDays(u)} studies`)
       .join("\n");
 
-    const completion = await openai.chat.completions.create({
+    const completion = await aiChatCompletion({
+      surface: "spirit-orientation",
       model: COACH_MODEL,
       messages: [
         {
@@ -183,12 +179,6 @@ ${unitLines}`,
       },
     });
 
-    recordAIUsage({
-      surface: "spirit-orientation",
-      model: COACH_MODEL,
-      inputTokens: completion.usage?.prompt_tokens ?? 0,
-      outputTokens: completion.usage?.completion_tokens ?? 0,
-    });
 
     const raw = completion.choices[0]?.message?.content?.trim() || "";
     const parsed = JSON.parse(raw) as { objectives?: string[] };

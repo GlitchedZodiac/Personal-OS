@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authSecretProblems, isAuthenticatedRequest } from "@/lib/auth";
+import { authSecretProblems, readAuthIdentity } from "@/lib/auth";
 
 /**
  * Server-side gate for the API surface. Before this existed, every /api route
@@ -22,7 +22,21 @@ import { authSecretProblems, isAuthenticatedRequest } from "@/lib/auth";
  */
 // `/api/auth` is EXACT too (2026-10, SEC-009): as a prefix it also opened
 // /api/auth/update-pin, which must require the cookie as well as the PIN.
-const PUBLIC_API_EXACT = ["/api/auth", "/api/health/daily"];
+// Accounts (2026-12, phase 2b): email login, invite sign-up, reset and the
+// link check carry their own credential (password, or a single-use link).
+const PUBLIC_API_EXACT = [
+  "/api/auth",
+  "/api/auth/login",
+  "/api/auth/signup",
+  "/api/auth/reset",
+  "/api/auth/link",
+  "/api/health/daily",
+];
+
+// MEMBER WALL (phase 2b → lifted route by route in phase 3). Every data
+// table is still the owner's, with no userId to scope by, so a member's
+// cookie reaches ONLY their own account. Everything else answers 403.
+const MEMBER_API_EXACT = ["/api/account"];
 
 const PUBLIC_API_PREFIXES = [
   "/api/cron/",
@@ -70,8 +84,16 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (!isAuthenticatedRequest(request)) {
+  const identity = readAuthIdentity(request);
+  if (!identity) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  if (identity.role !== "owner" && !MEMBER_API_EXACT.includes(pathname)) {
+    return NextResponse.json(
+      { error: "Your account is set up. Your own space in Pitaya opens soon.", code: "account_not_ready" },
+      { status: 403 }
+    );
   }
 
   return NextResponse.next();

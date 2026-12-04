@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { recordOwnerLogin } from "@/lib/users";
+import { ownerIdentity, sessionUser } from "@/lib/accounts";
 import { secretErrorResponse } from "@/lib/secret-errors";
 import {
   authSecretProblems,
   clearAuthCookie,
-  getAuthCookie,
+  readAuthIdentity,
   setAuthCookie,
   setKnownDeviceCookie,
-  verifyAuthToken,
 } from "@/lib/auth";
 import { pinConfigured } from "@/lib/pin-auth";
 import { attemptPin, lockedResponseInit } from "@/lib/pin-attempt";
@@ -56,8 +57,10 @@ export async function POST(request: NextRequest) {
       );
     }
     if (attempt.status === "ok") {
-      const response = NextResponse.json({ success: true });
-      setAuthCookie(response);
+      await recordOwnerLogin();
+      const response = NextResponse.json({ success: true, role: "owner" });
+      // The PIN is the owner's door, so its cookie names the owner (phase 2b).
+      setAuthCookie(response, await ownerIdentity());
       setKnownDeviceCookie(response, await getMarkerGeneration());
       return response;
     }
@@ -80,11 +83,31 @@ export async function GET(request: NextRequest) {
   const notConfigured = serverNotConfigured();
   if (notConfigured) return notConfigured;
 
-  if (verifyAuthToken(getAuthCookie(request))) {
-    return NextResponse.json({ authenticated: true, configured: true });
+  // Checked against the database, not only the signature: a turned-off
+  // account or a cookie from before a password reset answers 401 here.
+  let user: Awaited<ReturnType<typeof sessionUser>>;
+  try {
+    user = await sessionUser(request);
+  } catch (error) {
+    // The users table is unreachable. Fall back to what the proxy trusts —
+    // the signature — for the owner, so the PIN door never depends on it.
+    console.warn("[auth] session check fell back to the signature:", (error as Error)?.message);
+    if (readAuthIdentity(request)?.role === "owner") {
+      return NextResponse.json({ authenticated: true, configured: true });
+    }
+    user = null;
+  }
+  if (user) {
+    return NextResponse.json({
+      authenticated: true,
+      configured: true,
+      user: { id: user.id, role: user.role, displayName: user.displayName, email: user.email, hasPassword: user.hasPassword },
+    });
   }
 
-  return NextResponse.json({ authenticated: false, configured: true }, { status: 401 });
+  const response = NextResponse.json({ authenticated: false, configured: true }, { status: 401 });
+  clearAuthCookie(response);
+  return response;
 }
 
 export async function DELETE() {

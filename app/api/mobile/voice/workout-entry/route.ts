@@ -8,7 +8,8 @@ import {
   TRANSCRIBE_MODEL,
   TRANSCRIBE_FALLBACK_MODEL,
 } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { classifyAIError, recordAIUsage } from "@/lib/ai-usage";
+import { assertUnderSpendCap, hasAnyAIKey } from "@/lib/ai/engine";
 import { allExercises } from "@/lib/exercises";
 import { ensureUserExercisesLoaded } from "@/lib/user-exercises";
 import {
@@ -125,6 +126,11 @@ export async function POST(request: NextRequest) {
       if (!hasOpenAIKey) {
         return NextResponse.json({ error: "Transcription unavailable" }, { status: 503 });
       }
+      try {
+        await assertUnderSpendCap();
+      } catch (capError) {
+        return NextResponse.json({ error: classifyAIError(capError).userMessage }, { status: 402 });
+      }
       await ensureUserExercisesLoaded();
       const givenMime = capString(body.mime, 60);
       const mime = givenMime && givenMime.startsWith("audio/") ? givenMime : "audio/m4a";
@@ -179,7 +185,7 @@ export async function POST(request: NextRequest) {
       );
 
     // Only words that could be a workout note are worth a model call.
-    if (!rules.confident && !onlyWeightInDoubt && transcript.length >= 3 && hasOpenAIKey) {
+    if (!rules.confident && !onlyWeightInDoubt && transcript.length >= 3 && hasAnyAIKey) {
       try {
         const llm = await parseVoiceEntriesWithLLM(transcript, {
           ...parseOptions,

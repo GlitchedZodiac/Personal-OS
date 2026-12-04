@@ -11,8 +11,8 @@
 // The model is also told what he logged just before and which bells he owns,
 // so "another 8" resolves and a bell he does not have comes back unsure.
 
-import { openai, CHAT_MODEL } from "@/lib/openai";
-import { recordAIUsage } from "@/lib/ai-usage";
+import { CHAT_MODEL } from "@/lib/openai";
+import { aiChatCompletion } from "@/lib/ai/engine";
 import { allExercises, getExerciseById } from "@/lib/exercises";
 import {
   matchSpokenExercise,
@@ -315,8 +315,9 @@ export async function parseVoiceEntriesWithLLM(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 4000);
   try {
-    const completion = await openai.chat.completions.create(
+    const completion = await aiChatCompletion(
       {
+        surface: "voice-entry",
         model: CHAT_MODEL,
         reasoning_effort: "none",
         max_completion_tokens: 500,
@@ -335,12 +336,6 @@ export async function parseVoiceEntriesWithLLM(
       },
       { signal: controller.signal }
     );
-    recordAIUsage({
-      surface: "voice-entry",
-      model: CHAT_MODEL,
-      inputTokens: completion.usage?.prompt_tokens ?? 0,
-      outputTokens: completion.usage?.completion_tokens ?? 0,
-    });
     const raw = completion.choices[0]?.message?.content;
     if (!raw) throw new Error("empty model answer");
     const parsed = JSON.parse(raw) as { heardNothing?: boolean; entries?: LLMEntry[] };

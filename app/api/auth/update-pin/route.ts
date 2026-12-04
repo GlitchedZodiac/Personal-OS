@@ -4,6 +4,7 @@ import { authSecretProblems, setAuthCookie, setKnownDeviceCookie } from "@/lib/a
 import { ensurePinCredential, pinConfigured } from "@/lib/pin-auth";
 import { attemptPin, lockedResponseInit } from "@/lib/pin-attempt";
 import { getMarkerGeneration } from "@/lib/security-settings";
+import { ownerIdentity } from "@/lib/accounts";
 
 // Change the PIN. Cookie-gated by proxy.ts (this path is no longer under an
 // allowlisted prefix — SEC-009) AND the current PIN is required. The new PIN
@@ -54,7 +55,7 @@ export async function POST(request: NextRequest) {
 
     await ensurePinCredential(newPin);
     const response = NextResponse.json({ success: true });
-    setAuthCookie(response);
+    setAuthCookie(response, await ownerIdentity());
     setKnownDeviceCookie(response, await getMarkerGeneration());
     return response;
   } catch (error) {
