@@ -194,6 +194,9 @@ public final class AppModel: ObservableObject {
     @Published public private(set) var trainedTodayAt: Date?
     /// Least-recently-run routine — the Home "due · <name>" state (§04).
     @Published public private(set) var dueRoutine: SequenceDef?
+    /// Home's ring and figures (the look, direction B): this week's
+    /// workouts split strength / easy, calories burned and active time.
+    @Published public private(set) var week = WeekFigures()
     /// Offline-queue depth + the last successful sync touch (Settings row).
     @Published public private(set) var queuedCount = 0
     @Published public private(set) var lastSyncCheckAt: Date?
@@ -556,6 +559,7 @@ public final class AppModel: ObservableObject {
             }
             trainedWeekdays = weekdays
             trainedTodayAt = todayAt
+            week = WeekFigures(rows: list.entries, now: now)
             dueRoutine = sequences.min { a, b in
                 (lastRunBySequence[a.id] ?? .distantPast)
                     < (lastRunBySequence[b.id] ?? .distantPast)
@@ -1721,6 +1725,7 @@ public final class AppModel: ObservableObject {
         if let list = try? await workoutsTask {
             recentRows = list.entries
             historyCount = list.entries.count
+            week = WeekFigures(rows: list.entries, now: Date())
         }
         WidgetCenter.shared.reloadAllTimelines()
     }
@@ -2564,6 +2569,32 @@ public final class AppModel: ObservableObject {
         debugInjected.append(sequence)
         sequences.append(sequence)
     }
+
+    /// Where a look check wants the screen scrolled to, in points.
+    @Published public var debugLookScrollY: CGFloat?
+
+    /// The look check (DEBUG only): put a ported screen on the glass with the
+    /// board's own invented figures, so a simulator screenshot can be laid
+    /// beside its board. Never data, never defaults: release builds compile
+    /// this out. `PITAYA_LOOK=<screen>`; see Smoke.runIfRequested.
+    public func debugShowLook(_ screen: String) {
+        switch screen {
+        case "home", "home-more":
+            // Main.dc.html: 6 workouts (4 strength, 2 easy), 2,140 kcal, 4:12.
+            var figures = WeekFigures()
+            figures.strength = 4
+            figures.easy = 2
+            figures.kcal = 2140
+            figures.activeMinutes = 4 * 60 + 12
+            week = figures
+            readiness.debugSet(verdict: .recovered)
+            // HomeMore.dc.html: the list moved up 320 px.
+            debugLookScrollY = screen == "home-more" ? Theme.r3(320) : nil
+            phase = .home
+        default:
+            Smoke.log("PITAYA_LOOK: no look named \(screen)")
+        }
+    }
     #endif
 
     private func friendlyError(_ error: Error) -> String {
@@ -2579,4 +2610,33 @@ public final class AppModel: ObservableObject {
         return "No connection — check the network"
     }
 }
+/// This week's figures for Home's ring (Monday start, local calendar).
+/// "Strength" is lifting of any kind plus Freestyle and jump rope; every
+/// other kind (walks, hikes, runs, the treadmill) is the ring's easy tone.
+public struct WeekFigures: Equatable, Sendable {
+    public var strength = 0
+    public var easy = 0
+    public var kcal = 0
+    public var activeMinutes = 0
+
+    public var workouts: Int { strength + easy }
+
+    static let strengthTypes: Set<String> = [
+        "strength", "weights", "weight_training", "freestyle", "jump_rope", "hiit",
+    ]
+
+    public init() {}
+
+    init(rows: [MobileWorkoutRow], now: Date) {
+        var calendar = Calendar.current
+        calendar.firstWeekday = 2 // weeks start Monday
+        for row in rows where calendar.isDate(row.startedAt, equalTo: now, toGranularity: .weekOfYear) {
+            if Self.strengthTypes.contains(row.workoutType) { strength += 1 } else { easy += 1 }
+            kcal += Int((row.caloriesBurned ?? 0).rounded())
+            activeMinutes += max(0, row.durationMinutes)
+        }
+    }
+}
+
+
 #endif

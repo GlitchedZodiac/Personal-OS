@@ -278,3 +278,109 @@ public struct PitayaMark: View {
             .rotationEffect(.degrees(45))
     }
 }
+
+// MARK: - The Pitaya look, direction B ("colour first", ruled 1 Dec 2026)
+//
+// Source: docs/design/pitaya-look/canvases/watch/*.dc.html. Boards are drawn
+// at twice size for the 45 mm Series 8 (396 × 484 px → 198 × 242 pt), so
+// GEOMETRY is the board's px halved (`Theme.r3`) and TYPE goes through the
+// legibility curve (`Theme.r3TypeSize`; every board is ≥ 24 px, so in
+// practice it is also exactly halved). Values below are read from the
+// boards' own CSS, never approximated.
+
+public extension Theme {
+    enum B {
+        // `.wb{--wbg: radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, …0 60%),
+        //  radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, …0 65%), #A63D63}`
+        public static let glowTopLeft = Color(hex: 0xBC4A74)
+        public static let glowBottomRight = Color(hex: 0x6A2F86)
+        public static let base = Color(hex: 0xA63D63)
+        /// `--panel: rgba(46,12,44,0.3)` — the deep berry panel (item 2).
+        public static let panel = Color(.sRGB, red: 46 / 255, green: 12 / 255, blue: 44 / 255, opacity: 0.3)
+        /// The ring's second tone (`#FFC4B5`, pale coral).
+        public static let paleCoral = Color(hex: 0xFFC4B5)
+        /// Corner radius of every panel, tile and chip: 12 px.
+        public static let radius: CGFloat = 6
+
+        /// Space Grotesk — numbers and names (`.sg`).
+        public static func sg(_ px: CGFloat, _ weight: Font.Weight = .bold) -> Font {
+            let name: String
+            switch weight {
+            case .medium, .regular, .light, .thin, .ultraLight: name = "SpaceGrotesk-Medium"
+            case .semibold: name = "SpaceGrotesk-SemiBold"
+            default: name = "SpaceGrotesk-Bold"
+            }
+            return .custom(name, size: Theme.r3TypeSize(px))
+        }
+
+        /// Inter — labels (the boards' body font).
+        public static func inter(_ px: CGFloat, _ weight: Font.Weight = .semibold) -> Font {
+            let name: String
+            switch weight {
+            case .medium, .regular, .light, .thin, .ultraLight: name = "Inter-Medium"
+            case .bold, .heavy, .black: name = "Inter-Bold"
+            default: name = "Inter-SemiBold"
+            }
+            return .custom(name, size: Theme.r3TypeSize(px))
+        }
+
+        /// CSS `letter-spacing: <em>em` at a board font size, in points.
+        public static func tracking(_ em: CGFloat, px: CGFloat) -> CGFloat {
+            em * Theme.r3TypeSize(px)
+        }
+    }
+}
+
+/// The direction-B background: the dragonfruit-to-plum colour, edge to edge.
+/// Two elliptical radial glows over the base, drawn exactly as the board's
+/// CSS (ellipse radii as a share of the screen, colour stop at 60 % / 65 %).
+public struct PitayaBackgroundB: View {
+    public init() {}
+
+    public var body: some View {
+        Canvas { context, size in
+            let rect = CGRect(origin: .zero, size: size)
+            context.fill(Path(rect), with: .color(Theme.B.base))
+            func glow(_ color: Color, at center: CGPoint, rx: CGFloat, ry: CGFloat, stop: CGFloat) {
+                var layer = context
+                // Scale a circle of radius rx into the ellipse rx × ry.
+                layer.translateBy(x: center.x, y: center.y)
+                layer.scaleBy(x: 1, y: ry / rx)
+                let gradient = Gradient(stops: [
+                    .init(color: color, location: 0),
+                    .init(color: color.opacity(0), location: stop),
+                ])
+                let r = rx
+                layer.fill(
+                    Path(CGRect(x: -2 * r, y: -2 * r, width: 4 * r, height: 4 * r)),
+                    with: .radialGradient(gradient, center: .zero, startRadius: 0, endRadius: r)
+                )
+            }
+            glow(Theme.B.glowTopLeft, at: .zero,
+                 rx: size.width * 1.2, ry: size.height * 0.8, stop: 0.6)
+            glow(Theme.B.glowBottomRight, at: CGPoint(x: size.width, y: size.height),
+                 rx: size.width * 1.1, ry: size.height * 0.9, stop: 0.65)
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// An icon extracted verbatim from the boards (ios/scripts/extract-board-icons.mjs
+/// → Assets.xcassets/BoardIcons). `id` is the board's symbol id ("w-flame");
+/// `px` is the board's size, halved here.
+public struct BoardIcon: View {
+    let id: String
+    let px: CGFloat
+
+    public init(_ id: String, px: CGFloat) {
+        self.id = id
+        self.px = px
+    }
+
+    public var body: some View {
+        Image("board-\(id)")
+            .renderingMode(.template)
+            .resizable()
+            .frame(width: Theme.r3(px), height: Theme.r3(px))
+    }
+}

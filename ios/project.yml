@@ -137,6 +137,12 @@ targets:
           - InstrumentSans-Regular.ttf
           - InstrumentSans-Medium.ttf
           - InstrumentSans-SemiBold.ttf
+          - Fonts/SpaceGrotesk-Medium.ttf
+          - Fonts/SpaceGrotesk-SemiBold.ttf
+          - Fonts/SpaceGrotesk-Bold.ttf
+          - Fonts/Inter-Medium.ttf
+          - Fonts/Inter-SemiBold.ttf
+          - Fonts/Inter-Bold.ttf
         NSHealthShareUsageDescription: >-
           Pitaya reads heart rate, calories, and steps to show live workout
           metrics and sync your training.
@@ -200,6 +206,12 @@ targets:
           - Fonts/InstrumentSans-Regular.ttf
           - Fonts/InstrumentSans-Medium.ttf
           - Fonts/InstrumentSans-SemiBold.ttf
+          - Fonts/SpaceGrotesk-Medium.ttf
+          - Fonts/SpaceGrotesk-SemiBold.ttf
+          - Fonts/SpaceGrotesk-Bold.ttf
+          - Fonts/Inter-Medium.ttf
+          - Fonts/Inter-SemiBold.ttf
+          - Fonts/Inter-Bold.ttf
     entitlements:
       path: WatchWidgets/PitayaWidgets.entitlements
       properties:
@@ -233,6 +245,12 @@ targets:
           - Fonts/InstrumentSans-Regular.ttf
           - Fonts/InstrumentSans-Medium.ttf
           - Fonts/InstrumentSans-SemiBold.ttf
+          - Fonts/SpaceGrotesk-Medium.ttf
+          - Fonts/SpaceGrotesk-SemiBold.ttf
+          - Fonts/SpaceGrotesk-Bold.ttf
+          - Fonts/Inter-Medium.ttf
+          - Fonts/Inter-SemiBold.ttf
+          - Fonts/Inter-Bold.ttf
     entitlements:
       path: PhoneWidgets/PitayaPhoneWidgets.entitlements
       properties:
