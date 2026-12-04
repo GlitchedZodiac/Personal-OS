@@ -1140,7 +1140,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
     call (now item 87). **Ruled 4 December: as recommended.**
 70. **His call.** Before saving, today's watch already scrolls through
     every card. Drawn: "Finished" shows the headline figures and the two
-    buttons, and the cards come after Save. Recommended: as drawn.
+    buttons, and the cards come after Save. Recommended: as drawn. **Ruled 4 December: as drawn.**
 71. The recovery card says "after the last set" after a walk too.
     Recommended: "after you stopped" for anything that is not lifting. **Ruled 4 December: as recommended.**
 72. If saving a track fails, the watch goes back to the summary and says
