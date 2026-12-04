@@ -1024,7 +1024,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
     Recommended: the watch holds both while paused. **Ruled 4 December: as recommended.**
 32. **His call.** Halfway through an EMOM is a white card over the top line
     for two seconds, in place of today's big words across the face. Does
-    it feel right?
+    it feel right? **Ruled 4 December: the white card, as drawn.**
 33. The Heart page, paused: the heart, the number and the line stay
     bright, where today they dim and the line goes dotted. Recommended: as
     drawn; it is the paused rule. **Ruled 4 December: as recommended.**
