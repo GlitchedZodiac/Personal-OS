@@ -1011,6 +1011,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
 28. **His call.** Do his routines have a hold for time, or a set "to
     failure"? Today a timed hold shows no timer and "MAX" stands where the
     reps go. Neither is drawn; if he uses them they need a face.
+    **Ruled 4 December: neither.** No new faces; today's behaviour stays.
 29. Not in today's watch and not drawn, only if he wants them: a way to
     skip the 3 · 2 · 1, and adding time to a rest. **Ruled 4 December: as recommended.**
 
