@@ -993,7 +993,10 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
 23. **His call.** One weight for a round, or one for each move? Drawn: one
     weight for a round, set from the routine page. Today each move has its
     own. Recommended: by round on the watch; a weight for each move stays
-    with the routine as built in the app.
+    with the routine as built in the app. **Ruled 4 December: one per
+    round, as drawn.** His words: he always dictates what he did during or
+    after the workout, so the watch setting only needs to be simple; the
+    voice log carries the detail.
 24. Should a rest stop counting while the workout is paused? Today it runs
     on and ends by itself, and the drawing does the same. Recommended: it
     stops. **Ruled 4 December: as recommended.**
