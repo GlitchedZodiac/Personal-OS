@@ -927,19 +927,19 @@ The larger pieces:
 
 ## For Michael to rule on
 
-1. **Home.** Drawn on 1 December with all eight kinds and Settings, two in
+1. **Home.** Drawn on 1 December with all eight kinds and Settings, two in **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
    a row, scrolling. His to confirm: the order of the tiles, and the name
    "Weights". The readiness check has had a way in since 3 December: a
    "Ready" chip beside "Train". Where it sits and how it looks are his.
-2. Deeper berry panels, as drawn, or the frosted white he first saw.
-3. The "soon" tiles for Spirit and Sleep: gone, as drawn?
-4. Freestyle: the clock as the big number, as drawn, or heart rate as today.
-5. Steps on the kettlebell faces (Rounds and EMOM)? Today the watch leaves
+2. Deeper berry panels, as drawn, or the frosted white he first saw. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
+3. The "soon" tiles for Spirit and Sleep: gone, as drawn? **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
+4. Freestyle: the clock as the big number, as drawn, or heart rate as today. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
+5. Steps on the kettlebell faces (Rounds and EMOM)? Today the watch leaves **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
    them out on purpose. They are drawn on Freestyle and the summary.
 6. The look-around map: draw it? **Drawn on 3 December as a proposal**,
    for a walk. Whether it is what he meant is item 36.
 7. Jump rope and weights faces next? **Done 2 December: he picked them.**
-8. The walk shoe as the sign for steps, or a steps icon of its own.
+8. The walk shoe as the sign for steps, or a steps icon of its own. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
 9. The zone tag ("Z1" to "Z5") inside the heart piece: keep it, or drop it.
    **Ruled 2 December: "Keep it".** The zone stays in the piece on every
    workout face.
@@ -948,21 +948,21 @@ The larger pieces:
     **Ruled 2 December: "Show it".** It is on the three rope faces as
     "~452 jumps".
 11. Jump rope set-up: three tiles and one pair of − and +, as drawn, or a
-    row each as today, which scrolls.
+    row each as today, which scrolls. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
 12. Weights: is the session clock wanted on the logger, and is the metrics
-    page still needed now that heart, calories and sets are on the logger?
+    page still needed now that heart, calories and sets are on the logger? **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
 13. Treadmill and trail run faces next? **Done 2 December: "Yes, draw
     them".**
 14. Jump rope: the pad for his own count starts empty, as drawn, or
     starts from the watch's number? Recommended: empty, so the trial
-    still has his count to check the watch against.
+    still has his count to check the watch against. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
 15. Jump rope: "~" in front of the number as the mark for the watch's
-    guess. His to confirm, or another mark.
+    guess. His to confirm, or another mark. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
 16. Trail run: his pace as the big number, as drawn, or distance as on a
-    walk.
+    walk. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
 17. Treadmill: distance as the big number, as drawn, or the clock as
-    today. And the moving belt: wanted, or too much.
-18. Trail run: the white dot on the line at each kilometre. Keep it?
+    today. And the moving belt: wanted, or too much. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
+18. Trail run: the white dot on the line at each kilometre. Keep it? **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn** (where a recommendation is given, as recommended).
 19. Paused and wrist-down states next? **Done 2 December: "Yes, draw
     them".**
 20. Paused: a Resume button on the paused face itself, or on the swipe
@@ -1146,16 +1146,16 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
 72. If saving a track fails, the watch goes back to the summary and says
     nothing. Recommended: one line, "couldn't save the track". **Ruled 4 December: as recommended.**
 73. **His call.** "You have been away": the words ("5 days", "Here is one
-    to start with.", "Not now") are a first draft. His tone.
+    to start with.", "Not now") are a first draft. His tone. **Ruled 4 December: the words are decided when the reminder is built, last.**
 
 *Settings, pairing, the watch face*
 
 74. **His call.** Two rows in Settings do nothing today: Auto-pause, and
     kg or lb. Drawn as they are. Recommended: take both out until they
-    work.
+    work. **Taken 4 December on his go to build ("I already approved the surfaces"):** kg or lb comes out until it works. Auto-pause stays, because item 89 makes it work on foot.
 75. **His call.** The widget's "days" number is his food-log streak, and
     it sits beside training numbers. Recommended: make it training days,
-    or say "food" on it.
+    or say "food" on it. **Taken 4 December on his go to build ("I already approved the surfaces"):** the number becomes training days.
 76. The PIN pad has no way back to the welcome screen. Recommended: add
     one. **Ruled 4 December: as recommended.**
 77. Three of the five pairing errors are too long for one line at a
@@ -1163,7 +1163,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
     hiccup, try again"). The wording is his. **Ruled 4 December: shorter words, as recommended.** The exact wording comes to him with the build.
 78. **His call.** On "Unpair this watch?", which button is the bright one.
     Drawn: Keep bright, Unpair quiet. The same on "Discard this workout?",
-    drawn with Keep bright.
+    drawn with Keep bright. **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn**, Keep bright.
 79. "Start reps at → routine default" really means 10; it reads no
     routine. Recommended: make it read the routine, or call it "10". **Ruled 4 December: as recommended.**
 80. The bell rack's bars are about 10 points wide to tap. Kept as today.
@@ -1174,7 +1174,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
 82. **His call.** The welcome line on an unpaired watch. Today: "Your
     training, on your wrist." The brand kit's line is "Serving God's
     Kingdom With Mind, Body & Spirit". And on readiness, "A verdict, never
-    a coach", which explains the screen (recommended: keep).
+    a coach", which explains the screen (recommended: keep). **Taken 4 December on his go to build ("I already approved the surfaces"): as drawn**, today's line ("Your training, on your wrist.") and "A verdict, never a coach".
 83. The PIN shows in clear as he types. Kept as today; say if it should
     hide. **Ruled 4 December: as recommended.**
 
@@ -1191,12 +1191,12 @@ and 89)*
 
 85. **His call.** Which button is the bright one on "Still training?".
     Drawn: Pause. Today: Keep going. Recommended: Pause. It loses nothing,
-    and Resume is one tap away.
+    and Resume is one tap away. **Taken 4 December on his go to build ("I already approved the surfaces"): as recommended.**
 86. **His call.** Should Pause, taken from this card, also take out the
     minutes he had already stood still, so the walk's time and pace stop
     at the moment he stopped? Recommended: yes. Untested: whether Apple
     Health accepts a pause that starts in the past. If it does not,
-    Pitaya's own record can still leave the minutes out.
+    Pitaya's own record can still leave the minutes out. **Taken 4 December on his go to build ("I already approved the surfaces"): as recommended.**
 87. On foot (walk, hike, trail run, treadmill), what counts as stopped.
     Today: no taps and a heart rate under 95 for the quiet time, so a slow
     walk is asked while he is still walking, and standing with a high
@@ -1205,12 +1205,12 @@ and 89)*
     item 69. **Ruled 4 December: as recommended.**
 88. **His call.** "Walking again?" on a paused walk, a proposal: wanted?
     Recommended: yes, on foot only, with a tap on the wrist, asked once
-    for each pause. The watch never resumes by itself.
+    for each pause. The watch never resumes by itself. **Taken 4 December on his go to build ("I already approved the surfaces"): as recommended.**
 89. **His call.** If he does not answer "Still training?": today the card
     stays up and the workout runs on. Recommended: on foot, the watch
     pauses by itself after two more minutes, from the moment he stopped,
     which is what the Auto-pause switch in Settings promises and does not
-    do (item 74). Every other kind stays as today.
+    do (item 74). Every other kind stays as today. **Taken 4 December on his go to build ("I already approved the surfaces"): as recommended.**
 90. A paused workout should not be asked "Still training?"; today its
     quiet time runs on through a pause. Recommended: quiet while paused,
     and after a long pause (30 minutes) one card, "Still paused", with
