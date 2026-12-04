@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, settings, your bells</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.bk{flex:1;min-width:0;height:96px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;cursor:pointer}
+.bk i{display:block;width:12px;border-radius:4px;outline-offset:2px}
+.bk u{display:block;width:6px;height:6px;border-radius:3px}
+.tn{position:absolute;top:0;width:50%;height:68px;border:0;background:none;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<div style="height: 40px; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between">
+<a href="Settings.dc.html" onClick="{{ toBack }}" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Settings</a>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<h1 class="sg" style="margin: 4px 0 0; padding: 0 12px; font-size: 29px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">Bells</h1>
+
+<div onWheel="{{ dial }}" style="position: relative; margin-top: 2px; height: 68px; flex: none; display: flex; align-items: center; justify-content: center; gap: 16px; font-variant-numeric: tabular-nums">
+<span class="sg" style="width: 60px; text-align: right; font-size: 28px; line-height: 32px; font-weight: 500">{{ prev }}</span>
+<span role="img" aria-label="{{ dialLabel }}" style="min-width: 116px; height: 68px; box-sizing: border-box; border-top: 2px solid rgba(255,255,255,0.4); border-bottom: 2px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center"><span class="sg" style="font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -0.03em">{{ now }}</span></span>
+<span class="sg" style="width: 60px; text-align: left; font-size: 28px; line-height: 32px; font-weight: 500">{{ next }}</span>
+<button type="button" class="tn" aria-label="The lighter bell. On the watch, turn the crown" onClick="{{ less }}" style="left: 0"></button>
+<button type="button" class="tn" aria-label="The heavier bell. On the watch, turn the crown" onClick="{{ more }}" style="left: 50%"></button>
+</div>
+<div style="text-align: center; font-size: 24px; line-height: 28px; font-weight: 600">kg · crown</div>
+
+<div role="group" aria-label="Your bells, 4 to 64 kilograms. Tap one to mark it yours" style="margin-top: 6px; height: 96px; flex: none; padding: 0 6px; display: flex; align-items: flex-end">
+<button type="button" class="bk" aria-label="4 kilograms" aria-pressed="{{ a0 }}" onClick="{{ t0 }}"><i style="height: 40px; background: {{ b0 }}; outline: {{ u0 }}"></i><u style="background: {{ m0 }}"></u></button>
+<button type="button" class="bk" aria-label="8 kilograms" aria-pressed="{{ a1 }}" onClick="{{ t1 }}"><i style="height: 43px; background: {{ b1 }}; outline: {{ u1 }}"></i><u style="background: {{ m1 }}"></u></button>
+<button type="button" class="bk" aria-label="12 kilograms" aria-pressed="{{ a2 }}" onClick="{{ t2 }}"><i style="height: 46px; background: {{ b2 }}; outline: {{ u2 }}"></i><u style="background: {{ m2 }}"></u></button>
+<button type="button" class="bk" aria-label="16 kilograms" aria-pressed="{{ a3 }}" onClick="{{ t3 }}"><i style="height: 49px; background: {{ b3 }}; outline: {{ u3 }}"></i><u style="background: {{ m3 }}"></u></button>
+<button type="button" class="bk" aria-label="20 kilograms" aria-pressed="{{ a4 }}" onClick="{{ t4 }}"><i style="height: 52px; background: {{ b4 }}; outline: {{ u4 }}"></i><u style="background: {{ m4 }}"></u></button>
+<button type="button" class="bk" aria-label="24 kilograms" aria-pressed="{{ a5 }}" onClick="{{ t5 }}"><i style="height: 55px; background: {{ b5 }}; outline: {{ u5 }}"></i><u style="background: {{ m5 }}"></u></button>
+<button type="button" class="bk" aria-label="28 kilograms" aria-pressed="{{ a6 }}" onClick="{{ t6 }}"><i style="height: 58px; background: {{ b6 }}; outline: {{ u6 }}"></i><u style="background: {{ m6 }}"></u></button>
+<button type="button" class="bk" aria-label="32 kilograms" aria-pressed="{{ a7 }}" onClick="{{ t7 }}"><i style="height: 61px; background: {{ b7 }}; outline: {{ u7 }}"></i><u style="background: {{ m7 }}"></u></button>
+<button type="button" class="bk" aria-label="36 kilograms" aria-pressed="{{ a8 }}" onClick="{{ t8 }}"><i style="height: 64px; background: {{ b8 }}; outline: {{ u8 }}"></i><u style="background: {{ m8 }}"></u></button>
+<button type="button" class="bk" aria-label="40 kilograms" aria-pressed="{{ a9 }}" onClick="{{ t9 }}"><i style="height: 67px; background: {{ b9 }}; outline: {{ u9 }}"></i><u style="background: {{ m9 }}"></u></button>
+<button type="button" class="bk" aria-label="44 kilograms" aria-pressed="{{ a10 }}" onClick="{{ t10 }}"><i style="height: 70px; background: {{ b10 }}; outline: {{ u10 }}"></i><u style="background: {{ m10 }}"></u></button>
+<button type="button" class="bk" aria-label="48 kilograms" aria-pressed="{{ a11 }}" onClick="{{ t11 }}"><i style="height: 73px; background: {{ b11 }}; outline: {{ u11 }}"></i><u style="background: {{ m11 }}"></u></button>
+<button type="button" class="bk" aria-label="52 kilograms" aria-pressed="{{ a12 }}" onClick="{{ t12 }}"><i style="height: 76px; background: {{ b12 }}; outline: {{ u12 }}"></i><u style="background: {{ m12 }}"></u></button>
+<button type="button" class="bk" aria-label="56 kilograms" aria-pressed="{{ a13 }}" onClick="{{ t13 }}"><i style="height: 79px; background: {{ b13 }}; outline: {{ u13 }}"></i><u style="background: {{ m13 }}"></u></button>
+<button type="button" class="bk" aria-label="60 kilograms" aria-pressed="{{ a14 }}" onClick="{{ t14 }}"><i style="height: 82px; background: {{ b14 }}; outline: {{ u14 }}"></i><u style="background: {{ m14 }}"></u></button>
+<button type="button" class="bk" aria-label="64 kilograms" aria-pressed="{{ a15 }}" onClick="{{ t15 }}"><i style="height: 85px; background: {{ b15 }}; outline: {{ u15 }}"></i><u style="background: {{ m15 }}"></u></button>
+</div>
+
+<div aria-live="polite" style="margin-top: 4px; text-align: center; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">{{ status }}</div>
+
+<a href="Settings.dc.html" onClick="{{ toDone }}" class="sg" style="margin: 8px 14px 0; flex: none; height: 76px; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(46,12,44,0.35)">Done</a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'BellRack.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.setState({ cur: 5, seen: h.t });
+}
+renderVals() {
+const s = this.state || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const variant = false;
+let prefs = {};
+if (!variant) { try { prefs = JSON.parse(sessionStorage.getItem('pitaya.prefs') || '{}') || {}; } catch (e) {} }
+const keep = (o) => { if (variant) return; try { sessionStorage.setItem('pitaya.prefs', JSON.stringify(Object.assign({}, prefs, o))); } catch (e) {} };
+const all = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64];
+const owned = prefs.bells || [8, 12, 16, 20, 24, 28, 32];
+const cur = s.cur === undefined ? 5 : s.cur;
+const has = (i) => owned.indexOf(all[i]) >= 0;
+const flip = (i) => () => {
+const next = has(i) ? owned.filter((k) => k !== all[i]) : owned.concat([all[i]]).sort((a, b) => a - b);
+keep({ bells: next });
+this.setState({ n: (s.n || 0) + 1 });
+};
+const ink = (i) => (has(i) ? '#FFFFFF' : 'rgba(255,255,255,0.3)');
+const ring = (i) => (i === cur ? '2px solid #FFFFFF' : 'none');
+const dot = (i) => (i === cur ? '#FFFFFF' : 'transparent');
+const say = (i) => (has(i) ? 'true' : 'false');
+const turn = (d) => { const n = Math.max(0, Math.min(15, cur + d)); if (n !== cur) this.setState({ cur: n }); };
+const home = pass('Settings.dc.html', { keep: true });
+return {
+prev: cur > 0 ? all[cur - 1] : '',
+now: all[cur],
+next: cur < 15 ? all[cur + 1] : '',
+dialLabel: all[cur] + ' kilograms, ' + (has(cur) ? 'owned' : 'not owned') + '. Turn the crown to move along the rack',
+status: (has(cur) ? 'owned ✓' : 'not owned') + ' · tap to toggle',
+less: () => turn(-1),
+more: () => turn(1),
+dial: (e) => {
+this.acc = (this.acc || 0) + e.deltaY;
+if (Math.abs(this.acc) >= 40) { turn(this.acc > 0 ? 1 : -1); this.acc = 0; }
+},
+toBack: home,
+toDone: home,
+a0: say(0), t0: flip(0), b0: ink(0), u0: ring(0), m0: dot(0),
+a1: say(1), t1: flip(1), b1: ink(1), u1: ring(1), m1: dot(1),
+a2: say(2), t2: flip(2), b2: ink(2), u2: ring(2), m2: dot(2),
+a3: say(3), t3: flip(3), b3: ink(3), u3: ring(3), m3: dot(3),
+a4: say(4), t4: flip(4), b4: ink(4), u4: ring(4), m4: dot(4),
+a5: say(5), t5: flip(5), b5: ink(5), u5: ring(5), m5: dot(5),
+a6: say(6), t6: flip(6), b6: ink(6), u6: ring(6), m6: dot(6),
+a7: say(7), t7: flip(7), b7: ink(7), u7: ring(7), m7: dot(7),
+a8: say(8), t8: flip(8), b8: ink(8), u8: ring(8), m8: dot(8),
+a9: say(9), t9: flip(9), b9: ink(9), u9: ring(9), m9: dot(9),
+a10: say(10), t10: flip(10), b10: ink(10), u10: ring(10), m10: dot(10),
+a11: say(11), t11: flip(11), b11: ink(11), u11: ring(11), m11: dot(11),
+a12: say(12), t12: flip(12), b12: ink(12), u12: ring(12), m12: dot(12),
+a13: say(13), t13: flip(13), b13: ink(13), u13: ring(13), m13: dot(13),
+a14: say(14), t14: flip(14), b14: ink(14), u14: ring(14), m14: dot(14),
+a15: say(15), t15: flip(15), b15: ink(15), u15: ring(15), m15: dot(15)
+};
+}
+}
+</script>
+</body>
+</html>

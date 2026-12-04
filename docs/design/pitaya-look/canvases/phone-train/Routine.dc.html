@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A routine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8C2F51}a:hover{color:#A63D63}
+.pt-day{--bg:#F2F1F2;--bgglow:#FBEFEC;--card:#FFFFFF;--rule:#E4E2E6;--ink:#232227;--ink2:#66646C;--ink3:#96949B;--pri:#A63D63;--prideep:#8C2F51;--tint:#F6E3EB;--plum:#7A3E8E;--plumtint:#EFE4F3;--ok:#3E7A54;--glow:rgba(166,61,99,0.6);--bar:rgba(255,255,255,0.96);--sh:0 10px 26px rgba(35,34,39,0.13);--shhero:0 16px 36px rgba(140,47,81,0.42)}
+.pr{transition:transform 90ms ease-out}.pr:active{transform:scale(0.96)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.tab{width:52px;height:52px;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+.card{background:var(--card);border-radius:6px;box-shadow:var(--sh)}
+.ico{flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.unit{font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:0;color:var(--ink2)}
+.st{display:flex;align-items:center;gap:10px;height:36px}
+.st-ico{width:36px;height:36px;flex:none;border-radius:6px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.st-val{display:flex;align-items:baseline;gap:5px}
+.st-num{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:24px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.st-unit{font-size:12px;line-height:16px;font-weight:600;opacity:0.82}
+.h2{margin:0;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:16px;line-height:22px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,38px);column-gap:4px;align-items:center;height:46px;padding:0 12px;border-top:1px solid var(--rule)}
+.mv-n{font-size:14px;line-height:18px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-r{font-size:12px;line-height:16px;font-weight:500;color:var(--ink2)}
+.lp{height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:13px;line-height:16px;font-weight:700;font-variant-numeric:tabular-nums;transition:background 150ms ease-out}
+.l1{background:#F6E3EB;color:#8C2F51}.l2{background:#E3B3C7;color:#5E1F38}.l3{background:#A63D63;color:#FFFFFF}
+.rz{height:28px;padding:0 10px;border-radius:4px;background:rgba(255,255,255,0.18);display:flex;align-items:center;font-size:13px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@keyframes rdraw{from{stroke-dashoffset:460}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="pt-day" style="position: relative; width: 390px; height: 1200px; box-sizing: border-box; overflow: hidden; background: radial-gradient(130% 34% at 50% 0%, var(--bgglow) 0%, var(--bg) 70%); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<linearGradient id="rfp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A63D63" stop-opacity="0.34"></stop><stop offset="1" stop-color="#A63D63" stop-opacity="0"></stop></linearGradient>
+<symbol id="q-kb" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.83 9.76 5.06 7.5C3.98 4.36 5.87 1.54 9.37 1.54h5.26c3.5 0 5.39 2.82 4.31 5.96l-.77 2.26c1.63 1.63 2.69 3.67 2.69 6.04 0 3.04-1.73 5.53-4.3 6.56H7.44c-2.57-1.03-4.3-3.52-4.3-6.56 0-2.37 1.07-4.4 2.69-6.04Zm2.06-3.1.54 1.65c1.1-.48 2.28-.69 3.57-.69s2.48.21 3.57.69l.54-1.65c.37-1.16-.16-2.17-1.62-2.17H9.51c-1.46 0-1.99 1.01-1.62 2.17Zm7.22 12.51c1.88-.4 3.12-2.01 3.17-3.9.02-.69-.75-.83-.99-.27-.61 1.43-1.34 2.28-2.65 3.1-.62.4-.30 1.24.47 1.07Z"></path></g></symbol>
+<symbol id="q-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+<symbol id="q-chat" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-chat-routine-chat" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round" d="M6.94 8.65h10.12m-10.12 4.24h6.19"></path></g></mask></defs><g mask="url(#pitaya-chat-routine-chat)"><path d="M5.02 3.27h13.96c1.9 0 3.22 1.27 3.22 3.12v9.36c0 1.87-1.32 3.14-3.22 3.14H11L6.5 22c-.53.37-1.13 0-1.1-.6l.16-2.51h-.54c-1.89 0-3.22-1.27-3.22-3.14V6.39c0-1.85 1.33-3.12 3.22-3.12Z"></path></g></g></symbol>
+<symbol id="q-watch" viewBox="0 0 24 24"><g fill="currentColor"><path d="M8.1 1.47h7.8l.88 3.63H7.19Zm-.91 17.43h9.59l-.88 3.63H8.1Z"></path><defs><mask id="pitaya-watch-routine-watch" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" d="M11.82 8.76v3.27l2.57 1.39"></path></g></mask></defs><g mask="url(#pitaya-watch-routine-watch)"><rect x="4.02" y="5.98" width="15.39" height="12.04" rx="3.43"></rect></g><rect x="19.34" y="9.17" width="1.63" height="3.31" rx="0.6"></rect></g></symbol>
+<symbol id="q-again" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+<symbol id="q-up" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.17 16.8c-.51-.52-.51-1.24 0-1.76l6.12-6.11c.58-.56 1.31-.56 1.88.01l3.01 3.02 4.8-4.8h-3.33a1.22 1.22 0 0 1 0-2.44h6.41c.69 0 1.19.48 1.19 1.16v6.53a1.22 1.22 0 0 1-2.44 0V9.05l-5.7 5.71c-.56.56-1.31.56-1.87 0L9.23 11.8l-5.29 5.27c-.5.5-1.26.44-1.77-.27Z"></path></g></symbol>
+<symbol id="q-box" viewBox="0 0 24 24"><path d="M3 5.500A1.500 1.500 0 0 1 4.500 4h15A1.500 1.500 0 0 1 21 5.500V8H3Z" fill="currentColor"></path><path fill-rule="evenodd" d="M4.500 9.500h15V18a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2Zm5 2.500a1 1 0 0 0 0 2h5a1 1 0 0 0 0-2Z" fill="currentColor"></path></symbol>
+</defs></svg>
+
+<div style="padding: 48px 16px 0; display: flex; flex-direction: column">
+
+<a href="Routines.dc.html" style="align-self: flex-start; height: 28px; display: flex; align-items: center; gap: 2px; margin-left: -4px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--prideep); text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Routines</a>
+
+<div style="margin-top: 6px; display: flex; align-items: center; gap: 12px; height: 52px">
+<span class="ico" style="width: 52px; height: 52px; background: var(--tint); color: var(--pri)"><svg width="32" height="32" aria-hidden="true"><use href="#q-kb"></use></svg></span>
+<span style="min-width: 0; display: flex; flex-direction: column"><h1 class="sg" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap">Three rounds, heavier</h1><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink2)"><svg width="14" height="14" aria-hidden="true" style="color: var(--ink3)"><use href="#q-chat"></use></svg>Told to Claude<svg width="14" height="14" aria-hidden="true" style="margin-left: 6px; color: var(--ok)"><use href="#q-watch"></use></svg>On your watch</span></span>
+</div>
+
+<section style="margin-top: 12px; color: #FFFFFF; border-radius: 6px; box-shadow: var(--shhero); padding: 16px; display: flex; flex-direction: column; gap: 14px; background: radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%), radial-gradient(95% 85% at 100% 100%, rgba(122,62,142,0.8) 0%, rgba(122,62,142,0) 62%), #A63D63">
+
+<div style="display: flex; align-items: center; gap: 16px; height: 112px">
+<div style="position: relative; width: 112px; height: 112px; flex: none">
+<svg width="112" height="112" viewBox="0 0 112 112" fill="none" role="img" aria-label="32 minutes in three equal rounds" style="transform: rotate(-90deg); overflow: visible"><circle cx="56" cy="56" r="48" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="10"></circle><circle cx="56" cy="56" r="48" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="10" stroke-linecap="round" stroke-dasharray="84.5 301.6" stroke-dashoffset="-8"></circle><circle cx="56" cy="56" r="48" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="10" stroke-linecap="round" stroke-dasharray="84.5 301.6" stroke-dashoffset="-108.5"></circle><circle cx="56" cy="56" r="48" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="84.5 301.6" stroke-dashoffset="-209.1" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.8))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 112px; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span class="sg" style="font-size: 46px; line-height: 44px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">32</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; opacity: 0.88">minutes</span>
+</div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div class="st"><span class="st-ico"><svg width="20" height="20" role="img" aria-label="Times done"><use href="#q-again"></use></svg></span><span class="st-val"><b class="st-num">6</b><span class="st-unit">times · last Thu</span></span></div>
+<div class="st"><span class="st-ico"><svg width="20" height="20" role="img" aria-label="Calories burned each time"><use href="#q-flame"></use></svg></span><span class="st-val"><b class="st-num">385</b><span class="st-unit">kcal each time</span></span></div>
+</div>
+</div>
+
+<div style="border-radius: 6px; background: rgba(255,255,255,0.14); padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; height: 24px"><span style="height: 24px; padding: 0 8px; border-radius: 4px; background: #FFFFFF; color: #3E7A54; display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 18px; font-weight: 700"><svg width="14" height="14" aria-hidden="true"><use href="#q-up"></use></svg>{{ raiseChip }}</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; opacity: 0.88">{{ raiseWhy }}</span></div>
+<div style="display: flex; gap: 8px"><span class="rz">Swing 24 → 28 kg</span><span class="rz">Row 24 → 28 kg</span></div>
+<button type="button" class="pr sg" onClick="{{ apply }}" style="height: 48px; border: 0; border-radius: 6px; background: #FFFFFF; color: #8C2F51; font-size: 17px; line-height: 22px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(35,34,39,0.18); opacity: {{ applyO }}; pointer-events: {{ applyPE }}; transition: opacity 150ms ease-out">{{ applyLabel }}</button>
+</div>
+
+</section>
+
+<div style="margin-top: 16px; height: 22px; display: flex; align-items: center; justify-content: space-between">
+<h2 class="h2">The parts</h2>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink2)">in order</span>
+</div>
+
+<div class="card" style="margin-top: 8px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 12px">
+<span class="ico" style="width: 36px; height: 36px; background: var(--tint); color: var(--pri)"><svg width="22" height="22" aria-hidden="true"><use href="#q-again"></use></svg></span>
+<span style="min-width: 0; display: flex; flex-direction: column"><span class="sg" style="font-size: 15px; line-height: 20px; font-weight: 700; color: var(--ink)">3 rounds, heavier each time</span><span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink2)">5 moves · rest 60 s between rounds</span></span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0,1fr) repeat(3,38px); column-gap: 4px; align-items: center; height: 28px; padding: 0 12px; border-top: 1px solid var(--rule); font-size: 11px; line-height: 14px; font-weight: 600; color: var(--ink2); text-align: center"><span style="text-align: left">kg, round by round</span><span>1</span><span>2</span><span>3</span></div>
+<div class="mv"><span style="min-width: 0; display: flex; flex-direction: column"><span class="mv-n">Swing</span><span class="mv-r">15 reps</span></span><span class="lp l1">16</span><span class="lp l2">20</span><span class="lp l3">{{ top }}</span></div>
+<div class="mv"><span style="min-width: 0; display: flex; flex-direction: column"><span class="mv-n">Goblet squat</span><span class="mv-r">10 reps</span></span><span class="lp l1">16</span><span class="lp l2">20</span><span class="lp l3">24</span></div>
+<div class="mv"><span style="min-width: 0; display: flex; flex-direction: column"><span class="mv-n">Clean and press</span><span class="mv-r">6 each side</span></span><span class="lp l1">16</span><span class="lp l2">20</span><span class="lp l2">20</span></div>
+<div class="mv"><span style="min-width: 0; display: flex; flex-direction: column"><span class="mv-n">Row</span><span class="mv-r">8 each side</span></span><span class="lp l1">16</span><span class="lp l2">20</span><span class="lp l3">{{ top }}</span></div>
+<div class="mv"><span style="min-width: 0; display: flex; flex-direction: column"><span class="mv-n">Halo</span><span class="mv-r">8 each way</span></span><span class="lp l1">12</span><span class="lp l2">16</span><span class="lp l2">16</span></div>
+</div>
+
+<div style="margin-top: 16px; height: 22px; display: flex; align-items: center; justify-content: space-between">
+<h2 class="h2">Each time you did it</h2>
+<span style="display: flex; align-items: baseline; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink2)"><span class="sg" style="font-size: 18px; line-height: 22px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums">{{ big }}</span>kg lifted</span>
+</div>
+
+<div class="card" style="margin-top: 8px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; width: 326px; height: 96px">
+<svg width="326" height="96" viewBox="0 0 326 96" fill="none" role="img" aria-label="Weight lifted on each of six runs, rising from 2,050 to 2,380 kilograms" style="position: absolute; left: 0; top: 0; overflow: visible"><path d="M10,77 C40.6,77 40.6,64.4 71.2,64.4 C101.8,64.4 101.8,58.8 132.4,58.8 C163,58.8 163,47.6 193.6,47.6 C224.2,47.6 224.2,39.2 254.8,39.2 C285.4,39.2 285.4,30.8 316,30.8 L316,96 L10,96 Z" fill="url(#rfp)"></path><path d="M10,77 C40.6,77 40.6,64.4 71.2,64.4 C101.8,64.4 101.8,58.8 132.4,58.8 C163,58.8 163,47.6 193.6,47.6 C224.2,47.6 224.2,39.2 254.8,39.2 C285.4,39.2 285.4,30.8 316,30.8" stroke="#A63D63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 460; animation: rdraw 900ms cubic-bezier(.4,0,.2,1) both; filter: drop-shadow(0 0 7px rgba(166,61,99,0.6))"></path></svg>
+<div aria-hidden="true" style="position: absolute; left: {{ guide }}; top: {{ guideT }}; width: 1px; height: {{ guideH }}; background: rgba(166,61,99,0.35); transition: left 150ms cubic-bezier(.3,.9,.3,1), top 150ms cubic-bezier(.3,.9,.3,1), height 150ms cubic-bezier(.3,.9,.3,1)"></div>
+<div aria-hidden="true" style="position: absolute; left: {{ dotL }}; top: {{ dotT }}; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 3px solid #A63D63; box-shadow: 0 0 10px rgba(166,61,99,0.7); transition: left 150ms cubic-bezier(.3,.9,.3,1), top 150ms cubic-bezier(.3,.9,.3,1)"></div>
+<div aria-hidden="true" style="position: absolute; left: {{ tagL }}; top: {{ tagT }}; transform: translateX(-50%); height: 18px; padding: 0 8px; border-radius: 4px; background: #A63D63; color: #FFFFFF; font-size: 12px; line-height: 18px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; transition: left 150ms cubic-bezier(.3,.9,.3,1), top 150ms cubic-bezier(.3,.9,.3,1)">{{ tag }}</div>
+<input type="range" min="0" max="5" step="1" value="{{ run }}" onChange="{{ set }}" aria-label="Which run" style="position: absolute; left: 2px; top: 0; width: 322px; height: 96px; margin: 0; opacity: 0; cursor: ew-resize; touch-action: none">
+</div>
+<div aria-hidden="true" style="position: relative; height: 14px; font-size: 11px; line-height: 14px; color: var(--ink2); font-variant-numeric: tabular-nums; text-align: center"><span style="position: absolute; left: -10px; width: 40px">8 Oct</span><span style="position: absolute; left: 51.2px; width: 40px">15 Oct</span><span style="position: absolute; left: 112.4px; width: 40px">22 Oct</span><span style="position: absolute; left: 173.6px; width: 40px">29 Oct</span><span style="position: absolute; left: 234.8px; width: 40px">5 Nov</span><span style="position: absolute; left: 290px; width: 40px; font-weight: 700; color: var(--ink)">12 Nov</span></div>
+</div>
+
+<a href="#claude" class="card pr sg" style="margin-top: 16px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--prideep); text-decoration: none"><svg width="18" height="18" aria-hidden="true"><use href="#q-chat"></use></svg>Change it with Claude</a>
+
+<a href="#archive" class="pr" style="margin-top: 4px; align-self: center; height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink2); text-decoration: none"><svg width="16" height="16" aria-hidden="true"><use href="#q-box"></use></svg>Archive this routine</a>
+
+</div>
+
+<nav aria-label="Tabs" style="margin-top: auto; height: 72px; box-sizing: border-box; padding: 0 12px 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center; background: var(--bar); box-shadow: 0 -6px 20px rgba(35,34,39,0.08)">
+<a href="#spirit" aria-label="Spirit" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><defs><mask id="pitaya-book-routine-nav-spirit" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round" d="M12.02 5.68v7.07m-2.62-4.49h5.24"></path></g></mask></defs><g mask="url(#pitaya-book-routine-nav-spirit)"><path d="M6.53 2.32h12.71c.68 0 1.19.49 1.19 1.17v12.83H7.16c-1.15 0-1.84.64-1.84 1.63 0 .97.69 1.6 1.84 1.6h13.27v2.15H6.85c-2.27 0-3.67-1.37-3.67-3.62V5.86c0-2.2 1.26-3.54 3.35-3.54Z"></path></g></g></svg></a>
+<a href="#food" aria-label="Food" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path d="M2.45 10.28h19.1c.47 0 .77.29.72.76-.44 4.5-3.27 7.72-7.55 8.54l-.22 1.12c-.08.41-.37.63-.8.63h-3.4c-.44 0-.73-.22-.81-.63l-.2-1.12c-4.3-.83-7.11-4.04-7.56-8.54-.05-.47.26-.76.72-.76Z"></path><path fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" d="M7.59 7.47c-1.01-1.95 1.66-2.62.74-4.65m4.27 4.65c-1.03-1.95 1.65-2.62.74-4.65"></path></g></svg></a>
+<button type="button" aria-label="Talk to Pitaya" class="pr" style="width: 64px; height: 64px; margin-top: -26px; flex: none; border-radius: 50%; border: 4px solid var(--bg); background: var(--pri); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 8px 20px var(--glow)"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="color: #FFFFFF"><g fill="currentColor"><defs><mask id="pitaya-mic-routine-nav-mic" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" d="M13.3 6.4h2.8m-2.8 2.75h2.8"></path></g></mask></defs><g mask="url(#pitaya-mic-routine-nav-mic)"><rect x="8.2" y="1.92" width="7.6" height="13.07" rx="3.8"></rect></g><path fill="none" stroke="currentColor" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round" d="M5.46 10.96a6.54 6.54 0 0 0 13.08 0M12 17.5v3.3m-3.0.37h6"></path></g></svg></button>
+<a href="#today" aria-label="Today" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="12" r="8.62" fill="none" stroke="currentColor" stroke-width="3.13"></circle><circle cx="12" cy="12" r="3.19"></circle></g></svg></a>
+<a href="#settings" aria-label="Settings" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><g transform="rotate(0 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(45 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(90 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(135 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(180 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(225 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(270 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(315 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><circle cx="12" cy="12" r="5.49" fill="none" stroke="currentColor" stroke-width="4.32"></circle></g></svg></a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const xs = [10, 71.2, 132.4, 193.6, 254.8, 316];
+const ys = [77, 64.4, 58.8, 47.6, 39.2, 30.8];
+const kg = ['2,050', '2,140', '2,180', '2,260', '2,320', '2,380'];
+const days = ['8 Oct', '15 Oct', '22 Oct', '29 Oct', '5 Nov', '12 Nov'];
+const r = clamp(s.run == null ? 5 : s.run, 0, 5);
+const raised = !!s.raised;
+return {
+run: r,
+big: kg[r],
+guide: (xs[r] - 0.5) + 'px',
+guideT: ys[r] + 'px',
+guideH: (96 - ys[r]) + 'px',
+dotL: (xs[r] - 7) + 'px',
+dotT: (ys[r] - 7) + 'px',
+tagL: clamp(xs[r], 46, 280) + 'px',
+tagT: Math.max(-4, ys[r] - 32) + 'px',
+tag: days[r] + ' · ' + kg[r] + ' kg',
+set: (e) => this.setState({ run: Number(e.target.value) }),
+raiseChip: raised ? 'Raised' : 'Raise ready',
+raiseWhy: raised ? 'holds for 3 clean runs' : 'after 3 clean runs',
+applyLabel: raised ? 'Applied' : 'Apply the raise',
+applyO: raised ? 0.6 : 1,
+applyPE: raised ? 'none' : 'auto',
+apply: () => this.setState({ raised: true }),
+top: raised ? '28' : '24'
+};
+}
+}
+</script>
+</body>
+</html>

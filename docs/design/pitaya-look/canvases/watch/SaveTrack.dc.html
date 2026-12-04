@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, save this track?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.tr{min-height:80px;box-sizing:border-box;padding:12px 14px;border:0;border-radius:12px;background:var(--panel);color:#FFFFFF;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;font-family:'Inter',system-ui,sans-serif}
+.tl{flex:1;min-width:0;display:flex;flex-direction:column}
+.tl b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:26px;line-height:28px;font-weight:700;letter-spacing:-0.01em}
+.tl span{font-size:24px;line-height:28px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tm{flex:none;display:flex;flex-direction:column;align-items:flex-end}
+.tm b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:28px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.tm span{font-size:24px;line-height:28px;font-weight:600}
+@keyframes pop{0%{transform:scale(0.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{transform-origin:center;animation:pop 0.35s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="st-trail" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12 1.41c-4.65 0-8.08 3.33-8.08 7.71 0 3.6 3.13 7.79 7.47 12.97.32.39.91.39 1.23 0 4.33-5.18 7.46-9.37 7.46-12.97 0-4.38-3.43-7.71-8.08-7.71ZM12 5.86a3.19 3.19 0 1 1 0 6.38 3.19 3.19 0 1 1 0-6.38Z"></path></g></symbol>
+<symbol id="st-mic" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-mic-trk" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" d="M13.3 6.4h2.8m-2.8 2.75h2.8"></path></g></mask></defs><g mask="url(#pitaya-mic-trk)"><rect x="8.2" y="1.92" width="7.6" height="13.07" rx="3.8"></rect></g><path fill="none" stroke="currentColor" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round" d="M5.46 10.96a6.54 6.54 0 0 0 13.08 0M12 17.5v3.3m-3.0.37h6"></path></g></symbol>
+<symbol id="st-done" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-done-trk" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round" d="m7.04 12.34 3.3 3.37 6.81-7.18"></path></g></mask></defs><g mask="url(#pitaya-done-trk)"><circle cx="12" cy="12" r="9.95"></circle></g></g></symbol>
+</defs></svg>
+
+<div style="display: {{ askBox }}; flex-direction: column; opacity: {{ askDim }}; transition: opacity 200ms ease">
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums"><svg width="24" height="24" aria-hidden="true"><use href="#st-trail"></use></svg>6.4 km</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<h1 class="sg" style="margin: 4px 0 0; padding: 0 12px; font-size: 30px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">Save this track?</h1>
+<div style="height: 28px; padding: 0 12px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">{{ sub }}</div>
+
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px">
+<button type="button" class="tr" onClick="{{ pick1 }}" style="display: {{ sugRow }}; background: #FFFFFF; color: #8C2F51; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><span class="tl"><b>Ridge loop</b><span>3rd time · 6.4 km</span></span><span class="tm"><b>94%</b><span>match</span></span></button>
+<button type="button" class="tr" onClick="{{ pick2 }}" style="display: {{ sugRow }}"><span class="tl"><b>Creek and back</b><span>2nd time · 6.1 km</span></span><span class="tm"><b>71%</b><span>match</span></span></button>
+<button type="button" class="tr" onClick="{{ pickNew }}" style="background: {{ newBg }}; color: {{ newInk }}; box-shadow: {{ newShadow }}"><svg width="34" height="34" aria-hidden="true" style="flex: none"><use href="#st-mic"></use></svg><span class="tl"><b>New trail…</b><span>dictate a name</span></span></button>
+</div>
+
+<a href="Summary.dc.html" onClick="{{ toSummary }}" style="align-self: center; height: 76px; padding: 0 28px; display: flex; align-items: center; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px">Skip</a>
+
+</div>
+
+<div aria-live="polite" style="display: {{ savedBox }}; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 26px">
+<svg class="pop" width="104" height="104" aria-hidden="true" style="filter: drop-shadow(0 0 14px rgba(255,255,255,0.6))"><use href="#st-done"></use></svg>
+<b class="sg" style="margin-top: 14px; font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">Track saved</b>
+<span class="sg" style="margin-top: 2px; padding: 0 12px; font-size: 26px; line-height: 30px; font-weight: 700">{{ name }}</span>
+<span style="margin-top: 8px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums">{{ runs }}</span>
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">syncs with the workout</span>
+</div>
+
+<a data-go="{{ goName }}" ref="{{ goRef }}" href="Summary.dc.html" onClick="{{ toSummary }}" aria-label="On to the summary" style="display: {{ savedLink }}; position: absolute; left: 0; top: 0; width: 396px; height: 484px; text-decoration: none"></a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"saved":{"editor":"boolean","default":false},"newground":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearTimeout(this.tm);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'SaveTrack.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+clearTimeout(this.tm);
+this.setState({ st: 'ask', at: h.t });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const st = s.st || (p.saved ? 'saved' : 'ask');
+const fresh = !!p.newground;
+const pick = (name, runs) => (e) => {
+if (st !== 'ask') return;
+const root = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.wb') : null;
+clearTimeout(this.tm);
+/* the prompt dims while the save is on its way, then the tick, held 1.2 s */
+this.setState({ st: 'saving', name: name, runs: runs });
+this.tm = setTimeout(() => {
+this.setState({ st: 'saved' });
+this.tm = setTimeout(() => {
+const a = this.goEl || (root && root.querySelector('a[data-go]')) || document.querySelector('a[data-go="savetrack"]');
+if (a) a.click();
+}, 1200);
+}, 350);
+};
+return {
+askBox: st === 'saved' ? 'none' : 'flex',
+askDim: st === 'saving' ? '0.6' : '1',
+savedBox: st === 'saved' ? 'flex' : 'none',
+savedLink: st === 'saved' ? 'block' : 'none',
+sub: fresh ? 'new ground' : 'looks like one you know',
+sugRow: fresh ? 'none' : 'flex',
+newBg: fresh ? '#FFFFFF' : 'var(--panel)',
+newInk: fresh ? '#8C2F51' : '#FFFFFF',
+newShadow: fresh ? '0 8px 20px rgba(46,12,44,0.35)' : 'none',
+name: s.name || 'Ridge loop',
+runs: s.runs || '3 runs',
+pick1: pick('Ridge loop', '3 runs'),
+pick2: pick('Creek and back', '2 runs'),
+pickNew: pick('Stone bridge way', '1 run'),
+goName: (p.saved || p.newground) ? 'savetrack-copy' : 'savetrack',
+goRef: (el) => { this.goEl = el; },
+toSummary: pass('Summary.dc.html', {})
+};
+}
+}
+</script>
+</body>
+</html>

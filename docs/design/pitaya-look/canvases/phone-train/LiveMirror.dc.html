@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Now on your watch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8C2F51}a:hover{color:#A63D63}
+.pt-day{--bg:#F2F1F2;--bgglow:#FBEFEC;--card:#FFFFFF;--rule:#E4E2E6;--ink:#232227;--ink2:#66646C;--ink3:#96949B;--pri:#A63D63;--prideep:#8C2F51;--tint:#F6E3EB;--plum:#7A3E8E;--ok:#3E7A54;--glow:rgba(166,61,99,0.6);--bar:rgba(255,255,255,0.96);--sh:0 10px 26px rgba(35,34,39,0.13);--shhero:0 16px 36px rgba(140,47,81,0.42)}
+.pr{transition:transform 90ms ease-out}.pr:active{transform:scale(0.96)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.tab{width:52px;height:52px;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+.card{background:var(--card);border-radius:6px;box-shadow:var(--sh)}
+.ico{flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.chip{flex:1;min-width:0;height:52px;border-radius:6px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;gap:8px}
+.chip b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:22px;line-height:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip i{font-style:normal;font-size:12px;line-height:16px;font-weight:600;opacity:0.82}
+.rd{height:64px;box-sizing:border-box;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.rd-n{font-size:12px;line-height:16px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:space-between}
+.rd-v{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:20px;line-height:24px;font-weight:700;letter-spacing:-0.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mvd{height:4px;border-radius:2px;background:#FFFFFF}
+@keyframes lpulse{0%{transform:scale(1);opacity:0.7}100%{transform:scale(2.6);opacity:0}}
+@keyframes ldraw{from{stroke-dashoffset:460}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="pt-day" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: radial-gradient(130% 46% at 50% 0%, var(--bgglow) 0%, var(--bg) 70%); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<linearGradient id="lfw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+<symbol id="l-kb" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.83 9.76 5.06 7.5C3.98 4.36 5.87 1.54 9.37 1.54h5.26c3.5 0 5.39 2.82 4.31 5.96l-.77 2.26c1.63 1.63 2.69 3.67 2.69 6.04 0 3.04-1.73 5.53-4.3 6.56H7.44c-2.57-1.03-4.3-3.52-4.3-6.56 0-2.37 1.07-4.4 2.69-6.04Zm2.06-3.1.54 1.65c1.1-.48 2.28-.69 3.57-.69s2.48.21 3.57.69l.54-1.65c.37-1.16-.16-2.17-1.62-2.17H9.51c-1.46 0-1.99 1.01-1.62 2.17Zm7.22 12.51c1.88-.4 3.12-2.01 3.17-3.9.02-.69-.75-.83-.99-.27-.61 1.43-1.34 2.28-2.65 3.1-.62.4-.30 1.24.47 1.07Z"></path></g></symbol>
+<symbol id="l-heart" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-heart-livemirror-heart" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round" d="M1.8 12.0h4.94l2.08-3.46 3.09 7.02 2.72-5.25 1.3 1.74h2.96"></path></g></mask></defs><g mask="url(#pitaya-heart-livemirror-heart)"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></g></symbol>
+<symbol id="l-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+<symbol id="l-bars" viewBox="0 0 24 24"><g fill="currentColor"><rect x="2.7" y="13.37" width="4.57" height="7.53" rx="0.85"></rect><rect x="9.63" y="8.62" width="4.57" height="12.28" rx="0.85"></rect><rect x="16.56" y="3.08" width="4.57" height="17.82" rx="0.85"></rect></g></symbol>
+<symbol id="l-watch" viewBox="0 0 24 24"><g fill="currentColor"><path d="M8.1 1.47h7.8l.88 3.63H7.19Zm-.91 17.43h9.59l-.88 3.63H8.1Z"></path><defs><mask id="pitaya-watch-livemirror-watch" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" d="M11.82 8.76v3.27l2.57 1.39"></path></g></mask></defs><g mask="url(#pitaya-watch-livemirror-watch)"><rect x="4.02" y="5.98" width="15.39" height="12.04" rx="3.43"></rect></g><rect x="19.34" y="9.17" width="1.63" height="3.31" rx="0.6"></rect></g></symbol>
+<symbol id="l-check" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-done-livemirror-check" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round" d="m7.04 12.34 3.3 3.37 6.81-7.18"></path></g></mask></defs><g mask="url(#pitaya-done-livemirror-check)"><circle cx="12" cy="12" r="9.95"></circle></g></g></symbol>
+</defs></svg>
+
+<div style="padding: 48px 16px 0; display: flex; flex-direction: column">
+
+<div style="height: 32px; display: flex; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" style="height: 28px; display: flex; align-items: center; gap: 2px; margin-left: -4px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--prideep); text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Train</a>
+<span class="card" style="height: 32px; padding: 0 10px 0 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink)"><span aria-hidden="true" style="position: relative; width: 8px; height: 8px; display: block"><span style="position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: lpulse 1400ms ease-out infinite"></span><span style="position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--ok)"></span></span>Live from your watch<svg width="16" height="16" aria-hidden="true" style="color: var(--ink3)"><use href="#l-watch"></use></svg></span>
+</div>
+
+<div style="margin-top: 8px; display: flex; align-items: center; gap: 12px; height: 48px">
+<span class="ico" style="width: 48px; height: 48px; background: var(--tint); color: var(--pri)"><svg width="30" height="30" aria-hidden="true"><use href="#l-kb"></use></svg></span>
+<span style="min-width: 0; display: flex; flex-direction: column"><h1 class="sg" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap">Three rounds, heavier</h1><span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink2)">Round 2 of 3 · 20 kg</span></span>
+</div>
+
+<section style="margin-top: 12px; color: #FFFFFF; border-radius: 6px; box-shadow: var(--shhero); padding: 16px; display: flex; flex-direction: column; align-items: center; background: radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%), radial-gradient(95% 85% at 100% 100%, rgba(122,62,142,0.8) 0%, rgba(122,62,142,0) 62%), #A63D63">
+
+<div style="position: relative; width: 188px; height: 188px">
+<svg width="188" height="188" viewBox="0 0 188 188" fill="none" role="img" aria-label="12 minutes 40 of 32: round 1 done, round 2 under way" style="transform: rotate(-90deg); overflow: visible"><circle cx="94" cy="94" r="82" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="12"></circle><circle cx="94" cy="94" r="82" stroke="#FFC4B5" stroke-width="12" stroke-linecap="round" stroke-dashoffset="-186.7" style="stroke-dasharray: {{ arcNow }} 515.2; transition: stroke-dasharray 900ms linear"></circle><circle cx="94" cy="94" r="82" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-dasharray="153.7 515.2" stroke-dashoffset="-9" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.8))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 188px; height: 188px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span class="sg" style="font-size: 54px; line-height: 54px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{ clock }}</span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; opacity: 0.88">of 32:00</span>
+</div>
+</div>
+
+<div class="sg" style="margin-top: 12px; font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; text-align: center">Goblet squat</div>
+<div style="margin-top: 2px; font-size: 15px; line-height: 20px; font-weight: 600; opacity: 0.92; font-variant-numeric: tabular-nums">10 reps · 20 kg</div>
+
+<div role="img" aria-label="Move 2 of 5 in this round" style="margin-top: 12px; display: flex; align-items: center; gap: 6px"><span class="mvd" style="width: 22px"></span><span class="mvd" style="width: 36px; box-shadow: 0 0 8px rgba(255,255,255,0.9)"></span><span class="mvd" style="width: 22px; opacity: 0.32"></span><span class="mvd" style="width: 22px; opacity: 0.32"></span><span class="mvd" style="width: 22px; opacity: 0.32"></span></div>
+
+<div style="margin-top: 10px; font-size: 13px; line-height: 18px; font-weight: 600; opacity: 0.88">Next · Clean and press · 6 each side</div>
+
+<div style="align-self: stretch; margin-top: 14px; display: flex; gap: 8px">
+<span class="chip"><svg width="20" height="20" role="img" aria-label="Heart rate" style="color: #FFFFFF"><use href="#l-heart"></use></svg><b>{{ bpm }}</b><i>bpm</i></span>
+<span class="chip"><svg width="20" height="20" role="img" aria-label="Heart-rate zone" style="color: #FFFFFF"><use href="#l-bars"></use></svg><b>4</b><i>zone</i></span>
+<span class="chip"><svg width="20" height="20" role="img" aria-label="Calories burned" style="color: #FFFFFF"><use href="#l-flame"></use></svg><b>{{ kcal }}</b><i>kcal</i></span>
+</div>
+
+<div style="align-self: stretch; position: relative; margin-top: 14px; height: 52px">
+<svg width="326" height="52" viewBox="0 0 326 52" fill="none" role="img" aria-label="Heart rate over the last five minutes" style="position: absolute; left: 0; top: 0; overflow: visible"><path d="M0,38 C20,38 26,28 46,28 S78,34 98,26 S134,16 154,20 S190,28 210,18 S250,8 270,12 S300,16 316,9 L316,52 L0,52 Z" fill="url(#lfw)"></path><path d="M0,38 C20,38 26,28 46,28 S78,34 98,26 S134,16 154,20 S190,28 210,18 S250,8 270,12 S300,16 316,9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 460; animation: ldraw 900ms cubic-bezier(.4,0,.2,1) both; filter: drop-shadow(0 0 7px rgba(255,255,255,0.8))"></path></svg>
+<span aria-hidden="true" style="position: absolute; left: 310px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF; animation: lpulse 1400ms ease-out infinite"></span>
+<span aria-hidden="true" style="position: absolute; left: 310px; top: 3px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 3px solid #A63D63"></span>
+</div>
+
+</section>
+
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div class="card rd"><div class="rd-n">Round 1<svg width="16" height="16" role="img" aria-label="Done" style="color: var(--ok)"><use href="#l-check"></use></svg></div><div class="rd-v">16<span style="font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--ink2)"> kg</span></div></div>
+<div class="card rd" style="background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--pri), var(--sh)"><div class="rd-n" style="color: var(--prideep)">Round 2<span style="font-weight: 700">now</span></div><div class="rd-v">20<span style="font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--ink2)"> kg</span></div></div>
+<div class="card rd" style="opacity: 0.6"><div class="rd-n">Round 3</div><div class="rd-v">24<span style="font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--ink2)"> kg</span></div></div>
+</div>
+
+<div style="margin-top: 12px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink2)">Runs on your watch. The phone only shows it.</div>
+
+</div>
+
+<nav aria-label="Tabs" style="margin-top: auto; height: 72px; box-sizing: border-box; padding: 0 12px 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center; background: var(--bar); box-shadow: 0 -6px 20px rgba(35,34,39,0.08)">
+<a href="#spirit" aria-label="Spirit" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><defs><mask id="pitaya-book-livemirror-nav-spirit" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round" d="M12.02 5.68v7.07m-2.62-4.49h5.24"></path></g></mask></defs><g mask="url(#pitaya-book-livemirror-nav-spirit)"><path d="M6.53 2.32h12.71c.68 0 1.19.49 1.19 1.17v12.83H7.16c-1.15 0-1.84.64-1.84 1.63 0 .97.69 1.6 1.84 1.6h13.27v2.15H6.85c-2.27 0-3.67-1.37-3.67-3.62V5.86c0-2.2 1.26-3.54 3.35-3.54Z"></path></g></g></svg></a>
+<a href="#food" aria-label="Food" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path d="M2.45 10.28h19.1c.47 0 .77.29.72.76-.44 4.5-3.27 7.72-7.55 8.54l-.22 1.12c-.08.41-.37.63-.8.63h-3.4c-.44 0-.73-.22-.81-.63l-.2-1.12c-4.3-.83-7.11-4.04-7.56-8.54-.05-.47.26-.76.72-.76Z"></path><path fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" d="M7.59 7.47c-1.01-1.95 1.66-2.62.74-4.65m4.27 4.65c-1.03-1.95 1.65-2.62.74-4.65"></path></g></svg></a>
+<button type="button" aria-label="Talk to Pitaya" class="pr" style="width: 64px; height: 64px; margin-top: -26px; flex: none; border-radius: 50%; border: 4px solid var(--bg); background: var(--pri); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 8px 20px var(--glow)"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="color: #FFFFFF"><g fill="currentColor"><defs><mask id="pitaya-mic-livemirror-nav-mic" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" d="M13.3 6.4h2.8m-2.8 2.75h2.8"></path></g></mask></defs><g mask="url(#pitaya-mic-livemirror-nav-mic)"><rect x="8.2" y="1.92" width="7.6" height="13.07" rx="3.8"></rect></g><path fill="none" stroke="currentColor" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round" d="M5.46 10.96a6.54 6.54 0 0 0 13.08 0M12 17.5v3.3m-3.0.37h6"></path></g></svg></button>
+<a href="#today" aria-label="Today" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="12" r="8.62" fill="none" stroke="currentColor" stroke-width="3.13"></circle><circle cx="12" cy="12" r="3.19"></circle></g></svg></a>
+<a href="#settings" aria-label="Settings" class="tab pr"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><g transform="rotate(0 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(45 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(90 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(135 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(180 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(225 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(270 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><g transform="rotate(315 12 12)"><rect x="10.35" y="1.33" width="3.3" height="5.3" rx="0.8"></rect></g><circle cx="12" cy="12" r="5.49" fill="none" stroke="currentColor" stroke-width="4.32"></circle></g></svg></a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.timer = setInterval(() => {
+const s = this.state || {};
+this.setState({ t: ((s.t || 0) + 1) % 600 });
+}, 1000);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+renderVals() {
+const s = this.state || {};
+const t = s.t || 0;
+const total = 760 + t;
+const mm = Math.floor(total / 60);
+const ss = total % 60;
+const wobble = [0, 1, 2, 2, 1, 0, -1, -1];
+const inRound = 120 + t;
+const arc = Math.max(1, inRound / 1920 * 515.2 - 12);
+return {
+clock: mm + ':' + (ss < 10 ? '0' : '') + ss,
+bpm: 164 + wobble[t % 8],
+kcal: 148 + Math.floor(t / 5),
+arcNow: arc.toFixed(1)
+};
+}
+}
+</script>
+</body>
+</html>

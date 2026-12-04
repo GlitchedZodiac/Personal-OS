@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, the summary</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.sc{scrollbar-width:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 572px;mask-size:100% 572px}
+.sc::-webkit-scrollbar{display:none}
+@keyframes hm{to{-webkit-mask-position:0px 0px;mask-position:0px 0px}}
+@supports (animation-timeline: scroll()){.sc{animation:hm linear both;animation-timeline:scroll(self);animation-range:0px 56px}}
+.cd{box-sizing:border-box;margin-top:8px;border-radius:12px;background:var(--panel);overflow:hidden}
+.fc{height:72px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fc b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:30px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.fc i{font-style:normal;margin-left:8px;font-size:24px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.fc span{font-size:24px;line-height:28px;font-weight:600}
+.tx{font-size:24px;line-height:28px;font-weight:600}
+.chip{flex:none;height:36px;padding:0 12px;border-radius:8px;background:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:24px;line-height:28px;font-weight:700;white-space:nowrap}
+.wbtn{height:76px;border-radius:12px;background:#FFFFFF;color:#8C2F51;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:36px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(46,12,44,0.35)}
+@keyframes sd{0%{transform:translate(0,0) scale(1);opacity:0}8%{opacity:1}23%{transform:translate(var(--dx),var(--dy)) scale(0.4);opacity:0}100%{transform:translate(var(--dx),var(--dy)) scale(0.4);opacity:0}}
+.sd{position:absolute;left:9px;top:10px;width:8px;height:8px;border-radius:4px;background:#FFFFFF;opacity:0;animation:sd 3s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg)">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="u-done" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-done-sum" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round" d="m7.04 12.34 3.3 3.37 6.81-7.18"></path></g></mask></defs><g mask="url(#pitaya-done-sum)"><circle cx="12" cy="12" r="9.95"></circle></g></g></symbol>
+<symbol id="u-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+<symbol id="u-heart" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-heart-sum" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round" d="M1.8 12.0h4.94l2.08-3.46 3.09 7.02 2.72-5.25 1.3 1.74h2.96"></path></g></mask></defs><g mask="url(#pitaya-heart-sum)"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></g></symbol>
+<symbol id="u-walk" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.08 9.33c.05-.93.89-1.46 1.63-.99l2.39 1.42c.75.45 1.4.44 1.93-.07l2.12-2.13c.48-.48 1.22-.43 1.67.05l2.15 2.37-1.54 1.16a.69.69 0 0 0 .8 1.12l1.71-1.15 1.16 1.09-1.35.98c-.73.51-.06 1.56.7 1.16l1.8-.99 3.44 1.55c1.07.49 1.75 1.31 1.76 2.29-2.43.8-5.48 1.11-8.34.87L2.05 15.93Zm-.19 8.19 11.43 1.56c3.0.37 6.22.15 9.22-.68l-.25.91c-.21.71-.64 1.13-1.43 1.31-2.54.54-4.91.62-7.78.24L2.84 19.54c-.67-.09-1.05-.6-1.01-1.24Z"></path></g></symbol>
+<symbol id="u-rounds" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+<symbol id="u-up" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.17 16.8c-.51-.52-.51-1.24 0-1.76l6.12-6.11c.58-.56 1.31-.56 1.88.01l3.01 3.02 4.8-4.8h-3.33a1.22 1.22 0 0 1 0-2.44h6.41c.69 0 1.19.48 1.19 1.16v6.53a1.22 1.22 0 0 1-2.44 0V9.05l-5.7 5.71c-.56.56-1.31.56-1.87 0L9.23 11.8l-5.29 5.27c-.5.5-1.26.44-1.77-.27Z"></path></g></symbol>
+</defs></svg>
+
+<div class="sc" style="position: absolute; left: 0; top: 0; width: 396px; height: 484px; box-sizing: border-box; padding: 26px 20px 44px; overflow-x: hidden; overflow-y: {{ flow }}; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 40px, #000 88px); mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 40px, #000 88px); -webkit-mask-position: {{ mpos }}; mask-position: {{ mpos }}">
+
+<div style="margin-top: {{ shift }}; transition: margin-top 350ms ease; height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center">
+<span style="position: relative; display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="26" height="26" aria-hidden="true"><use href="#u-done"></use></svg>Saved<span aria-hidden="true" style="display: {{ seeds }}"><i class="sd" style="--dx: -22px; --dy: -20px"></i><i class="sd" style="--dx: 4px; --dy: -30px; animation-delay: 60ms"></i><i class="sd" style="--dx: 30px; --dy: -16px; animation-delay: 120ms"></i></span></span>
+</div>
+
+<div style="margin-top: {{ gapA }}; height: 140px; display: flex; align-items: center; gap: 14px">
+<div style="position: relative; width: 140px; height: 140px; flex: none">
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" role="img" aria-label="34 minutes: 18 hard, 16 easy" style="transform: rotate(-90deg); overflow: visible"><circle cx="70" cy="70" r="59" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="13"></circle><circle cx="70" cy="70" r="59" stroke="#FFC4B5" stroke-width="13" stroke-linecap="round" stroke-dasharray="153.2 370.7" stroke-dashoffset="-207"></circle><circle cx="70" cy="70" r="59" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-dasharray="175.5 370.7" stroke-dashoffset="-10.5" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.85))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 140px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span class="sg" style="font-size: 58px; line-height: 52px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">34</span>
+<span style="font-size: 24px; line-height: 26px; font-weight: 600">min</span>
+</div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="height: 42px; border-radius: 10px; background: var(--panel); display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="22" height="22" role="img" aria-label="Calories burned"><use href="#u-flame"></use></svg><b class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">390</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">kcal</span></div>
+<div style="height: 42px; border-radius: 10px; background: var(--panel); display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="22" height="22" role="img" aria-label="Average heart rate"><use href="#u-heart"></use></svg><b class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">156</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">avg</span></div>
+<div style="height: 42px; border-radius: 10px; background: var(--panel); display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="22" height="22" role="img" aria-label="Steps" style="display: {{ stepIcon }}"><use href="#u-walk"></use></svg><svg width="22" height="22" role="img" aria-label="Rounds" style="display: {{ roundIcon }}"><use href="#u-rounds"></use></svg><b class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">{{ thirdVal }}</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">{{ thirdLabel }}</span></div>
+</div>
+</div>
+
+<div style="margin-top: 10px; height: 40px; padding: 0 4px; display: {{ liftRow }}; align-items: center; gap: 10px">
+<span style="height: 40px; padding: 0 12px; border-radius: 8px; background: #FFFFFF; color: #3E7A54; display: flex; align-items: center; font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">+6%</span>
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">lifted vs last week</span>
+</div>
+
+<div style="margin-top: {{ gapZ }}; height: 48px; box-sizing: border-box; padding: 0 4px; display: flex; flex-direction: column; gap: 6px">
+<div role="img" aria-label="Minutes in each of five heart-rate zones" style="display: flex; gap: 4px; height: 14px"><span style="flex: 2; border-radius: 4px; background: rgba(255,255,255,0.35)"></span><span style="flex: 6; border-radius: 4px; background: rgba(255,255,255,0.5)"></span><span style="flex: 8; border-radius: 4px; background: rgba(255,255,255,0.65)"></span><span style="flex: 12; border-radius: 4px; background: rgba(255,255,255,0.85)"></span><span style="flex: 6; border-radius: 4px; background: #FFFFFF; box-shadow: 0 0 10px rgba(255,255,255,0.8)"></span></div>
+<div style="display: flex; justify-content: space-between; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap"><span>Zones 1 to 5</span><span>18 min hard</span></div>
+</div>
+
+<div style="margin-top: {{ gapD }}; height: 76px; padding: 0 14px"><a href="Main.dc.html" onClick="{{ toHome }}" class="sg wbtn">Done</a></div>
+
+<div style="margin-top: 8px; height: 28px; text-align: center; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums">{{ syncLine }}</div>
+
+<section aria-label="This workout against the last one" style="margin-top: 40px">
+<div style="display: {{ ctxBox }}; height: 58px; margin-bottom: 8px; padding: 0 12px">
+<div class="sg" style="font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ ctxName }}</div>
+<div class="tx" style="white-space: nowrap; font-variant-numeric: tabular-nums">{{ ctxVs }}</div>
+</div>
+<div style="height: 150px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<span class="fc"><span style="display: flex; align-items: baseline"><b>34:10</b><i>{{ dTime }}</i></span><span>time</span></span>
+<span class="fc"><span style="display: flex; align-items: baseline"><b>390</b><i>{{ dKcal }}</i></span><span>kcal</span></span>
+<span class="fc"><span style="display: flex; align-items: baseline"><b>156</b><i>{{ dBpm }}</i></span><span>avg bpm</span></span>
+<span class="fc"><span style="display: flex; align-items: baseline"><b>{{ fourVal }}</b><i>{{ dFour }}</i></span><span>{{ fourLabel }}</span></span>
+</div>
+</section>
+
+<section class="cd" aria-label="Jump rope" style="display: {{ ropeBox }}; height: 154px; background: none; border-radius: 0">
+<div style="height: 72px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<span class="fc"><b>12:40</b><span>jump time</span></span>
+<span class="fc"><b>1,180</b><span>jumps</span></span>
+</div>
+<a href="RopeCount.dc.html" onClick="{{ toCount }}" class="sg" style="margin-top: 6px; height: 76px; border-radius: 12px; background: var(--panel); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 30px; font-weight: 700; text-decoration: none">Change jump count</a>
+</section>
+
+<section class="cd" aria-label="Logged by voice" style="display: {{ voiceBox }}; min-height: 192px; padding: 12px 14px">
+<div class="tx" style="font-weight: 700; font-variant-numeric: tabular-nums">Logged by voice · 3</div>
+<div class="tx" style="margin-top: 6px; white-space: nowrap">8 swings · 24 kg</div>
+<div class="tx" style="margin-top: 6px; height: 36px; display: flex; align-items: center; gap: 8px; white-space: nowrap"><span class="chip" style="color: #8C2F51">check</span>10 halos</div>
+<div class="tx" style="margin-top: 8px">1 to check in Pitaya · 1 waiting for signal</div>
+</section>
+
+<section class="cd" aria-label="A new best" style="display: {{ prBox }}; min-height: 90px; padding: 10px 14px">
+<span style="display: flex"><span class="chip" style="color: #3E7A54; box-shadow: 0 0 18px rgba(255,255,255,0.6)"><svg width="22" height="22" aria-hidden="true"><use href="#u-up"></use></svg>New best</span></span>
+<div class="sg" style="margin-top: 6px; font-size: 26px; line-height: 28px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums">{{ prText }}</div>
+</section>
+
+<section class="cd" aria-label="What comes next for this routine" style="display: {{ progBox }}; min-height: 218px; padding: 12px 14px">
+<span style="display: flex"><span class="chip" style="height: 40px; color: #3E7A54"><svg width="22" height="22" aria-hidden="true"><use href="#u-up"></use></svg>Raise ready</span></span>
+<div class="tx" style="margin-top: 8px">Clean runs at the current bells, the next one is earned.</div>
+<div class="tx" style="margin-top: 6px">the next bell waits in Pitaya → Train</div>
+</section>
+
+<section class="cd" aria-label="Recovery: heart rate down 28 in one minute" style="display: {{ recBox }}; min-height: 170px; padding: 12px 14px">
+<div style="height: 36px; display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="26" height="26" aria-hidden="true" style="flex: none"><use href="#u-heart"></use></svg><span class="tx">Recovery</span><b class="sg" style="margin-left: auto; font-size: 34px; line-height: 36px; font-weight: 700; font-variant-numeric: tabular-nums">−28</b><span class="tx">in 1:00</span></div>
+<div class="tx" style="margin-top: 6px; font-variant-numeric: tabular-nums">164 → 136 after the last set · quick</div>
+<svg width="300" height="40" viewBox="0 0 300 40" aria-hidden="true" style="display: block; margin-top: 8px"><path d="M4 6 L62 17 L120 25 L178 30 L236 33 L296 35" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</section>
+
+<section class="cd" aria-label="Work in each minute of the EMOM" style="display: {{ tapeBox }}; min-height: 188px; padding: 12px 14px">
+<div class="tx" style="font-weight: 700">The 20 minutes</div>
+<svg width="300" height="64" viewBox="0 0 300 64" role="img" aria-label="Twenty bars, one a minute, each as tall as the seconds worked" style="display: block; margin-top: 8px"><path d="{{ tapeD }}" fill="#FFFFFF" fill-opacity="0.9"></path></svg>
+<div class="tx" style="margin-top: 8px; font-variant-numeric: tabular-nums">work per minute · avg :14 spare</div>
+</section>
+
+<div style="margin-top: 14px; height: 28px; text-align: center; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">Full breakdown in Pitaya</div>
+<div style="margin-top: 10px; height: 76px; padding: 0 14px"><a href="Main.dc.html" onClick="{{ toHome }}" class="sg wbtn">Done</a></div>
+
+</div>
+
+<span style="position: absolute; right: 32px; top: 29px; font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+
+<button type="button" onClick="{{ nextPos }}" aria-label="Scroll on" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="position: relative; width: 6px; height: 56px; border-radius: 3px; background: rgba(255,255,255,0.25)"><i style="position: absolute; left: 0; top: {{ thumbTop }}; width: 6px; height: {{ thumbH }}; border-radius: 3px; background: #FFFFFF; transition: top 350ms ease"></i></span></button>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"more":{"editor":"boolean","default":false},"cards":{"editor":"boolean","default":false},"end":{"editor":"boolean","default":false},"rope":{"editor":"boolean","default":false},"voice":{"editor":"boolean","default":false},"tape":{"editor":"boolean","default":false},"offline":{"editor":"boolean","default":false},"streak":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Summary.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.setState({ pos: 0, at: h.t });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const KIND = {
+rounds: { ctx: 'Three rounds, heavier', vs: 'vs Sat Nov 28', d: ['+2', '+24', '−3'], four: '4,320', dFour: '+310', fourLabel: 'kg volume', lift: true, pr: 'Clean and press 24 kg', prog: true },
+emom: { ctx: 'EMOM, then a walk', vs: 'vs Thu Nov 26', d: ['=', '+12', '−2'], four: '3,840', dFour: '+160', fourLabel: 'kg volume', lift: true, pr: 'Swing 32 kg', prog: true },
+weights: { four: '4,320', fourLabel: 'kg volume', lift: true, pr: 'Swing 32 kg' },
+freestyle: { four: 'Zone 3', fourLabel: 'top zone', voice: true },
+rope: { four: '8/8', fourLabel: 'rounds', rope: true, pr: 'longest jump 2:14' },
+walk: { four: '2.84', fourLabel: 'km' },
+hike: { four: '2.10', fourLabel: 'km' },
+run: { four: '6.42', fourLabel: 'km' },
+treadmill: { four: '3.10', fourLabel: 'km' }
+};
+const kind = p.rope ? 'rope' : p.voice ? 'freestyle' : p.tape ? 'emom' : (KIND[hand.kind] ? hand.kind : 'rounds');
+const k = KIND[kind];
+const d = k.d || ['', '', ''];
+const showPr = !!k.pr && !p.streak;
+const showTape = !!p.tape;
+/* heights of the blocks under the first screen, in the order the watch stacks them */
+const blocks = [];
+blocks.push(k.ctx ? 216 : 150);
+if (k.rope) blocks.push(154);
+if (k.voice) blocks.push(192);
+if (showPr) blocks.push(90);
+if (k.prog) blocks.push(218);
+blocks.push(170);
+if (showTape) blocks.push(188);
+let y = 484;
+const tops = [];
+blocks.forEach((h, i) => { if (i > 0) y += 8; tops.push(y); y += h; });
+const total = y + 14 + 28 + 10 + 76 + 44;
+const last = total - 484;
+const stops = [0];
+let cur = 0;
+while (cur < last) {
+let next = Math.min(cur + 392, last);
+if (next < last) {
+const snaps = tops.map((t) => t - 92).filter((t) => t > cur && t <= cur + 392);
+if (snaps.length) next = Math.min(snaps[snaps.length - 1], last);
+if (last - next < 60) next = last;
+}
+stops.push(next);
+cur = next;
+}
+const fixed = (p.end || p.tape) ? stops.length - 1 : p.cards ? Math.min(2, stops.length - 1) : (p.more || p.rope || p.voice) ? 1 : 0;
+const held = !!(p.more || p.cards || p.end || p.rope || p.voice || p.tape || p.offline || p.streak);
+const pos = s.pos === undefined ? fixed : Math.min(s.pos, stops.length - 1);
+const shift = stops[pos];
+const thumbH = Math.max(14, Math.round(56 * 484 / total));
+const secs = [46, 44, 47, 45, 48, 44, 46, 49, 45, 47, 50, 46, 48, 45, 49, 47, 51, 46, 48, 44];
+let tapeD = '';
+secs.forEach((sec, i) => { const x = 2 + i * 15; const hh = sec; tapeD += 'M' + x + ' 64v-' + hh + 'h11v' + hh + 'Z'; });
+return {
+flow: held ? 'hidden' : 'auto',
+shift: '-' + shift + 'px',
+mpos: shift > 0 ? '0px 0px' : '0px -88px',
+seeds: p.streak ? 'inline' : 'none',
+gapA: k.lift ? '4px' : '22px',
+gapZ: k.lift ? '12px' : '28px',
+gapD: k.lift ? '12px' : '28px',
+liftRow: k.lift ? 'flex' : 'none',
+stepIcon: k.rope ? 'none' : 'block',
+roundIcon: k.rope ? 'block' : 'none',
+thirdVal: k.rope ? '8/8' : '2,140',
+thirdLabel: k.rope ? 'rounds' : 'steps',
+syncLine: p.offline ? 'offline · queued to sync' : p.streak ? 'synced to Pitaya · day 12' : 'synced to Pitaya',
+ctxBox: k.ctx ? 'block' : 'none',
+ctxName: k.ctx || '',
+ctxVs: k.vs || '',
+dTime: d[0], dKcal: d[1], dBpm: d[2],
+fourVal: k.four,
+dFour: k.dFour || '',
+fourLabel: k.fourLabel,
+ropeBox: k.rope ? 'block' : 'none',
+voiceBox: k.voice ? 'block' : 'none',
+prBox: showPr ? 'block' : 'none',
+prText: k.pr || '',
+progBox: k.prog ? 'block' : 'none',
+recBox: 'block',
+tapeBox: showTape ? 'block' : 'none',
+tapeD: tapeD,
+thumbTop: Math.round((56 - thumbH) * (last ? shift / last : 0)) + 'px',
+thumbH: thumbH + 'px',
+nextPos: () => this.setState({ pos: (pos + 1) % stops.length }),
+toHome: pass('Main.dc.html', {}),
+toCount: pass('RopeCount.dc.html', { back: 'Summary.dc.html' })
+};
+}
+}
+</script>
+</body>
+</html>

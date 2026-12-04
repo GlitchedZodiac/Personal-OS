@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, the heart page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.oc{flex:1;min-width:0;height:72px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.oc b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:30px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.oc span{font-size:24px;line-height:28px;font-weight:600}
+@keyframes hb{0%{transform:scale(1)}18%{transform:scale(1.2)}42%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes ecg{to{transform:translateX(-66px)}}
+.hb{transform-origin:center;animation:hb 0.469s ease-out infinite}
+.ecg{animation:ecg 0.469s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: {{ bg }}; padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<a href="{{ nextHref }}" onClick="{{ toNext }}" aria-label="Next page" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><i style="display: {{ d0 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c0 }}"></i><i style="display: {{ d1 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c1 }}"></i><i style="display: {{ d2 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c2 }}"></i><i style="display: {{ d3 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c3 }}"></i></a>
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="e-heart" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></symbol>
+<symbol id="e-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ pauseIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg>{{ head }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div style="margin-top: 2px; height: 104px; padding: 0 8px; display: flex; align-items: center; gap: 14px">
+<svg class="hb" width="72" height="72" role="img" aria-label="Heart, beating in time" style="flex: none; filter: drop-shadow(0 0 12px rgba(255,255,255,0.55)); animation-duration: {{ beatS }}"><use href="#e-heart"></use></svg>
+<b class="sg" style="font-size: 104px; line-height: 100px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">{{ bpm }}</b>
+<span style="align-self: flex-end; margin-bottom: 14px; font-size: 24px; line-height: 28px; font-weight: 600">bpm</span>
+</div>
+
+<div role="img" aria-label="A heartbeat line, moving at the pace of your heart" style="margin-top: 6px; height: 100px; border-radius: 12px; background: var(--panel); overflow: hidden; -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.25) 0px, #000 150px); mask-image: linear-gradient(to right, rgba(0,0,0,0.25) 0px, #000 150px)">
+<svg width="356" height="100" viewBox="0 0 356 100" aria-hidden="true" style="display: block; overflow: hidden"><path class="ecg" d="{{ ecg }}" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(255,255,255,0.85)); animation-duration: {{ beatS }}"></path></svg>
+</div>
+
+<div style="margin-top: 8px; height: 40px; padding: 0 4px; display: flex; align-items: center; gap: 10px">
+<span style="height: 40px; padding: 0 12px; border-radius: 8px; background: {{ chipBg }}; color: {{ chipInk }}; display: flex; align-items: center; font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 28px; font-weight: 700; white-space: nowrap">Zone 2</span>
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: {{ heldO }}">1:24 here · 63%</span>
+</div>
+
+<div style="margin-top: 10px; padding: {{ rowPad }}; display: flex; gap: 8px">
+<span class="oc" style="flex: {{ cellFlex }}; height: {{ cellH }}; opacity: {{ heldO }}"><span style="display: flex; align-items: center; gap: 6px"><svg width="24" height="24" role="img" aria-label="Calories burned"><use href="#e-flame"></use></svg><b>412</b></span><span>kcal</span></span>
+<span class="oc" style="flex: {{ cellFlex }}; height: {{ cellH }}; opacity: {{ heldO }}"><b>7,950</b><span>steps</span></span>
+<button type="button" class="sg" onClick="{{ resume }}" style="flex: 1; min-width: 0; height: 76px; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ resumeDisplay }}; align-items: center; justify-content: center; font-size: 30px; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(46,12,44,0.35)">Resume</button>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paused":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+this.timer = setInterval(() => {
+const s = this.state || {};
+this.setState({ t: ((s.t || 0) + 1) % 600 });
+}, 1000);
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearInterval(this.timer);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Heart.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.setState({ paused: !!h.paused, resumed: false, at: h.t });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props;
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const paused = s.paused === undefined ? !!p.paused : s.paused;
+const drained = 'radial-gradient(120% 80% at 0% 0%, #5C474F 0%, rgba(92,71,79,0) 60%), radial-gradient(110% 90% at 100% 100%, #392E3E 0%, rgba(57,46,62,0) 65%), #503C43';
+const t = s.t || 0;
+const wobble = [0, 1, 2, 2, 1, 0, -1, -1];
+const beat = ' l12 0 q4 -7 8 0 l6 0 l3 6 l5 -40 l6 52 l5 -18 l7 0 q6 -12 12 0 l2 0';
+let line = 'M0 56';
+for (let i = 0; i < 8; i++) line += beat;
+const since = s.resumed && t >= (s.rt || 0) ? t - (s.rt || 0) : 99;
+const bpm = paused ? 118 : Math.min(128, 118 + since * 2) + wobble[t % 8];
+const SELF = 'Heart.dc.html';
+const mine = ['Walk.dc.html', 'Heart.dc.html', 'Controls.dc.html'];
+const pages = (hand.pages && hand.pages.indexOf(SELF) >= 0) ? hand.pages : mine;
+const at = pages.indexOf(SELF);
+const nextHref = pages[(at + 1) % pages.length];
+const dotOn = (i) => (i < pages.length ? 'block' : 'none');
+const dotInk = (i) => (i === at ? '#FFFFFF' : 'rgba(255,255,255,0.4)');
+return {
+bg: paused ? drained : 'var(--wbg)',
+head: paused ? 'Paused' : 'Heart',
+pauseIcon: paused ? 'block' : 'none',
+heldO: paused ? 0.65 : 1,
+chipBg: paused ? 'var(--panel)' : '#FFFFFF',
+chipInk: paused ? '#FFFFFF' : '#8C2F51',
+rowPad: paused ? '0 4px' : '0 10px',
+cellFlex: paused ? '0 0 100px' : '1 1 0',
+cellH: paused ? '76px' : '72px',
+resumeDisplay: paused ? 'flex' : 'none',
+resume: () => this.setState({ paused: false, resumed: true, rt: t }),
+bpm: bpm,
+beatS: (Math.round(6000 / bpm) / 100).toFixed(2) + 's',
+ecg: line,
+nextHref: nextHref,
+toNext: pass(nextHref, { pages: pages, paused: paused, kind: hand.kind || 'walk' }),
+d0: dotOn(0), d1: dotOn(1), d2: dotOn(2), d3: dotOn(3),
+c0: dotInk(0), c1: dotInk(1), c2: dotInk(2), c3: dotInk(3)
+};
+}
+}
+</script>
+</body>
+</html>

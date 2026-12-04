@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, the climb in 3D, wrist down</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.dn{flex:1;min-width:0;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dn b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:30px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums;color:#D9D7DC}
+.dn span{font-size:24px;line-height:28px;font-weight:600;color:#B9B7BE}
+</style>
+</helmet>
+<div style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #D9D7DC">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: #000000; padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="cd-heart" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></symbol>
+<symbol id="cd-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+<symbol id="cd-walk" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.08 9.33c.05-.93.89-1.46 1.63-.99l2.39 1.42c.75.45 1.4.44 1.93-.07l2.12-2.13c.48-.48 1.22-.43 1.67.05l2.15 2.37-1.54 1.16a.69.69 0 0 0 .8 1.12l1.71-1.15 1.16 1.09-1.35.98c-.73.51-.06 1.56.7 1.16l1.8-.99 3.44 1.55c1.07.49 1.75 1.31 1.76 2.29-2.43.8-5.48 1.11-8.34.87L2.05 15.93Zm-.19 8.19 11.43 1.56c3.0.37 6.22.15 9.22-.68l-.25.91c-.21.71-.64 1.13-1.43 1.31-2.54.54-4.91.62-7.78.24L2.84 19.54c-.67-.09-1.05-.6-1.01-1.24Z"></path></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; color: #B9B7BE">Climb</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div role="img" aria-label="The trail in 3D as thin still lines, rising from the start to the top. The pink part is walked, the dashed part is still ahead." style="margin-top: 4px; height: 176px; overflow: hidden">
+<svg width="356" height="176" viewBox="0 0 356 176" fill="none" aria-hidden="true" style="display: block">
+<path d="{{ grid }}" stroke="#3A3940" stroke-width="1.5"></path>
+<path d="{{ shadow }}" stroke="#3A3940" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{ posts }}" stroke="#3A3940" stroke-width="1.5"></path>
+<path d="{{ left }}" stroke="#B9B7BE" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"></path>
+<path d="{{ done }}" stroke="#D66A93" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{ flag }}" stroke="#B9B7BE" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+<circle cx="{{ hx }}" cy="{{ hy }}" r="8" fill="#000000" stroke="#D9D7DC" stroke-width="4"></circle>
+</svg>
+</div>
+
+<div style="margin-top: 6px; height: 64px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: baseline; gap: 8px"><b class="sg" style="font-size: 64px; line-height: 62px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">+312</b><span style="font-size: 24px; line-height: 28px; font-weight: 600; color: #B9B7BE">m up</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end"><b class="sg" style="font-size: 30px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums">1,248</b><span style="font-size: 24px; line-height: 28px; font-weight: 600; color: #B9B7BE">m now</span></span>
+</div>
+
+<div style="margin-top: 6px; padding: 0 10px; display: flex; gap: 8px">
+<span class="dn"><b>190 m</b><span>to the top</span></span>
+<span class="dn"><b>2.1 km</b><span>to go</span></span>
+</div>
+
+<div class="sg" style="margin-top: 8px; height: 34px; display: flex; align-items: center; justify-content: center; gap: 14px; color: #B9B7BE; font-size: 26px; line-height: 30px; font-weight: 600; font-variant-numeric: tabular-nums">
+<span style="display: flex; align-items: center; gap: 6px"><svg width="20" height="20" role="img" aria-label="Heart rate"><use href="#cd-heart"></use></svg>128<span style="margin-left: 2px; font-family: 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 28px">Z2</span></span>
+<span style="display: flex; align-items: center; gap: 6px"><svg width="20" height="20" role="img" aria-label="Calories burned"><use href="#cd-flame"></use></svg>412</span>
+<span style="display: flex; align-items: center; gap: 6px"><svg width="20" height="20" role="img" aria-label="Steps"><use href="#cd-walk"></use></svg>7,950</span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+renderVals() {
+const n = 72;
+const pts = [];
+for (let i = 0; i <= n; i++) {
+const t = i / n;
+pts.push([
+300 * t + 30 * Math.sin(6.2832 * 2.3 * t),
+60 * Math.sin(6.2832 * 1.5 * t + 0.5),
+90 * (0.5 - 0.5 * Math.cos(3.1416 * t)) + 5 * Math.sin(6.2832 * 3 * t) * t
+]);
+}
+const P = (x, y, z) => {
+const dx = x - 150;
+return [178 + (dx - y) * 0.66, 132 - ((dx + y) * 0.3 + z * 0.9) * 0.82];
+};
+const f = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+const head = 44;
+const top = pts.map((p) => P(p[0], p[1], p[2]));
+const base = pts.map((p) => P(p[0], p[1], 0));
+let done = '';
+let left = '';
+let shadow = '';
+let posts = '';
+for (let i = 0; i <= n; i++) {
+shadow += (i ? ' L' : 'M') + f(base[i]);
+if (i <= head) done += (i ? ' L' : 'M') + f(top[i]);
+if (i >= head) left += (i > head ? ' L' : 'M') + f(top[i]);
+if (i % 4 === 0) posts += 'M' + f(base[i]) + ' L' + f(top[i]) + ' ';
+}
+let grid = '';
+for (let gx = -60; gx <= 360; gx += 60) grid += 'M' + f(P(gx, -120, 0)) + ' L' + f(P(gx, 120, 0)) + ' ';
+for (let gy = -120; gy <= 120; gy += 60) grid += 'M' + f(P(-60, gy, 0)) + ' L' + f(P(360, gy, 0)) + ' ';
+return {
+grid: grid,
+shadow: shadow,
+posts: posts,
+done: done,
+left: left,
+flag: 'M' + f(top[n]) + ' l0 -24 l15 6 l-15 6',
+hx: top[head][0].toFixed(1),
+hy: top[head][1].toFixed(1)
+};
+}
+}
+</script>
+</body>
+</html>

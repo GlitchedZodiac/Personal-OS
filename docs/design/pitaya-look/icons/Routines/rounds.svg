@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Rounds</title>
+  <path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"/>
+  <path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"/>
+</svg>

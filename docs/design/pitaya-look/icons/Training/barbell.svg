@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Barbell</title>
+  <g transform="rotate(-16 12 12)">
+  <rect x="8.71" y="11.11" width="8.96" height="1.78" rx="0.5"/>
+  <rect x="22.05" y="11.27" width="1.63" height="1.46" rx="0.4"/>
+  <defs><mask id="pitaya-far-plates" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><g fill="black"><path fill="none" stroke="black" stroke-width="0.93" stroke-linecap="round" stroke-linejoin="round" d="M19.61 7.63c.7 1.07 1.03 2.51 1.03 4.37s-.33 3.3-1.03 4.37"/></g></mask></defs><g mask="url(#pitaya-far-plates)"><path d="M18.5 6.12h1.81c1.49 0 2.48 2.57 2.48 5.88s-.99 5.88-2.48 5.88H18.5c-1.49 0-2.48-2.57-2.48-5.88s.99-5.88 2.48-5.88Z"/></g>
+  <defs><mask id="pitaya-near-plates" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><g fill="black"><path fill="none" stroke="black" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round" d="M5.59 6.62c.88 1.31 1.29 3.2 1.29 5.38s-.41 4.07-1.29 5.38"/><ellipse cx="3.59" cy="12" rx="1.13" ry="1.77"/></g></mask></defs><g mask="url(#pitaya-near-plates)"><path d="M4.18 4.93h2.31c1.71 0 2.92 3.12 2.92 7.07s-1.21 7.07-2.92 7.07H4.18c-1.71 0-2.92-3.12-2.92-7.07s1.21-7.07 2.92-7.07Z"/></g>
+  <rect x="0.35" y="11.22" width="3.45" height="1.56" rx="0.65"/>
+  </g>
+</svg>

@@ -1,0 +1,1435 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-01T17:10:00Z"
+ },
+ "title": "Pitaya Look — Watch",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 436,
+   "h": 524,
+   "title": "Home",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "HomeMore.dc.html": {
+   "x": 516,
+   "y": 0,
+   "w": 436,
+   "h": 524,
+   "title": "Home, scrolled down",
+   "radius": 104
+  },
+  "Routine.dc.html": {
+   "x": 1032,
+   "y": 0,
+   "w": 436,
+   "h": 524,
+   "title": "Tap a routine → before it starts",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "Live.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 436,
+   "h": 524,
+   "title": "Rounds",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "Emom.dc.html": {
+   "x": 516,
+   "y": 900,
+   "w": 436,
+   "h": 524,
+   "title": "An EMOM minute, then a walk",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "EmomLast.dc.html": {
+   "x": 1032,
+   "y": 900,
+   "w": 436,
+   "h": 524,
+   "title": "EMOM, the last five seconds",
+   "radius": 104
+  },
+  "Freestyle.dc.html": {
+   "x": 1548,
+   "y": 900,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Freestyle → the face",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "Controls.dc.html": {
+   "x": 2064,
+   "y": 900,
+   "w": 436,
+   "h": 524,
+   "title": "The last page → end, pause, lock",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "WristDown.dc.html": {
+   "x": 2580,
+   "y": 900,
+   "w": 436,
+   "h": 524,
+   "title": "Wrist down",
+   "radius": 104
+  },
+  "Walk.dc.html": {
+   "x": 0,
+   "y": 1800,
+   "w": 436,
+   "h": 524,
+   "title": "A walk, on the map",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "Hike.dc.html": {
+   "x": 516,
+   "y": 1800,
+   "w": 436,
+   "h": 524,
+   "title": "A hike, on the map",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "HikeClimb.dc.html": {
+   "x": 1032,
+   "y": 1800,
+   "w": 436,
+   "h": 524,
+   "title": "Next page → the climb in 3D",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "Heart.dc.html": {
+   "x": 1548,
+   "y": 1800,
+   "w": 436,
+   "h": 524,
+   "title": "Next page → heart",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "Treadmill.dc.html": {
+   "x": 0,
+   "y": 4500,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Treadmill → the belt",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "Run.dc.html": {
+   "x": 516,
+   "y": 4500,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Trail run → on the map",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "RunSplit.dc.html": {
+   "x": 1032,
+   "y": 4500,
+   "w": 436,
+   "h": 524,
+   "title": "Trail run, a kilometre done",
+   "radius": 104
+  },
+  "ControlsPaused.dc.html": {
+   "x": 0,
+   "y": 5400,
+   "w": 436,
+   "h": 524,
+   "title": "The last page → Pause turns into Resume",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "LivePaused.dc.html": {
+   "x": 516,
+   "y": 5400,
+   "w": 436,
+   "h": 524,
+   "title": "Rounds, paused",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "RopePaused.dc.html": {
+   "x": 1032,
+   "y": 5400,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, paused",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "WeightsPaused.dc.html": {
+   "x": 1548,
+   "y": 5400,
+   "w": 436,
+   "h": 524,
+   "title": "Weights, paused",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "TreadmillPaused.dc.html": {
+   "x": 2064,
+   "y": 5400,
+   "w": 436,
+   "h": 524,
+   "title": "Treadmill, paused",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "WalkPaused.dc.html": {
+   "x": 2580,
+   "y": 5400,
+   "w": 436,
+   "h": 524,
+   "title": "A walk, paused",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "RunPaused.dc.html": {
+   "x": 3096,
+   "y": 5400,
+   "w": 436,
+   "h": 524,
+   "title": "Trail run, paused",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "RopeDown.dc.html": {
+   "x": 0,
+   "y": 6300,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, wrist down",
+   "radius": 104
+  },
+  "WeightsDown.dc.html": {
+   "x": 516,
+   "y": 6300,
+   "w": 436,
+   "h": 524,
+   "title": "Weights, wrist down",
+   "radius": 104
+  },
+  "TreadmillDown.dc.html": {
+   "x": 1032,
+   "y": 6300,
+   "w": 436,
+   "h": 524,
+   "title": "Treadmill, wrist down",
+   "radius": 104
+  },
+  "WalkDown.dc.html": {
+   "x": 1548,
+   "y": 6300,
+   "w": 436,
+   "h": 524,
+   "title": "A walk, wrist down",
+   "radius": 104
+  },
+  "RunDown.dc.html": {
+   "x": 2064,
+   "y": 6300,
+   "w": 436,
+   "h": 524,
+   "title": "Trail run, wrist down",
+   "radius": 104
+  },
+  "Summary.dc.html": {
+   "x": 0,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "Match.dc.html": {
+   "x": 4644,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "After a Freestyle → which routine was this?",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "RopeSetup.dc.html": {
+   "x": 0,
+   "y": 2700,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Rope → set it up",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "Rope.dc.html": {
+   "x": 516,
+   "y": 2700,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, a round",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "RopeRest.dc.html": {
+   "x": 1032,
+   "y": 2700,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, the rest",
+   "radius": 104
+  },
+  "RopeOpen.dc.html": {
+   "x": 1548,
+   "y": 2700,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, no intervals",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "RopeCount.dc.html": {
+   "x": 2064,
+   "y": 2700,
+   "w": 436,
+   "h": 524,
+   "title": "After jump rope → your own count",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "Weights.dc.html": {
+   "x": 0,
+   "y": 3600,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Weights → log a set",
+   "is_interactive": true,
+   "radius": 104
+  },
+  "WeightsBest.dc.html": {
+   "x": 516,
+   "y": 3600,
+   "w": 436,
+   "h": 524,
+   "title": "Weights, a new best",
+   "radius": 104
+  },
+  "WeightsMove.dc.html": {
+   "x": 1032,
+   "y": 3600,
+   "w": 436,
+   "h": 524,
+   "title": "Tap the move → pick one",
+   "radius": 104
+  },
+  "Finish.dc.html": {
+   "x": 0,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "Tap End → finished: save or discard",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "FinishSaving.dc.html": {
+   "x": 516,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "Finished, saving",
+   "radius": 104
+  },
+  "FinishFailed.dc.html": {
+   "x": 1032,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "Finished, the save failed",
+   "radius": 104
+  },
+  "FinishDiscard.dc.html": {
+   "x": 1548,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Discard → are you sure?",
+   "radius": 104
+  },
+  "Recovery.dc.html": {
+   "x": 2064,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "After Save → the minute of recovery",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "RecoveryResult.dc.html": {
+   "x": 2580,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "Recovery, the result",
+   "radius": 104
+  },
+  "SaveTrack.dc.html": {
+   "x": 3096,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "After a walk, run or hike → save this track?",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "SaveTrackNew.dc.html": {
+   "x": 3612,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "Save this track, new ground",
+   "radius": 104
+  },
+  "SaveTrackSaved.dc.html": {
+   "x": 4128,
+   "y": 7200,
+   "w": 436,
+   "h": 524,
+   "title": "Track saved",
+   "radius": 104
+  },
+  "SummaryMore.dc.html": {
+   "x": 516,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary, scrolled: against the last run",
+   "radius": 104
+  },
+  "SummaryCards.dc.html": {
+   "x": 1032,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary, scrolled: what comes next, recovery",
+   "radius": 104
+  },
+  "SummaryEnd.dc.html": {
+   "x": 1548,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary, the end of it",
+   "radius": 104
+  },
+  "SummaryRope.dc.html": {
+   "x": 2064,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary after jump rope",
+   "radius": 104
+  },
+  "SummaryVoice.dc.html": {
+   "x": 2580,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary after a Freestyle",
+   "radius": 104
+  },
+  "SummaryTape.dc.html": {
+   "x": 3096,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary after an EMOM: the minutes",
+   "radius": 104
+  },
+  "SummaryOffline.dc.html": {
+   "x": 3612,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary, saved with no signal",
+   "radius": 104
+  },
+  "SummaryStreak.dc.html": {
+   "x": 4128,
+   "y": 8100,
+   "w": 436,
+   "h": 524,
+   "title": "The summary on a streak day",
+   "radius": 104
+  },
+  "RoutineList.dc.html": {
+   "x": 0,
+   "y": 9000,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Routines → the list",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "RoutineListEmpty.dc.html": {
+   "x": 516,
+   "y": 9000,
+   "w": 436,
+   "h": 524,
+   "title": "The routine list, empty",
+   "radius": 104
+  },
+  "RoutineWeight.dc.html": {
+   "x": 1032,
+   "y": 9000,
+   "w": 436,
+   "h": 524,
+   "title": "Tap a weight → set it for today",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "Countdown.dc.html": {
+   "x": 1548,
+   "y": 9000,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Start → the count before every workout",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "LiveRest.dc.html": {
+   "x": 2064,
+   "y": 9000,
+   "w": 436,
+   "h": 524,
+   "title": "Rounds, the rest between rounds",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "LiveGo.dc.html": {
+   "x": 2580,
+   "y": 9000,
+   "w": 436,
+   "h": 524,
+   "title": "Rounds, go",
+   "radius": 104
+  },
+  "LiveZone.dc.html": {
+   "x": 0,
+   "y": 9900,
+   "w": 436,
+   "h": 524,
+   "title": "Rounds, your heart crosses into a new zone",
+   "radius": 104
+  },
+  "EmomHalfway.dc.html": {
+   "x": 516,
+   "y": 9900,
+   "w": 436,
+   "h": 524,
+   "title": "EMOM, halfway",
+   "radius": 104
+  },
+  "HikeCrest.dc.html": {
+   "x": 1032,
+   "y": 9900,
+   "w": 436,
+   "h": 524,
+   "title": "A hike, another 100 m climbed",
+   "radius": 104
+  },
+  "StillTraining.dc.html": {
+   "x": 1548,
+   "y": 9900,
+   "w": 436,
+   "h": 524,
+   "title": "Still training? Pause, keep going or end",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "Away.dc.html": {
+   "x": 3096,
+   "y": 9900,
+   "w": 436,
+   "h": 524,
+   "title": "New: you have been away",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "FreestyleListening.dc.html": {
+   "x": 0,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "Tap the mic → listening",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "FreestyleHeard.dc.html": {
+   "x": 516,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "Freestyle, what it heard",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "FreestyleCheck.dc.html": {
+   "x": 1032,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "Freestyle, heard but not sure",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "FreestyleMiss.dc.html": {
+   "x": 1548,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "Freestyle, nothing it could use",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "FreestyleQueued.dc.html": {
+   "x": 2064,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "Freestyle, no signal",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "VoiceLog.dc.html": {
+   "x": 2580,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "Tap the log → the voice log",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "VoiceLogEmpty.dc.html": {
+   "x": 3096,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "The voice log, nothing yet",
+   "radius": 104
+  },
+  "VoiceWeight.dc.html": {
+   "x": 3612,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "Said to Siri → a weight",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "VoiceFood.dc.html": {
+   "x": 4128,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "Said to Siri → a meal",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "VoiceRoutine.dc.html": {
+   "x": 4644,
+   "y": 10800,
+   "w": 436,
+   "h": 524,
+   "title": "New: a routine by voice",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "Ready.dc.html": {
+   "x": 0,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Ready → this morning’s verdict",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 516,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Settings → the list",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "SettingsMore.dc.html": {
+   "x": 1032,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Settings, scrolled down",
+   "radius": 104
+  },
+  "SettingsOption.dc.html": {
+   "x": 1548,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Tap a setting → pick one",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "RestDial.dc.html": {
+   "x": 2064,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Rest fallback → the dial",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "BellRack.dc.html": {
+   "x": 2580,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Bells → your rack",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "Unpair.dc.html": {
+   "x": 3096,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Unpair → are you sure?",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "PairWelcome.dc.html": {
+   "x": 3612,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "A watch that is not paired",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "PairPin.dc.html": {
+   "x": 4128,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Pair → your PIN",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "PairPinWrong.dc.html": {
+   "x": 4644,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "The PIN, wrong",
+   "radius": 104
+  },
+  "PairPaired.dc.html": {
+   "x": 5160,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "Paired",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "Complications.dc.html": {
+   "x": 5676,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "On the watch face: one widget, four sizes",
+   "radius": 104
+  },
+  "ComplicationsTrained.dc.html": {
+   "x": 6192,
+   "y": 11700,
+   "w": 436,
+   "h": 524,
+   "title": "On the watch face, after training",
+   "radius": 104
+  },
+  "HikeMenu.dc.html": {
+   "x": 0,
+   "y": 12600,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Hike → open hike or a saved trail",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "HikeMenuEmpty.dc.html": {
+   "x": 516,
+   "y": 12600,
+   "w": 436,
+   "h": 524,
+   "title": "Tap Hike → no saved trails yet",
+   "radius": 104
+  },
+  "WalkSearching.dc.html": {
+   "x": 1032,
+   "y": 12600,
+   "w": 436,
+   "h": 524,
+   "title": "A walk, looking for GPS",
+   "radius": 104
+  },
+  "WalkLost.dc.html": {
+   "x": 1548,
+   "y": 12600,
+   "w": 436,
+   "h": 524,
+   "title": "A walk, GPS lost on the way",
+   "radius": 104
+  },
+  "WalkNoGps.dc.html": {
+   "x": 2064,
+   "y": 12600,
+   "w": 436,
+   "h": 524,
+   "title": "A walk, location not allowed",
+   "radius": 104
+  },
+  "MapLook.dc.html": {
+   "x": 2580,
+   "y": 12600,
+   "w": 436,
+   "h": 524,
+   "title": "New: tap the map → look around",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "EmomPaused.dc.html": {
+   "x": 0,
+   "y": 13500,
+   "w": 436,
+   "h": 524,
+   "title": "EMOM, paused",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "FreestylePaused.dc.html": {
+   "x": 516,
+   "y": 13500,
+   "w": 436,
+   "h": 524,
+   "title": "Freestyle, paused",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "HikePaused.dc.html": {
+   "x": 1032,
+   "y": 13500,
+   "w": 436,
+   "h": 524,
+   "title": "A hike, paused",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "ClimbPaused.dc.html": {
+   "x": 1548,
+   "y": 13500,
+   "w": 436,
+   "h": 524,
+   "title": "The climb in 3D, paused",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "HeartPaused.dc.html": {
+   "x": 2064,
+   "y": 13500,
+   "w": 436,
+   "h": 524,
+   "title": "Heart, paused",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "RopeRestPaused.dc.html": {
+   "x": 2580,
+   "y": 13500,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, paused in a rest",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "RopeOpenPaused.dc.html": {
+   "x": 3096,
+   "y": 13500,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope with no intervals, paused",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "EmomDown.dc.html": {
+   "x": 0,
+   "y": 14400,
+   "w": 436,
+   "h": 524,
+   "title": "EMOM, wrist down",
+   "radius": 104
+  },
+  "FreestyleDown.dc.html": {
+   "x": 516,
+   "y": 14400,
+   "w": 436,
+   "h": 524,
+   "title": "Freestyle, wrist down",
+   "radius": 104
+  },
+  "HikeDown.dc.html": {
+   "x": 1032,
+   "y": 14400,
+   "w": 436,
+   "h": 524,
+   "title": "A hike, wrist down",
+   "radius": 104
+  },
+  "ClimbDown.dc.html": {
+   "x": 1548,
+   "y": 14400,
+   "w": 436,
+   "h": 524,
+   "title": "The climb in 3D, wrist down",
+   "radius": 104
+  },
+  "HeartDown.dc.html": {
+   "x": 2064,
+   "y": 14400,
+   "w": 436,
+   "h": 524,
+   "title": "Heart, wrist down",
+   "radius": 104
+  },
+  "RopeRestDown.dc.html": {
+   "x": 2580,
+   "y": 14400,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope rest, wrist down",
+   "radius": 104
+  },
+  "RopeOpenDown.dc.html": {
+   "x": 3096,
+   "y": 14400,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope with no intervals, wrist down",
+   "radius": 104
+  },
+  "PausedDown.dc.html": {
+   "x": 3612,
+   "y": 14400,
+   "w": 436,
+   "h": 524,
+   "title": "Paused, wrist down",
+   "radius": 104
+  },
+  "RopeBig.dc.html": {
+   "x": 0,
+   "y": 15300,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, past 9,999 jumps",
+   "radius": 104
+  },
+  "RopeOpenBig.dc.html": {
+   "x": 516,
+   "y": 15300,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope with no intervals, past 9,999 jumps",
+   "radius": 104
+  },
+  "RopeNoEnd.dc.html": {
+   "x": 1032,
+   "y": 15300,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, intervals with no end",
+   "radius": 104
+  },
+  "RopeNoSensor.dc.html": {
+   "x": 1548,
+   "y": 15300,
+   "w": 436,
+   "h": 524,
+   "title": "Jump rope, no motion from the watch",
+   "radius": 104
+  },
+  "WeightsHeavy.dc.html": {
+   "x": 2064,
+   "y": 15300,
+   "w": 436,
+   "h": 524,
+   "title": "Weights, three digits",
+   "radius": 104
+  },
+  "KettlebellFree.dc.html": {
+   "x": 2580,
+   "y": 15300,
+   "w": 436,
+   "h": 524,
+   "title": "Kettlebell free session",
+   "radius": 104
+  },
+  "RunSlow.dc.html": {
+   "x": 3096,
+   "y": 15300,
+   "w": 436,
+   "h": 524,
+   "title": "Trail run, a slow kilometre",
+   "radius": 104
+  },
+  "WalkStill.dc.html": {
+   "x": 2064,
+   "y": 9900,
+   "w": 436,
+   "h": 524,
+   "title": "Still training? on a walk",
+   "radius": 104,
+   "is_interactive": true
+  },
+  "WalkAgain.dc.html": {
+   "x": 2580,
+   "y": 9900,
+   "w": 436,
+   "h": 524,
+   "title": "New: walking again?",
+   "radius": 104,
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HomeMore.dc.html",
+  "Routine.dc.html",
+  "Live.dc.html",
+  "Emom.dc.html",
+  "EmomLast.dc.html",
+  "Freestyle.dc.html",
+  "Controls.dc.html",
+  "WristDown.dc.html",
+  "Walk.dc.html",
+  "Hike.dc.html",
+  "HikeClimb.dc.html",
+  "Heart.dc.html",
+  "RopeSetup.dc.html",
+  "Rope.dc.html",
+  "RopeRest.dc.html",
+  "RopeOpen.dc.html",
+  "RopeCount.dc.html",
+  "Weights.dc.html",
+  "WeightsBest.dc.html",
+  "WeightsMove.dc.html",
+  "Treadmill.dc.html",
+  "Run.dc.html",
+  "RunSplit.dc.html",
+  "ControlsPaused.dc.html",
+  "LivePaused.dc.html",
+  "RopePaused.dc.html",
+  "WeightsPaused.dc.html",
+  "TreadmillPaused.dc.html",
+  "WalkPaused.dc.html",
+  "RunPaused.dc.html",
+  "RopeDown.dc.html",
+  "WeightsDown.dc.html",
+  "TreadmillDown.dc.html",
+  "WalkDown.dc.html",
+  "RunDown.dc.html",
+  "Summary.dc.html",
+  "Match.dc.html",
+  "Finish.dc.html",
+  "FinishSaving.dc.html",
+  "FinishFailed.dc.html",
+  "FinishDiscard.dc.html",
+  "Recovery.dc.html",
+  "RecoveryResult.dc.html",
+  "SaveTrack.dc.html",
+  "SaveTrackNew.dc.html",
+  "SaveTrackSaved.dc.html",
+  "SummaryMore.dc.html",
+  "SummaryCards.dc.html",
+  "SummaryEnd.dc.html",
+  "SummaryRope.dc.html",
+  "SummaryVoice.dc.html",
+  "SummaryTape.dc.html",
+  "SummaryOffline.dc.html",
+  "SummaryStreak.dc.html",
+  "RoutineList.dc.html",
+  "RoutineListEmpty.dc.html",
+  "RoutineWeight.dc.html",
+  "Countdown.dc.html",
+  "LiveRest.dc.html",
+  "LiveGo.dc.html",
+  "LiveZone.dc.html",
+  "EmomHalfway.dc.html",
+  "HikeCrest.dc.html",
+  "StillTraining.dc.html",
+  "WalkStill.dc.html",
+  "WalkAgain.dc.html",
+  "Away.dc.html",
+  "FreestyleListening.dc.html",
+  "FreestyleHeard.dc.html",
+  "FreestyleCheck.dc.html",
+  "FreestyleMiss.dc.html",
+  "FreestyleQueued.dc.html",
+  "VoiceLog.dc.html",
+  "VoiceLogEmpty.dc.html",
+  "VoiceWeight.dc.html",
+  "VoiceFood.dc.html",
+  "VoiceRoutine.dc.html",
+  "Ready.dc.html",
+  "Settings.dc.html",
+  "SettingsMore.dc.html",
+  "SettingsOption.dc.html",
+  "RestDial.dc.html",
+  "BellRack.dc.html",
+  "Unpair.dc.html",
+  "PairWelcome.dc.html",
+  "PairPin.dc.html",
+  "PairPinWrong.dc.html",
+  "PairPaired.dc.html",
+  "Complications.dc.html",
+  "ComplicationsTrained.dc.html",
+  "HikeMenu.dc.html",
+  "HikeMenuEmpty.dc.html",
+  "WalkSearching.dc.html",
+  "WalkLost.dc.html",
+  "WalkNoGps.dc.html",
+  "MapLook.dc.html",
+  "EmomPaused.dc.html",
+  "FreestylePaused.dc.html",
+  "HikePaused.dc.html",
+  "ClimbPaused.dc.html",
+  "HeartPaused.dc.html",
+  "RopeRestPaused.dc.html",
+  "RopeOpenPaused.dc.html",
+  "EmomDown.dc.html",
+  "FreestyleDown.dc.html",
+  "HikeDown.dc.html",
+  "ClimbDown.dc.html",
+  "HeartDown.dc.html",
+  "RopeRestDown.dc.html",
+  "RopeOpenDown.dc.html",
+  "PausedDown.dc.html",
+  "RopeBig.dc.html",
+  "RopeOpenBig.dc.html",
+  "RopeNoEnd.dc.html",
+  "RopeNoSensor.dc.html",
+  "WeightsHeavy.dc.html",
+  "KettlebellFree.dc.html",
+  "RunSlow.dc.html"
+ ],
+ "notes": {
+  "row-a": {
+   "x": 0,
+   "y": -300,
+   "text": "Before a workout",
+   "kind": "title1",
+   "maxW": 1468
+  },
+  "row-b": {
+   "x": 0,
+   "y": 600,
+   "text": "During",
+   "kind": "title1",
+   "maxW": 3016
+  },
+  "row-d": {
+   "x": 0,
+   "y": 1500,
+   "text": "Outdoors: walking and hiking",
+   "kind": "title1",
+   "maxW": 1984
+  },
+  "row-c": {
+   "x": 0,
+   "y": 6900,
+   "text": "After: save or discard, recover, save the track",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "why": {
+   "x": 1556,
+   "y": 0,
+   "w": 640,
+   "size": "m",
+   "text": "You picked colour first on 1 December. Drawn for your watch: a Series 8, 45 mm, shown at twice its size.\n\nNew from your notes: Home has two tiles in a row and scrolls, so long names like Treadmill fit. Trail run, Weights and Settings are on it now. Treadmill and Trail run now open faces of their own, so every workout tile leads somewhere.\n\nThe smallest text on every board is now the size the watch really shows. The watch enlarges anything smaller, which is why names were spilling.\n\n3 December: every screen of the watch is drawn now and they are joined up. Press Play on Home and use it like the watch. Tap a tile, the count runs, the workout starts. The dots at the right edge of a workout turn the page. End takes you through save, recovery and the summary, and back Home.\n\nThe Ready chip beside Train is today’s way in to the readiness screen, kept. Say if you want it somewhere else."
+  },
+  "out": {
+   "x": 2064,
+   "y": 1800,
+   "w": 440,
+   "size": "m",
+   "text": "The map here is a drawing that stands in for Apple's real map, the one your watch already shows. Your pink line, the saved trail ahead and the GPS dot are the real parts.\n\nTilted map: Apple's map can be tilted on a watch. Whether it also shows real hills in 3D on a watch is not tested yet.\n\nThe 3D climb needs no map. It is drawn from the GPS and height the watch already records, so it works with no signal.\n\nThe heartbeat line is an animation paced by your heart rate. It is not a medical reading.\n\nThe map face now carries all of it: distance, time, calories, pace, climb, steps and heart. Zone time stays one swipe over, on the heart page."
+  },
+  "emom": {
+   "x": 3096,
+   "y": 900,
+   "w": 440,
+   "size": "m",
+   "text": "EMOM, the last five seconds: the number grows, the ring pulses, and the watch ticks and taps your wrist once a second.\n\nWith the watch on silent you keep the tap and lose the tick. That is how Apple's watch normally behaves. It is not tested on yours yet."
+  },
+  "three": {
+   "x": 3556,
+   "y": 900,
+   "w": 440,
+   "size": "m",
+   "text": "Your three figures, from your note on 2 December: calories, heart and steps.\n\nHeart and calories are now on every workout face, wrist down included. Steps are on the faces where you travel on foot (walk, hike, the climb, the heart page), on Freestyle and on the summary.\n\nNothing was taken off to make room.\n\nNot on yet: steps on the kettlebell faces (Rounds and EMOM). Say if you want them there too.\n\nFrom your note on the walk face: the heart is now one piece on every workout face. The beating heart, the number, the moving line and the zone (Z1 to Z5), all in time with your heart rate. Wrist down keeps the still number, because the watch redraws once a second there."
+  },
+  "row-e": {
+   "x": 0,
+   "y": 2400,
+   "text": "Jump rope",
+   "kind": "title1",
+   "maxW": 2500
+  },
+  "row-f": {
+   "x": 0,
+   "y": 3300,
+   "text": "Weights",
+   "kind": "title1",
+   "maxW": 1468
+  },
+  "rope": {
+   "x": 2580,
+   "y": 2700,
+   "w": 440,
+   "size": "m",
+   "text": "Jump rope has its own face now. The ring counts the round down and the word says Jump or Rest. While you rest the whole face goes darker, so you can tell without reading. The last three seconds of a rest pulse, in time with the taps the watch already gives.\n\nThe strip at the bottom is your rounds, one mark each.\n\nSet-up: tap jump, rest or rounds, then − or +. The total works itself out between the two buttons. It all works in Play.\n\nNew on 2 December, your call (\"Show it\"): the watch's own jump count is on the face while you jump. The ~ in front says it is the watch's guess from your wrist. It counts turns of the rope, holds still while you rest, and will be off after a trip or a double under.\n\nThe count you type afterwards is still yours, on bigger keys, and starts empty."
+  },
+  "weights": {
+   "x": 1548,
+   "y": 3600,
+   "w": 440,
+   "size": "m",
+   "text": "Weights has its own face, built around the dial. Turn the crown and the weight rolls, 2.5 kg a click. In Play, tap the weight above or below the middle one.\n\nReps are − and +. Log set is the one white button. Heart, calories and sets sit above it.\n\nThe line under the dial says how far you are from your best. Beat it and the watch tells you, as it does today.\n\nThe mic logs a set by voice, as it does today. What it heard, and undo, are drawn on Freestyle in the Voice row. The same pieces are not drawn on this face yet."
+  },
+  "row-g": {
+   "x": 0,
+   "y": 4200,
+   "text": "Treadmill and trail run",
+   "kind": "title1",
+   "maxW": 1468
+  },
+  "tread": {
+   "x": 1548,
+   "y": 4500,
+   "w": 440,
+   "size": "m",
+   "text": "Treadmill has its own face: a belt moving towards you. The two marks are your footfalls, landing at your step rate, and the line above says how many steps a minute.\n\nThe belt is an animation paced by your steps. It is not the machine's speed. Distance and pace indoors are the watch's estimate from your arm swing, so they can differ from the treadmill's own display.\n\nTrail run: the same map as a hike, but the big number is your pace right now, not distance. Distance moves to the first box. A white dot marks each kilometre on your line.\n\nA kilometre done: the card the watch shows today, in the new look, with a tap on the wrist. In Play it drops in after about eight seconds.\n\nBoth keep the heart page one swipe over. The trail run keeps the 3D climb too."
+  },
+  "row-h": {
+   "x": 0,
+   "y": 5100,
+   "text": "Paused",
+   "kind": "title1",
+   "maxW": 1468
+  },
+  "row-i": {
+   "x": 0,
+   "y": 6000,
+   "text": "Wrist down",
+   "kind": "title1",
+   "maxW": 1468
+  },
+  "paused": {
+   "x": 3612,
+   "y": 5400,
+   "w": 440,
+   "size": "m",
+   "text": "Paused. One rule on every face: the colour drains, the top left says Paused, and everything that has stopped counting goes faint. Your heart stays bright and keeps beating, because it is the one thing still live, so you can watch it come down.\n\nResume is on the face now (your call, 3 December). It is the one white button on a paused face. Press Play on any of these and tap it: the face wakes up. It is still on the swipe page too, which is where you pause. Resume gives the start tap on your wrist, as today.\n\nWhere it sits. Rounds: in Done's place, so you resume first, then mark the move done. Jump rope: under the ring, and Jump or Rest moves inside the ring. Weights: beside Log set, which goes quiet but still works. Treadmill, walk and trail run: just above the big number, over the near end of the belt or map.\n\nTimers hold where they were. Outdoors and on the treadmill the pace shows dashes and the distance says held, as today.\n\nNew: Rounds, EMOM and Weights show nothing at all today when you pause. Here they follow the same rule.\n\nTo weigh: a stray touch on a paused face can now resume the workout. The lock on the swipe page still stops that.\n\nEMOM, Freestyle, the hike, the climb, the heart page and the other two jump rope faces are in their own row further down."
+  },
+  "down": {
+   "x": 2580,
+   "y": 6300,
+   "w": 440,
+   "size": "m",
+   "text": "Wrist down. Every face goes to black with thin lines and grey numbers, and updates once a second. Nothing moves: the heart is still, the belt is still, the map stops pulsing. Things stay where they were, so your eye finds them at a glance.\n\nJump rope: a thin ring, the seconds left, Jump or Rest, and the watch's jump count.\n\nWeights: the move and what is loaded. Today this face stays fully lit when your wrist drops, so this is new.\n\nTreadmill: the belt as still lines.\n\nWalk and trail run: the map becomes thin lines with your route on it, in the same place as when your wrist is up. Today the route jumps to a flat drawing.\n\nLeft out with the wrist down: metres climbed, steps a minute and the GPS dot. They come back when you raise your wrist.\n\nRounds, wrist down, is up in the During row. It now shows your zone too. The other faces are in their own row further down."
+  },
+  "s-row-c": {
+   "x": 4652,
+   "y": 7200,
+   "w": 440,
+   "size": "m",
+   "text": "Finishing. End goes straight to this screen, with no “are you sure”, as today. Discard does ask first, as today.\n\nSave runs the chain: the minute of recovery, then “save this track?” after a walk, run or hike, then the summary, then Home. Skip works at each step. In Play the recovery minute takes about three seconds.\n\nDifferent from today: before you save, this screen shows the headline figures and the two buttons. Today the whole summary already scrolls here. Your call."
+  },
+  "row-r": {
+   "x": 0,
+   "y": 7800,
+   "text": "After: the summary",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-r": {
+   "x": 5168,
+   "y": 8100,
+   "w": 440,
+   "size": "m",
+   "text": "The summary scrolls. The first board is the one you approved. The boards beside it show the rest of it, and what other workouts add: jump rope, Freestyle, an EMOM, no signal, a streak day. In Play, scroll over it or tap the bar at the right edge.\n\nToday only two cards ever show. Here they all show and you scroll.\n\nAfter a Freestyle today the summary leaves by itself after a second and a half. Here it waits, because “Which routine was this?” needs an answer."
+  },
+  "row-j": {
+   "x": 0,
+   "y": 8700,
+   "text": "The rest of a routine",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-j": {
+   "x": 3104,
+   "y": 9000,
+   "w": 440,
+   "size": "m",
+   "text": "The rest of a routine. Routines opens your list, a routine opens its page, a weight opens the dial for today. Start runs the 3, 2, 1. The same count runs before every workout, as today.\n\nRest between rounds: the ring, the seconds, what comes next, and Skip. The last three seconds pulse, then Go, then the next round. In Play each Done moves the clock on about two minutes and a rest lasts ten seconds.\n\nAs today: a rest keeps counting if you pause during it.\n\nTo rule on: the weight is set per round here. Today’s watch sets it per exercise."
+  },
+  "row-k": {
+   "x": 0,
+   "y": 9600,
+   "text": "Moments",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-k": {
+   "x": 3612,
+   "y": 9900,
+   "w": 440,
+   "size": "m",
+   "text": "Moments. A new heart zone: a soft glow, and the zone turns into a chip for a moment. Today it is a glow with no words. Halfway through an EMOM: the same white card as the kilometre split. On a hike the climb number turns coral at every 100 m, as today.\n\nStill training? has its own note, to the right.\n\nNew, not in today’s watch: “You have been away”. A proposal. The words are mine, so they are yours to change."
+  },
+  "row-l": {
+   "x": 0,
+   "y": 10500,
+   "text": "Voice",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-l": {
+   "x": 5168,
+   "y": 10800,
+   "w": 440,
+   "size": "m",
+   "text": "Voice. The mic is on Freestyle, as today. Tap it: listening, then what it heard, with Undo. A set is logged at once with no confirm step, as today. Not sure: it still logs, marked “check”. No signal: saved and added later. Tap the mic again in Play to see each case.\n\nThe log opens everything it heard. Tap an entry to remove it or put it back.\n\nWeight and meal cards come from Siri, as today. Two faults are drawn as they are: Edit only closes the card, and a weight you log here waits in a queue that is never sent.\n\nNew, not in today’s watch: starting a routine by voice. A proposal.\n\nNot drawn: the same banner on the Weights face."
+  },
+  "row-m": {
+   "x": 0,
+   "y": 11400,
+   "text": "Settings, readiness, pairing and the watch face",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-m": {
+   "x": 6716,
+   "y": 11700,
+   "w": 440,
+   "size": "m",
+   "text": "Settings is one list, the same nine rows as today. Each row that opens something is drawn beside it. Two rows do nothing on today’s watch (Auto-pause, and kg or lb). They are drawn as they are.\n\nPairing is three screens and happens once. In Play any four digits pair.\n\nThe watch face: one Pitaya widget in four sizes, drawn together on a stand-in face. No real face holds all four. Its “days” number is your food-log streak today, not training days."
+  },
+  "row-n": {
+   "x": 0,
+   "y": 12300,
+   "text": "Outdoors: the rest",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-n": {
+   "x": 3104,
+   "y": 12600,
+   "w": 440,
+   "size": "m",
+   "text": "Only Hike has a menu. A saved trail starts the same hike, follows that trail, and skips “save this track?” at the end.\n\nThe GPS label has three states today and all are drawn: GPS, Searching (no fix yet, or lost on the way) and No GPS (location not allowed). The map never goes away. There is no “weak signal” state in today’s watch.\n\nNew, not in today’s watch: look around. You asked twice to zoom out and see the map around you. Tap the map on a walk. On the wrist the crown zooms and a finger drags; in Play use minus and plus, and tap an edge of the map to move it."
+  },
+  "row-o": {
+   "x": 0,
+   "y": 13200,
+   "text": "Paused: the other faces",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-o": {
+   "x": 3620,
+   "y": 13500,
+   "w": 440,
+   "size": "m",
+   "text": "The same rule as the paused faces you approved. On EMOM and Heart there is no picture to put Resume over, so it joins the bottom row, as on Rounds. On the hike and the 3D climb it sits over the picture, as on the walk.\n\nFreestyle has no Pause at all today. This face follows from giving it the end, pause, lock page.\n\nOutdoors the face says the distance is held. Today’s watch keeps adding GPS distance while paused. That is a fault to fix in the watch."
+  },
+  "row-p": {
+   "x": 0,
+   "y": 14100,
+   "text": "Wrist down: the other faces",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-p": {
+   "x": 4136,
+   "y": 14400,
+   "w": 440,
+   "size": "m",
+   "text": "The same wrist-down rule. EMOM keeps the seconds left in the minute. Today the watch swaps that for the total time. Your call.\n\nThe hike’s map keeps pace, steps and heart, as the walk’s does. The climb figure is on the climb page.\n\nPaused with the wrist down has no Resume: a touch wakes the screen first."
+  },
+  "row-q": {
+   "x": 0,
+   "y": 15000,
+   "text": "Awkward cases",
+   "kind": "title1",
+   "maxW": 952
+  },
+  "s-row-q": {
+   "x": 3620,
+   "y": 15300,
+   "w": 440,
+   "size": "m",
+   "text": "Awkward cases. Past 9,999 jumps the count shortens to ~10.1k, the way steps do. Intervals with no end: the round number alone. No motion from the watch: the jump count is left off, with no message, as today.\n\n197.5 kg fits the dial. Kettlebell free session: the dial stops at your bells. Nothing on today’s watch opens it, so it needs a way in.\n\nA slow kilometre: 12:48 fits, and the card says slower.\n\nNot drawn: the 41 mm watch."
+  },
+  "play": {
+   "x": 2216,
+   "y": 0,
+   "w": 440,
+   "size": "m",
+   "text": "Where Play is not your wrist.\n\nThe crown: the page dots, minus and plus, or a tap above or below a number stand in for it. Lists scroll as they do on the watch.\n\nTime: a rest runs ten seconds and the recovery minute runs about three, so you see what comes next.\n\nA screen can only move on by itself within about five seconds of your last tap. If one waits (the recovery result, the end of a jump rope plan), tap it.\n\nThe clock on a face holds while you look at another page, and each page shows its own example numbers.\n\nThe count before a start cannot be skipped on your watch. In Play a tap skips it.\n\nTaps on the wrist and sounds are described in these notes, not played.\n\nA workout page reached by the dots knows which workout it belongs to. Opened on its own it shows its example."
+  },
+  "s-idle": {
+   "x": 4072,
+   "y": 9900,
+   "w": 660,
+   "size": "m",
+   "text": "Still training? From your note on 3 December: it now asks pause or stop. Three choices: Pause, Keep going, End workout. Pause is the bright one. It comes with a tap on the wrist after the quiet time you set in Settings (5, 8 or 12 minutes), on every kind of workout. Press Play and tap each one.\n\nYour question, stop or pause: pause. It stays one walk with one map, and the break is left out of your time and pace. End when you are done for the day.\n\nNew, a proposal: Walking again? When a paused walk starts moving, the watch taps you and offers Resume, so a pause is never left on by mistake.\n\nYours to rule: should Pause also take out the minutes you had already stood still? And which button is the bright one."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Pitaya",
+   "namespace": "pitaya",
+   "artifact": "https://claude.ai/artifact/6e2pxDUCNvMPtT581Hc2ic",
+   "version": "1796156587-bb95",
+   "copiedAt": "2026-12-01T17:10:00Z"
+  }
+ ]
+}

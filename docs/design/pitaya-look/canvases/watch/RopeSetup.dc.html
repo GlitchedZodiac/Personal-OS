@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, jump rope before it starts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.sm{flex:1;min-width:0;height:76px;border:0;border-radius:12px;color:#FFFFFF;font-family:'Inter',system-ui,sans-serif;font-size:24px;line-height:28px;font-weight:700;padding:0;cursor:pointer}
+.st{flex:1;min-width:0;height:92px;border:0;border-radius:12px;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Inter',system-ui,sans-serif;font-size:24px;line-height:28px;font-weight:600;padding:0;cursor:pointer}
+.st b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:36px;line-height:38px;font-weight:700;font-variant-numeric:tabular-nums}
+.sp{width:76px;height:76px;flex:none;border:0;border-radius:50%;background:var(--panel);color:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="s-rope" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" d="M12.33 4.89C6.77 5.62 2.36 9.22 2.36 13.72c0 3.89 3.26 6.43 7.54 6.43 4.19 0 7.57-2.65 7.57-6.16 0-3.05-2.68-5.1-5.89-5.1-3.13 0-5.52 1.98-5.52 4.41 0 2.24 1.95 3.71 4.34 3.71 2.64 0 3.04-2.74 5.17-4.03"></path><g transform="rotate(77 16.22 4.05)"><rect x="14.62" y="0.15" width="3.2" height="7.8" rx="1.26"></rect></g><g transform="rotate(62 18.83 11.15)"><rect x="17.26" y="7.23" width="3.14" height="7.84" rx="1.2"></rect></g></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg width="24" height="24" aria-hidden="true"><use href="#s-rope"></use></svg>Jump rope</a>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div role="group" aria-label="How to jump" style="margin-top: 8px; display: flex; gap: 6px">
+<button type="button" class="sm" aria-pressed="{{ intOn }}" onClick="{{ setInt }}" style="background: {{ intBg }}; box-shadow: {{ intRing }}">Intervals</button>
+<button type="button" class="sm" aria-pressed="{{ contOn }}" onClick="{{ setCont }}" style="background: {{ contBg }}; box-shadow: {{ contRing }}">Continuous</button>
+</div>
+
+<div style="margin-top: 8px; display: {{ intDisplay }}; gap: 6px">
+<button type="button" class="st" aria-pressed="{{ on0 }}" onClick="{{ pick0 }}" style="background: {{ bg0 }}; box-shadow: {{ ring0 }}"><b>{{ workV }}</b>jump</button>
+<button type="button" class="st" aria-pressed="{{ on1 }}" onClick="{{ pick1 }}" style="background: {{ bg1 }}; box-shadow: {{ ring1 }}"><b>{{ restV }}</b>rest</button>
+<button type="button" class="st" aria-pressed="{{ on2 }}" onClick="{{ pick2 }}" style="background: {{ bg2 }}; box-shadow: {{ ring2 }}"><b>{{ roundsV }}</b>rounds</button>
+</div>
+
+<div style="margin-top: 8px; display: {{ intDisplay }}; align-items: center; gap: 8px">
+<button type="button" class="sp" aria-label="{{ lessLabel }}" onClick="{{ minus }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"></path></svg></button>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap"><span>{{ planA }}</span><span>{{ planB }}</span></span>
+<button type="button" class="sp" aria-label="{{ moreLabel }}" onClick="{{ plus }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"></path></svg></button>
+</div>
+
+<div style="margin-top: 8px; height: 176px; display: {{ contDisplay }}; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center">
+<span class="sg" style="font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em">No intervals</span>
+<span style="font-size: 24px; line-height: 30px; font-weight: 600">Jump until you end it.</span>
+</div>
+
+<a href="Countdown.dc.html" onClick="{{ goInt }}" class="sg" style="margin: 10px 14px 0; flex: none; height: 76px; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ intDisplay }}; align-items: center; justify-content: center; gap: 12px; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#8C2F51" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"></path></svg>Start</a>
+<a href="Countdown.dc.html" onClick="{{ goCont }}" class="sg" style="margin: 10px 14px 0; flex: none; height: 76px; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ contDisplay }}; align-items: center; justify-content: center; gap: 12px; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#8C2F51" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"></path></svg>Start</a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const cont = !!s.cont;
+const sel = s.sel || 0;
+const work = s.work === undefined ? 30 : s.work;
+const rest = s.rest === undefined ? 30 : s.rest;
+const rounds = s.rounds === undefined ? 20 : s.rounds;
+const clock = (n) => Math.floor(n / 60) + ':' + (n % 60 < 10 ? '0' : '') + (n % 60);
+const names = ['jump time', 'rest time', 'rounds'];
+const ON = 'rgba(46,12,44,0.55)';
+const OFF = 'rgba(46,12,44,0.3)';
+const RING = 'inset 0 0 0 3px #FFFFFF';
+const hand = {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const start = (to) => pass('Countdown.dc.html', { to: to, kind: 'rope', pages: [to, 'Heart.dc.html', 'Controls.dc.html'], paused: false, ropeWork: work, ropeRest: rest, ropeRounds: rounds });
+const step = (d) => {
+if (sel === 0) this.setState({ work: Math.max(10, Math.min(600, work + 5 * d)) });
+if (sel === 1) this.setState({ rest: Math.max(0, Math.min(600, rest + 5 * d)) });
+if (sel === 2) this.setState({ rounds: Math.max(0, Math.min(99, rounds + d)) });
+};
+return {
+intOn: cont ? 'false' : 'true',
+contOn: cont ? 'true' : 'false',
+intBg: cont ? OFF : ON,
+contBg: cont ? ON : OFF,
+intRing: cont ? 'none' : RING,
+contRing: cont ? RING : 'none',
+goInt: start('Rope.dc.html'),
+goCont: start('RopeOpen.dc.html'),
+setInt: () => this.setState({ cont: false }),
+setCont: () => this.setState({ cont: true }),
+intDisplay: cont ? 'none' : 'flex',
+contDisplay: cont ? 'flex' : 'none',
+workV: work + 's',
+restV: rest + 's',
+roundsV: rounds === 0 ? 'open' : String(rounds),
+on0: sel === 0 ? 'true' : 'false',
+on1: sel === 1 ? 'true' : 'false',
+on2: sel === 2 ? 'true' : 'false',
+bg0: sel === 0 ? ON : OFF,
+bg1: sel === 1 ? ON : OFF,
+bg2: sel === 2 ? ON : OFF,
+ring0: sel === 0 ? RING : 'none',
+ring1: sel === 1 ? RING : 'none',
+ring2: sel === 2 ? RING : 'none',
+pick0: () => this.setState({ sel: 0 }),
+pick1: () => this.setState({ sel: 1 }),
+pick2: () => this.setState({ sel: 2 }),
+minus: () => step(-1),
+plus: () => step(1),
+lessLabel: 'Less ' + names[sel],
+moreLabel: 'More ' + names[sel],
+planA: rounds === 0 ? work + '/' + rest : clock(rounds * (work + rest)) + ' total',
+planB: rounds === 0 ? 'until you end' : clock(rounds * work) + ' jumping'
+};
+}
+}
+</script>
+</body>
+</html>

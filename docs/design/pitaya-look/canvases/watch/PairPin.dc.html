@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, enter your PIN</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.ky{height:68px;border:0;border-radius:12px;background:var(--panel);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:34px;line-height:38px;font-weight:700;padding:0;cursor:pointer}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sp{transform-origin:center;animation:sp 0.9s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="pin-done" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-done-pin-done" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round" d="m7.04 12.34 3.3 3.37 6.81-7.18"></path></g></mask></defs><g mask="url(#pitaya-done-pin-done)"><circle cx="12" cy="12" r="9.95"></circle></g></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: flex-end">
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div class="sg" aria-live="polite" style="height: 52px; flex: none; display: flex; align-items: center; justify-content: center; font-size: {{ showSize }}; line-height: 52px; font-weight: 700; letter-spacing: {{ showGap }}; font-variant-numeric: tabular-nums; white-space: nowrap">{{ show }}</div>
+<div aria-live="assertive" style="height: 30px; flex: none; display: flex; align-items: center; justify-content: center"><span style="display: {{ errShow }}; height: 30px; padding: 0 12px; border-radius: 8px; background: rgba(46,12,44,0.55); align-items: center; font-size: 24px; line-height: 28px; font-weight: 700; white-space: nowrap">{{ err }}</span></div>
+
+<div style="margin-top: 2px; padding: 0 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px">
+<button type="button" class="ky" onClick="{{ k1 }}">1</button>
+<button type="button" class="ky" onClick="{{ k2 }}">2</button>
+<button type="button" class="ky" onClick="{{ k3 }}">3</button>
+<button type="button" class="ky" onClick="{{ k4 }}">4</button>
+<button type="button" class="ky" onClick="{{ k5 }}">5</button>
+<button type="button" class="ky" onClick="{{ k6 }}">6</button>
+<button type="button" class="ky" onClick="{{ k7 }}">7</button>
+<button type="button" class="ky" onClick="{{ k8 }}">8</button>
+<button type="button" class="ky" onClick="{{ k9 }}">9</button>
+<button type="button" class="ky" aria-label="Delete the last digit" onClick="{{ back }}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="opacity: {{ backO }}"><path d="M9.2 5.5h9.3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9.2a2 2 0 0 1-1.5-.68L3.2 12l4.5-5.82a2 2 0 0 1 1.5-.68Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path><path d="m11.4 9.6 4.8 4.8m0-4.8-4.8 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+<button type="button" class="ky" onClick="{{ k0 }}">0</button>
+<button type="button" class="ky" aria-label="Pair with this PIN" onClick="{{ ok }}" style="background: {{ okBg }}; color: {{ okInk }}; box-shadow: {{ okShadow }}"><svg width="40" height="40" aria-hidden="true"><use href="#pin-done"></use></svg></button>
+</div>
+
+<a data-go="pin" ref="{{ goRef }}" href="PairPaired.dc.html" onClick="{{ toPaired }}" style="position: absolute; left: 0; top: 0; width: 396px; height: 484px; display: {{ veil }}; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(46,12,44,0.82); color: #FFFFFF; text-decoration: none; font-size: 28px; line-height: 32px; font-weight: 600"><svg class="sp" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="22" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="6"></circle><path d="M28 6a22 22 0 0 1 22 22" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path></svg>Pairing…</a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wrong":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearTimeout(this.pairT);
+clearTimeout(this.tidyT);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'PairPin.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+clearTimeout(this.pairT);
+this.setState({ digits: '', err: '', pairing: false });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props;
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const digits = s.digits === undefined ? (p.wrong ? '4071' : '') : s.digits;
+const err = s.err === undefined ? (p.wrong ? 'Wrong PIN' : '') : s.err;
+const pairing = !!s.pairing;
+const ready = digits.length >= 4;
+const key = (d) => () => { if (digits.length < 8) this.setState({ digits: digits + d, err: '' }); else this.setState({ err: '' }); };
+return {
+show: digits === '' ? 'Enter PIN' : digits,
+showSize: digits === '' ? '28px' : '44px',
+showGap: digits === '' ? '0' : '0.08em',
+err: err,
+errShow: err ? 'flex' : 'none',
+k1: key('1'), k2: key('2'), k3: key('3'), k4: key('4'), k5: key('5'),
+k6: key('6'), k7: key('7'), k8: key('8'), k9: key('9'), k0: key('0'),
+back: () => this.setState({ digits: digits.slice(0, -1), err: '' }),
+backO: digits === '' ? 0.4 : 1,
+ok: () => {
+if (!ready || pairing) return;
+this.setState({ pairing: true, err: '' });
+clearTimeout(this.pairT);
+this.pairT = setTimeout(() => {
+const a = this.goEl || document.querySelector('a[data-go="pin"]');
+if (a) a.click();
+this.tidyT = setTimeout(() => this.setState({ digits: '', pairing: false }), 800);
+}, 1400);
+},
+okBg: ready ? '#FFFFFF' : 'rgba(46,12,44,0.3)',
+okInk: ready ? '#8C2F51' : '#FFFFFF',
+okShadow: ready ? '0 8px 20px rgba(46,12,44,0.35)' : 'none',
+veil: pairing ? 'flex' : 'none',
+goRef: (el) => { this.goEl = el; },
+toPaired: pass('PairPaired.dc.html', {})
+};
+}
+}
+</script>
+</body>
+</html>

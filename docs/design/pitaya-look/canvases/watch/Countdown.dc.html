@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, the count before a start</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+@keyframes cda{0%{transform:scale(1.5);opacity:0}35%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes cdb{0%{transform:scale(1.5);opacity:0}35%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+.cda{animation:cda 0.9s ease-out both}
+.cdb{animation:cdb 0.9s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column; align-items: center">
+
+<div style="align-self: stretch; height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">Get ready</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div style="position: relative; margin-top: 34px; width: 280px; height: 280px; flex: none">
+<svg width="280" height="280" viewBox="0 0 280 280" fill="none" role="img" aria-label="Starting in 3, 2, 1" style="transform: rotate(-90deg); overflow: visible"><circle cx="140" cy="140" r="130" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="16"></circle><circle cx="140" cy="140" r="130" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" style="stroke-dasharray: {{ arc }} 816.8; transition: stroke-dasharray 900ms linear; filter: drop-shadow(0 0 9px rgba(255,255,255,0.85))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 280px; height: 280px; display: flex; align-items: center; justify-content: center">
+<span class="sg {{ pop }}" aria-live="assertive" style="font-size: 168px; line-height: 168px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">{{ n }}</span>
+</div>
+</div>
+
+<a data-go="countdown" ref="{{ goRef }}" href="{{ to }}" onClick="{{ carry }}" aria-label="Start" style="position: absolute; left: 0; top: 0; width: 396px; height: 484px; text-decoration: none"></a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearInterval(this.timer);
+}
+arrive() {
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Countdown.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+clearInterval(this.timer);
+this.setState({ k: 0 });
+this.timer = setInterval(() => {
+const s = this.state || {};
+const k = (s.k || 0) + 1;
+if (k >= 3) {
+clearInterval(this.timer);
+const a = this.goEl || document.querySelector('a[data-go="countdown"]');
+if (a) a.click();
+return;
+}
+this.setState({ k: k });
+}, 900);
+}
+renderVals() {
+const s = this.state || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const k = s.k || 0;
+const to = hand.to || 'Live.dc.html';
+return {
+n: 3 - k,
+arc: ((3 - k) / 3 * 816.8).toFixed(1),
+pop: k % 2 === 0 ? 'cda' : 'cdb',
+to: to,
+carry: pass(to, { fresh: true, paused: false, snaps: {} }),
+goRef: (el) => { this.goEl = el; }
+};
+}
+}
+</script>
+</body>
+</html>

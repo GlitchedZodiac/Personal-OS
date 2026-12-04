@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, which routine was this</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.op{height:76px;box-sizing:border-box;padding:0 14px;border:0;border-radius:12px;background:var(--panel);color:#FFFFFF;display:flex;align-items:center;gap:10px;font-family:'Inter',system-ui,sans-serif;font-size:24px;line-height:28px;font-weight:700;text-align:left;cursor:pointer;white-space:nowrap;text-decoration:none}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="m-bolt" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.86 1.88c.67-.79 1.72-.27 1.57.68l-1.14 6.86h5.59c.83 0 1.27.86.74 1.5l-11.01 11.3c-.71.72-1.7.2-1.51-.77l1.49-7.59H4.16c-.82 0-1.23-.85-.72-1.47Z"></path></g></symbol>
+<symbol id="m-rounds" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+<symbol id="m-emom" viewBox="0 0 24 24"><g fill="currentColor"><rect x="8.86" y="1.28" width="6.28" height="2.22" rx="0.85"></rect><rect x="10.97" y="2.53" width="2.06" height="2.93" rx="0.35"></rect><path fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="m18.04 6.97 1.63-1.56"></path><circle cx="12" cy="13.58" r="7.71" fill="none" stroke="currentColor" stroke-width="2.51"></circle><path d="M11.93 7.94c1.68 0 3.11.6 4.15 1.69l-3.39 4.49c-.26.37-.63.5-1.04.37-.37-.1-.63-.46-.63-.91V8.94c0-.65.29-1 .91-1Z"></path></g></symbol>
+<symbol id="m-mic" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-mic-match" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" d="M13.3 6.4h2.8m-2.8 2.75h2.8"></path></g></mask></defs><g mask="url(#pitaya-mic-match)"><rect x="8.2" y="1.92" width="7.6" height="13.07" rx="3.8"></rect></g><path fill="none" stroke="currentColor" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round" d="M5.46 10.96a6.54 6.54 0 0 0 13.08 0M12 17.5v3.3m-3.0.37h6"></path></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="24" height="24" aria-hidden="true"><use href="#m-bolt"></use></svg>34 min saved</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<h1 class="sg" style="margin: 4px 0 0; padding: 0 12px; font-size: 30px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">Which routine<br>was this?</h1>
+
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px">
+<a href="Summary.dc.html" onClick="{{ toSummary }}" class="op" style="background: #FFFFFF; color: #8C2F51; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" aria-hidden="true" style="flex: none"><use href="#m-rounds"></use></svg>Three rounds, heavier</a>
+<a href="Summary.dc.html" onClick="{{ toSummary }}" class="op"><svg width="26" height="26" aria-hidden="true" style="flex: none"><use href="#m-emom"></use></svg>EMOM, then a walk</a>
+<button type="button" class="op"><svg width="26" height="26" aria-hidden="true" style="flex: none"><use href="#m-mic"></use></svg>Say a new one</button>
+</div>
+
+<a href="Summary.dc.html" onClick="{{ toSummary }}" style="margin-top: 0; align-self: center; height: 76px; padding: 0 16px; display: flex; align-items: center; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px">None, keep it as Freestyle</a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Match.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.setState({ at: h.t });
+}
+renderVals() {
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+return {
+toSummary: pass('Summary.dc.html', { kind: 'freestyle' })
+};
+}
+}
+</script>
+</body>
+</html>

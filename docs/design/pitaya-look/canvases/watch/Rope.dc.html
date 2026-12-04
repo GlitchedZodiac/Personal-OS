@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, jump rope</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.vc{flex:1;min-width:0;height:72px;box-sizing:border-box;padding:0 8px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;line-height:28px;font-weight:600}
+.vc b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:28px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.vr{display:flex;align-items:center;justify-content:center;gap:6px}
+.vl{align-self:stretch;display:flex;align-items:center;gap:5px}
+@keyframes tk{0%{transform:scale(1.09)}35%{transform:scale(1)}100%{transform:scale(1)}}
+.tk{animation:tk 1s ease-out infinite}
+@keyframes hb{0%{transform:scale(1)}18%{transform:scale(1.24)}42%{transform:scale(1)}100%{transform:scale(1)}}
+.hb{transform-origin:center;animation:hb 0.36s ease-out infinite;filter:drop-shadow(0 0 5px rgba(255,255,255,0.75))}
+@keyframes ecm{to{transform:translateX(-33px)}}
+.ecm{animation:ecm 0.36s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: {{ bg }}; padding: 26px 20px 0; display: flex; flex-direction: column; align-items: center">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 396px; height: 484px; background: #2E0C2C; opacity: {{ washO }}; transition: opacity 600ms ease; pointer-events: none"></div>
+
+<a href="{{ nextHref }}" onClick="{{ toNext }}" aria-label="Next page" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><i style="display: {{ d0 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c0 }}"></i><i style="display: {{ d1 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c1 }}"></i><i style="display: {{ d2 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c2 }}"></i><i style="display: {{ d3 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c3 }}"></i></a>
+<a data-go="rope-end" ref="{{ goRef }}" href="Finish.dc.html" onClick="{{ toFinish }}" aria-hidden="true" tabindex="-1" style="position: absolute; z-index: 6; left: 0; top: 0; width: {{ endW }}; height: {{ endH }}; overflow: hidden; opacity: 0"></a>
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="r-rope" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" d="M12.33 4.89C6.77 5.62 2.36 9.22 2.36 13.72c0 3.89 3.26 6.43 7.54 6.43 4.19 0 7.57-2.65 7.57-6.16 0-3.05-2.68-5.1-5.89-5.1-3.13 0-5.52 1.98-5.52 4.41 0 2.24 1.95 3.71 4.34 3.71 2.64 0 3.04-2.74 5.17-4.03"></path><g transform="rotate(77 16.22 4.05)"><rect x="14.62" y="0.15" width="3.2" height="7.8" rx="1.26"></rect></g><g transform="rotate(62 18.83 11.15)"><rect x="17.26" y="7.23" width="3.14" height="7.84" rx="1.2"></rect></g></g></symbol>
+<symbol id="r-heart" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-heart-rope" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round" d="M1.8 12.0h4.94l2.08-3.46 3.09 7.02 2.72-5.25 1.3 1.74h2.96"></path></g></mask></defs><g mask="url(#pitaya-heart-rope)"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></g></symbol>
+<symbol id="r-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+</defs></svg>
+
+<div style="position: relative; align-self: stretch; height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap"><svg width="24" height="24" aria-hidden="true" style="display: {{ kindIcon }}"><use href="#r-rope"></use></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ pauseIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg>{{ head }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div class="{{ ringClass }}" style="position: relative; margin-top: 2px; width: 184px; height: 184px; flex: none; opacity: {{ heldO }}">
+<svg width="184" height="184" viewBox="0 0 184 184" fill="none" role="img" aria-label="{{ ringLabel }}" style="transform: rotate(-90deg); overflow: visible"><circle cx="92" cy="92" r="80" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="16"></circle><circle cx="92" cy="92" r="80" stroke-width="16" stroke-linecap="round" stroke-dashoffset="-8" style="stroke: {{ ringColor }}; stroke-opacity: {{ ringO }}; stroke-dasharray: {{ arc }} 502.7; transition: stroke-dasharray 900ms linear; filter: {{ ringGlow }}"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 184px; height: 184px; box-sizing: border-box; padding-top: {{ ringPad }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<span class="sg" style="font-size: {{ leftSize }}; line-height: 66px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{ left }}</span>
+<span style="margin-top: -6px; font-size: 24px; line-height: 26px; font-weight: 600; display: {{ phaseDisplay }}">{{ word }}</span>
+</div>
+</div>
+
+<div class="sg" style="position: relative; margin-top: 4px; font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; opacity: {{ heldO }}; display: {{ wordDisplay }}">{{ word }}</div>
+<div style="position: relative; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: {{ heldO }}; display: {{ wordDisplay }}">{{ under }}</div>
+<button type="button" class="sg" onClick="{{ resume }}" style="position: relative; margin-top: 4px; width: 220px; height: 76px; flex: none; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ resumeDisplay }}; align-items: center; justify-content: center; gap: 8px; font-size: 32px; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.4 5.3v13.4a1.3 1.3 0 0 0 2 1.1l10.3-6.7a1.3 1.3 0 0 0 0-2.2L9.4 4.2a1.3 1.3 0 0 0-2 1.1Z"></path></svg>Resume</button>
+
+<div style="position: relative; align-self: stretch; margin-top: 8px; padding: 0 14px; display: flex; gap: 8px">
+<span class="vc"><span class="vr"><svg class="hb" width="22" height="22" role="img" aria-label="Heart rate, beating in time" style="animation-duration: {{ beatS }}"><use href="#r-heart"></use></svg><b>{{ bpm }}</b></span><span class="vl"><svg height="24" aria-hidden="true" style="flex: 1 1 0; width: 0; min-width: 0; height: 24px; overflow: hidden"><path class="ecm" d="{{ ecg }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-duration: {{ beatS }}"></path></svg>{{ zone }}</span></span>
+<span class="vc" style="opacity: {{ heldO }}"><span class="vr"><svg width="22" height="22" role="img" aria-label="Calories burned" style="display: {{ flameTop }}"><use href="#r-flame"></use></svg><b>{{ kcal }}</b></span><span class="vr" style="gap: 4px"><svg width="20" height="20" aria-hidden="true" style="display: {{ flameLow }}"><use href="#r-flame"></use></svg>kcal</span></span>
+<span class="vc" role="img" aria-label="{{ jumpsLabel }}" style="padding: {{ jumpsPad }}; opacity: {{ heldO }}; display: {{ jumpsDisplay }}"><span class="vr" style="gap: 2px"><span aria-hidden="true" style="font-size: 24px; line-height: 28px; font-weight: 600">~</span><b>{{ jumps }}</b></span>jumps</span>
+</div>
+
+<div role="img" aria-label="{{ barLabel }}" style="position: relative; margin-top: 10px; width: 316px; height: 10px; flex: none; display: {{ barDisplay }}; opacity: {{ heldO }}">
+<span style="position: absolute; left: 0; top: 0; width: 316px; height: 10px; border-radius: {{ barRadius }}; background: {{ barTrack }}"></span>
+<span style="position: absolute; left: 0; top: 0; width: {{ doneW }}; height: 10px; border-radius: {{ barRadius }}; background: {{ barFill }}"></span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rest":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"paused":{"editor":"boolean","default":false},"big":{"editor":"boolean","default":false},"noend":{"editor":"boolean","default":false},"nosensor":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+if (this.ropeOn().length === 0) this.ropeRun();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearInterval(this.timer);
+}
+ropeOn() {
+const p = this.props || {};
+return Object.keys(p).filter((k) => k.charAt(0) !== '$' && p[k] === true);
+}
+ropeSelf() {
+/* the plain board listens as Rope; the no-intervals wrapper listens as RopeOpen, because Home sends a continuous session there; every other wrapper's copy never listens */
+const on = this.ropeOn();
+if (on.length === 0) return 'Rope.dc.html';
+if (on.length === 1 && on[0] === 'open') return 'RopeOpen.dc.html';
+return null;
+}
+arrive() {
+const me = this.ropeSelf();
+if (!me) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== me || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+/* the viewer may rebuild a board while another page is up: pick the session up where it was left */
+const sn = (!this.woke && !h.fresh && h.snaps) ? h.snaps[me] : null;
+this.woke = true;
+if (sn) { this.setState(sn); clearTimeout(this.wakeT); this.wakeT = setTimeout(() => this.landed(h), 40); return; }
+this.landed(h);
+}
+landed(h) {
+const next = { paused: !!h.paused, ended: false };
+if (h.ropeWork) next.cfg = { w: Number(h.ropeWork), r: Number(h.ropeRest) || 0, n: Number(h.ropeRounds) || 0 };
+if (h.fresh) { next.t = 0; next.zero = true; next.resumedAt = -1; }
+this.setState(next);
+if (h.paused) this.ropeHalt(); else this.ropeRun();
+}
+ropeRun() {
+clearInterval(this.timer);
+this.timer = setInterval(() => this.ropeTick(), 1000);
+}
+ropeHalt() {
+clearInterval(this.timer);
+this.timer = null;
+}
+ropeConf() {
+const s = this.state || {};
+const p = this.props || {};
+const c = s.cfg || null;
+const W = c ? c.w : (p.big ? 60 : 30);
+const R = c ? c.r : 30;
+const N = c ? c.n : (p.noend ? 0 : (p.big ? 80 : 20));
+const roundStart = s.zero ? 0 : (p.big ? 72 : 6) * (W + R);
+const jumpInto = s.zero ? 0 : (p.big ? 22 : W - 16);
+return {
+open: !!p.open, W: W, R: R, N: N,
+startJ: roundStart + jumpInto,
+start: roundStart + (!s.zero && p.rest ? W + 8 : jumpInto),
+openStart: s.zero ? 0 : (p.big ? 5050 : 402)
+};
+}
+ropeTick() {
+const s = this.state || {};
+const c = this.ropeConf();
+const t = (s.t || 0) + 1;
+if (!c.open && c.N > 0 && c.start + t >= c.N * (c.W + c.R)) {
+if (this.hand) {
+/* the planned rounds are done: the session ends itself, as today */
+this.ropeHalt();
+/* if the last tap was too long ago for the board to leave by itself, any tap now ends it */
+this.setState({ ended: true });
+const a = this.goEl || document.querySelector('a[data-go="rope-end"]');
+if (a) a.click();
+return;
+}
+this.setState({ t: 0 });
+return;
+}
+this.setState({ t: s.zero ? t : t % 600 });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props;
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { snaps: Object.assign({}, hand.snaps, { [this.ropeSelf() || 'Rope.dc.html']: this.state || {} }), dest: dest, t: Date.now() }))); } catch (e) {} };
+const paused = s.paused === undefined ? !!p.paused : s.paused;
+const t = s.t || 0;
+const ra = s.resumedAt === undefined ? -1 : s.resumedAt;
+const resume = () => {
+this.setState({ paused: false, resumedAt: t });
+this.ropeRun();
+};
+const c = this.ropeConf();
+const W = c.W, R = c.R, N = c.N;
+const noend = N === 0;
+const drained = 'radial-gradient(120% 80% at 0% 0%, #5C474F 0%, rgba(92,71,79,0) 60%), radial-gradient(110% 90% at 100% 100%, #392E3E 0%, rgba(57,46,62,0) 65%), #503C43';
+const wobble = [0, 1, 2, 2, 1, 0, -1, -1];
+const beat = ' l6 0 q2 -3.5 4 0 l3 0 l1.5 3 l2.5 -13 l3 17 l2.5 -7 l3.5 0 q3 -5 6 0 l1 0';
+const ecg = 'M0 13' + beat + beat + beat + beat + beat + beat;
+const two = (n) => (n < 10 ? '0' : '') + n;
+const clock = (n) => {
+const h = Math.floor(n / 3600);
+const m = Math.floor((n % 3600) / 60);
+return h > 0 ? h + ':' + two(m) + ':' + two(n % 60) : m + ':' + two(n % 60);
+};
+const grouped = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+/* past 9,999 the watch's guess is written short, the same rule as steps ("12.4k") */
+const short = (n) => (n > 9999 ? (Math.floor(n / 100) / 10).toFixed(1) + 'k' : String(n));
+/* 0:16 and 9:59 at full size; 10:00 and 1:24:10 step down so they stay inside the ring */
+const sizeFor = (str) => (str.length >= 7 ? '38px' : (str.length >= 5 ? '52px' : '64px'));
+const px = (n) => (Math.round(n * 100) / 100) + 'px';
+const SELF = this.ropeSelf() || 'Rope.dc.html';
+const mine = [SELF, 'Heart.dc.html', 'Controls.dc.html'];
+const pages = (hand.pages && hand.pages.indexOf(SELF) >= 0) ? hand.pages : mine;
+const at = pages.indexOf(SELF);
+const nextHref = pages[(at + 1) % pages.length];
+const dotOn = (i) => (i < pages.length ? 'block' : 'none');
+const dotInk = (i) => (i === at ? '#FFFFFF' : 'rgba(255,255,255,0.4)');
+const vit = (bpm, kcal, jumps) => ({
+bpm: bpm,
+zone: bpm >= 160 ? 'Z4' : (bpm >= 138 ? 'Z3' : 'Z2'),
+beatS: (Math.round(6000 / bpm) / 100).toFixed(2) + 's',
+kcal: grouped(kcal),
+flameTop: kcal > 999 ? 'none' : 'block',
+flameLow: kcal > 999 ? 'block' : 'none',
+jumps: short(jumps),
+/* the short form is the widest thing this cell holds, so it gets the cell's full width */
+jumpsPad: jumps > 9999 ? '0' : '0 4px',
+jumpsLabel: 'About ' + grouped(jumps) + ' jumps, counted by the watch'
+});
+const base = {
+bg: paused ? drained : 'var(--wbg)',
+kindIcon: paused ? 'none' : 'block',
+pauseIcon: paused ? 'block' : 'none',
+heldO: paused ? 0.65 : 1,
+wordDisplay: paused ? 'none' : 'block',
+phaseDisplay: paused ? 'block' : 'none',
+ringPad: paused ? '12px' : '0px',
+resumeDisplay: paused ? 'flex' : 'none',
+resume: resume,
+ecg: ecg,
+jumpsDisplay: p.nosensor ? 'none' : 'flex',
+nextHref: nextHref,
+toNext: pass(nextHref, { pages: pages, paused: paused, kind: 'rope' }),
+d0: dotOn(0), d1: dotOn(1), d2: dotOn(2), d3: dotOn(3),
+c0: dotInk(0), c1: dotInk(1), c2: dotInk(2), c3: dotInk(3),
+toFinish: pass('Finish.dc.html', { kind: 'rope', paused: false }),
+goRef: (el) => { this.goEl = el; },
+endW: s.ended ? '396px' : '1px',
+endH: s.ended ? '484px' : '1px'
+};
+if (c.open) {
+const el = c.openStart + t;
+const bpmO = paused ? 152 : (ra >= 0 ? Math.min(164, 152 + (t - ra) * 2) : 164) + wobble[t % 8];
+const leftO = clock(el);
+return Object.assign(base, vit(bpmO, Math.floor(el * 0.219), Math.floor(el * 7 / 3)), {
+head: paused ? 'Paused' : 'Jump rope',
+left: leftO, leftSize: sizeFor(leftO), word: 'Jumping', under: 'until you end it',
+ringLabel: paused ? 'Time the rope has been turning, held where you paused it' : 'Time the rope has been turning',
+ringClass: '', ringColor: '#FFFFFF', ringO: 1,
+ringGlow: paused ? 'none' : 'drop-shadow(0 0 9px rgba(255,255,255,0.85))',
+arc: Math.max(1, (el % 60) / 60 * 502.7 - 16).toFixed(1),
+washO: 0,
+barDisplay: 'none', barLabel: '', doneW: '0px', barTrack: 'none', barFill: 'none', barRadius: '0px'
+});
+}
+const g = c.start + t;
+const round = noend ? Math.floor(g / (W + R)) + 1 : Math.min(N, Math.floor(g / (W + R)) + 1);
+const into = g % (W + R);
+const working = into < W;
+const left = working ? W - into : W + R - into;
+const lastRest = !noend && !working && round >= N;
+const three = !working && left <= 3 && !lastRest && !paused;
+const prog = working ? into / W : (into - W) / R;
+const bpm = paused ? 152 : (working ? (ra >= 0 ? Math.min(166, 152 + (t - ra) * 2) : 166) + wobble[t % 8] : Math.max(118, Math.round(166 - (into - W) * 0.9)));
+const per = Math.round(W * 7 / 3);
+const jumps = (round - 1) * per + (working ? Math.floor(into * 7 / 3) : per);
+const kcal = (s.zero ? 0 : (p.big ? 1675 : 96)) + Math.floor(Math.max(0, g - c.startJ) / 4);
+const marks = !noend && N <= 39;
+const pitch = marks ? 320 / N : 0;
+const mark = pitch - 4;
+const leftS = clock(left);
+return Object.assign(base, vit(bpm, kcal, jumps), {
+head: paused ? 'Paused · ' + (noend ? 'round ' + round : round + ' of ' + N) : 'Round ' + round + (noend ? '' : ' of ' + N),
+left: leftS,
+leftSize: sizeFor(leftS),
+word: working ? 'Jump' : 'Rest',
+under: working ? W + ' / ' + R + (noend ? ' until you end it' : '') : (lastRest ? 'Last round done' : (three ? 'Jump in ' + left : 'Round ' + (round + 1) + ' next')),
+ringLabel: paused ? (working ? 'This round, held where you paused it' : 'This rest, held where you paused it') : (working ? 'This round, counting down' : 'This rest, counting down'),
+ringClass: three ? 'tk' : '',
+ringColor: three ? '#FFC4B5' : '#FFFFFF',
+ringO: working || three || paused ? 1 : 0.6,
+ringGlow: !paused && (working || three) ? 'drop-shadow(0 0 9px rgba(255,255,255,0.85))' : 'none',
+arc: Math.max(1, prog * 502.7 - 16).toFixed(1),
+washO: working || paused ? 0 : 0.38,
+barDisplay: noend ? 'none' : 'block',
+barLabel: noend ? '' : 'Round ' + round + ' of ' + N,
+barRadius: marks || noend ? '0px' : '5px',
+barTrack: noend ? 'none' : marks ? 'repeating-linear-gradient(90deg, rgba(255,255,255,0.3) 0 ' + px(mark) + ', rgba(255,255,255,0) ' + px(mark) + ' ' + px(pitch) + ')' : 'rgba(255,255,255,0.3)',
+barFill: noend ? 'none' : marks ? 'repeating-linear-gradient(90deg, #FFFFFF 0 ' + px(mark) + ', rgba(255,255,255,0) ' + px(mark) + ' ' + px(pitch) + ')' : '#FFFFFF',
+doneW: noend ? '0px' : (marks ? px((round - 1) * pitch + (working ? mark / 2 : mark)) : px(Math.max(10, (round - 1 + (working ? 0.5 : 1)) / N * 316)))
+});
+}
+}
+</script>
+</body>
+</html>

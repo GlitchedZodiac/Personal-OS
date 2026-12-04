@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.gh{margin:14px 0 0;padding:0 14px;font-size:24px;line-height:28px;font-weight:600}
+.rw{margin-top:6px;min-height:76px;width:100%;box-sizing:border-box;padding:8px 12px 8px 14px;border:0;border-radius:12px;background:var(--panel);display:flex;align-items:center;gap:8px;text-decoration:none;text-align:left;color:#FFFFFF;font-family:inherit;font-size:24px;line-height:28px;font-weight:500;cursor:pointer}
+.rw b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:26px;line-height:30px;font-weight:700;letter-spacing:-0.01em}
+.rt{flex:1;min-width:0;display:flex;flex-direction:column}
+.sgm{width:76px;height:64px;border:0;border-radius:9px;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:26px;line-height:30px;font-weight:700;padding:0;cursor:pointer}
+.sc{scrollbar-width:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 572px;mask-size:100% 572px}
+.sc::-webkit-scrollbar{display:none}
+.sc > *{flex:none}
+@keyframes hm{to{-webkit-mask-position:0px 0px;mask-position:0px 0px}}
+@supports (animation-timeline: scroll()){.sc{animation:hm linear both;animation-timeline:scroll(self);animation-range:0px 56px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg)">
+
+<div class="sc" data-sc="settings" ref="{{ scRef }}" onScroll="{{ onScroll }}" style="position: absolute; left: 0; top: 0; width: 396px; height: 484px; box-sizing: border-box; padding: 26px 20px 44px; overflow-x: hidden; overflow-y: {{ flow }}; display: {{ disp }}; flex-direction: column; justify-content: flex-end; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 40px, #000 88px); mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 40px, #000 88px); -webkit-mask-position: {{ mpos }}; mask-position: {{ mpos }}">
+
+<div style="height: 40px; padding: 0 12px 0 10px; display: flex; align-items: center">
+<a href="Main.dc.html" onClick="{{ toHome }}" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Train</a>
+</div>
+<h1 class="sg" style="margin: 4px 0 0; padding: 0 12px; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em">Settings</h1>
+
+<h2 class="gh">Training</h2>
+<a href="BellRack.dc.html" onClick="{{ toBells }}" class="rw"><span class="rt"><b>Bells</b><span>{{ bellsVal }}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="RestDial.dc.html" onClick="{{ toRest }}" class="rw"><span class="rt"><b>Rest fallback</b><span>{{ restVal }}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="SettingsOption.dc.html" onClick="{{ toReps }}" class="rw"><span class="rt"><b>Start reps at</b><span>{{ repsVal }}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<button type="button" role="switch" aria-checked="{{ autoSay }}" onClick="{{ flipAuto }}" class="rw"><span class="rt"><b>Auto-pause</b><span>outdoor only</span></span><span aria-hidden="true" style="position: relative; width: 68px; height: 40px; flex: none; border-radius: 20px; background: {{ swBg }}; transition: background 150ms ease"><span style="position: absolute; top: 4px; left: {{ swX }}; width: 32px; height: 32px; border-radius: 16px; background: {{ swKnob }}; transition: left 150ms ease"></span></span></button>
+
+<h2 class="gh">Feel</h2>
+<a href="SettingsOption.dc.html" onClick="{{ toHaptics }}" class="rw"><span class="rt"><b>Haptics</b><span>{{ hapVal }}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="SettingsOption.dc.html" onClick="{{ toStill }}" class="rw"><span class="rt"><b>Still training?</b><span>the mid-set nudge</span><span>{{ stillVal }}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+
+<h2 class="gh">Units</h2>
+<div class="rw" style="cursor: default"><span class="rt"><b>Weight</b></span><span role="group" aria-label="Weight unit" style="flex: none; padding: 4px; border-radius: 12px; background: rgba(255,255,255,0.18); display: flex; gap: 4px"><button type="button" aria-pressed="{{ kgSay }}" onClick="{{ pickKg }}" class="sgm" style="background: {{ kgBg }}; color: {{ kgInk }}">kg</button><button type="button" aria-pressed="{{ lbSay }}" onClick="{{ pickLb }}" class="sgm" style="background: {{ lbBg }}; color: {{ lbInk }}">lb</button></span></div>
+
+<h2 class="gh">Device</h2>
+<div class="rw" style="cursor: default"><span class="rt"><b>Sync</b><span style="display: flex; align-items: center; gap: 8px"><i style="width: 12px; height: 12px; flex: none; border-radius: 6px; background: {{ syncDot }}"></i>{{ syncVal }}</span></span></div>
+<a href="Unpair.dc.html" onClick="{{ toUnpair }}" class="rw"><span class="rt"><b style="color: #FFC4B5">Unpair this watch</b></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+
+<p style="margin: 14px 0 0; padding: 0 14px; text-align: center; font-size: 24px; line-height: 28px; font-weight: 500">Everything else is already right. Routines carry their own rest and weights.</p>
+
+</div>
+
+<span style="position: absolute; right: 32px; top: 29px; font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+
+<button type="button" aria-label="Scroll down. On the watch, turn the crown or swipe" onClick="{{ page }}" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; border: 0; background: none; padding: 0; cursor: pointer"><span style="position: relative; display: block; margin: 0 auto; width: 8px; height: 96px; border-radius: 4px; background: rgba(255,255,255,0.25)"><i style="position: absolute; left: 0; top: {{ thumbY }}; width: 8px; height: 36px; border-radius: 4px; background: #FFFFFF; transition: top 150ms ease"></i></span></button>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"more":{"editor":"boolean","default":false},"queued":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Settings.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+const el = this.scEl || document.querySelector('[data-sc="settings"]');
+if (!h.keep && el) { el.scrollTop = 0; this.setState({ y: 0, seen: h.t }); return; }
+this.setState({ seen: h.t });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props;
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const variant = !!(p.more || p.queued);
+let prefs = {};
+if (!variant) { try { prefs = JSON.parse(sessionStorage.getItem('pitaya.prefs') || '{}') || {}; } catch (e) {} }
+const keep = (o) => { if (variant) return; try { sessionStorage.setItem('pitaya.prefs', JSON.stringify(Object.assign({}, prefs, o))); } catch (e) {} };
+const set = (o) => () => { keep(o); this.setState({ n: (s.n || 0) + 1 }); };
+const bells = prefs.bells || [8, 12, 16, 20, 24, 28, 32];
+const rest = prefs.rest === undefined ? 60 : prefs.rest;
+const auto = prefs.auto === undefined ? true : prefs.auto;
+const kg = prefs.kg === undefined ? true : prefs.kg;
+const on = { bg: '#FFFFFF', ink: '#8C2F51' };
+const off = { bg: 'transparent', ink: '#FFFFFF' };
+return {
+scRef: (el) => { this.scEl = el; },
+onScroll: (e) => {
+const el = e.target;
+if (!el || !el.scrollHeight) return;
+const max = el.scrollHeight - el.clientHeight;
+const y = max > 0 ? el.scrollTop / max : 0;
+if (Math.abs(y - (s.y || 0)) > 0.02) this.setState({ y: y });
+},
+page: () => {
+if (p.more) return;
+const el = this.scEl || document.querySelector('[data-sc="settings"]');
+if (!el) return;
+const max = el.scrollHeight - el.clientHeight;
+const next = el.scrollTop >= max - 4 ? 0 : Math.min(max, el.scrollTop + 300);
+el.scrollTop = next;
+this.setState({ y: max > 0 ? next / max : 0 });
+},
+thumbY: (p.more ? 60 : Math.round(60 * (s.y || 0))) + 'px',
+flow: p.more ? 'hidden' : 'auto',
+disp: p.more ? 'flex' : 'block',
+mpos: p.more ? '0px 0px' : '0px -88px',
+bellsVal: bells.length ? Math.min.apply(null, bells) + '–' + Math.max.apply(null, bells) + ' kg · ' + bells.length : 'all bells',
+restVal: ':' + rest,
+repsVal: prefs.reps || 'last logged',
+hapVal: prefs.haptics || 'key moments',
+stillVal: prefs.still || 'after 8 min',
+autoSay: auto ? 'true' : 'false',
+flipAuto: set({ auto: !auto }),
+swBg: auto ? '#FFFFFF' : 'rgba(255,255,255,0.25)',
+swX: auto ? '32px' : '4px',
+swKnob: auto ? '#8C2F51' : '#FFFFFF',
+kgSay: kg ? 'true' : 'false',
+lbSay: kg ? 'false' : 'true',
+pickKg: set({ kg: true }),
+pickLb: set({ kg: false }),
+kgBg: kg ? on.bg : off.bg, kgInk: kg ? on.ink : off.ink,
+lbBg: kg ? off.bg : on.bg, lbInk: kg ? off.ink : on.ink,
+syncDot: p.queued ? '#FFC4B5' : '#B5EBC6',
+syncVal: p.queued ? '3 queued' : 'queue empty · 7:12am',
+toHome: pass('Main.dc.html', { keep: false }),
+toBells: pass('BellRack.dc.html', {}),
+toRest: pass('RestDial.dc.html', {}),
+toReps: pass('SettingsOption.dc.html', { opt: 'reps' }),
+toHaptics: pass('SettingsOption.dc.html', { opt: 'haptics' }),
+toStill: pass('SettingsOption.dc.html', { opt: 'still' }),
+toUnpair: pass('Unpair.dc.html', {})
+};
+}
+}
+</script>
+</body>
+</html>

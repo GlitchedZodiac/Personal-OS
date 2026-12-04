@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img">
+  <title>Temperature</title>
+  <g transform="translate(.6 .2) scale(.95)">
+  <defs><mask id="pitaya-thermo" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><g fill="black"><path fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M11.49 5.17v8.15"/></g></mask></defs><g mask="url(#pitaya-thermo)"><path d="M7.56 5.22a3.91 3.91 0 0 1 7.82 0v8.1c1.42 1.14 2.18 2.7 2.18 4.4a6.09 6.09 0 1 1-12.18 0c0-1.7.75-3.26 2.18-4.4Z"/></g>
+  <path fill="none" stroke="currentColor" stroke-width="1.49" stroke-linecap="round" stroke-linejoin="round" d="M17.77 5.08h2.33m-2.33 3.78h1.65"/>
+  </g>
+</svg>

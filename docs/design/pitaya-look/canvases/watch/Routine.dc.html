@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, a routine before it starts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="t-rounds" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+<symbol id="t-time" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="9.14" fill="none" stroke="currentColor" stroke-width="2.35"></circle><path fill="none" stroke="currentColor" stroke-width="2.03" stroke-linecap="round" stroke-linejoin="round" d="M11.76 6.21v6.09l4.5 2.87"></path><circle cx="11.76" cy="12.22" r="1.26"></circle></g></symbol>
+<symbol id="t-up" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.17 16.8c-.51-.52-.51-1.24 0-1.76l6.12-6.11c.58-.56 1.31-.56 1.88.01l3.01 3.02 4.8-4.8h-3.33a1.22 1.22 0 0 1 0-2.44h6.41c.69 0 1.19.48 1.19 1.16v6.53a1.22 1.22 0 0 1-2.44 0V9.05l-5.7 5.71c-.56.56-1.31.56-1.87 0L9.23 11.8l-5.29 5.27c-.5.5-1.26.44-1.77-.27Z"></path></g></symbol>
+<symbol id="t-emom" viewBox="0 0 24 24"><g fill="currentColor"><rect x="8.86" y="1.28" width="6.28" height="2.22" rx="0.85"></rect><rect x="10.97" y="2.53" width="2.06" height="2.93" rx="0.35"></rect><path fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="m18.04 6.97 1.63-1.56"></path><circle cx="12" cy="13.58" r="7.71" fill="none" stroke="currentColor" stroke-width="2.51"></circle><path d="M11.93 7.94c1.68 0 3.11.6 4.15 1.69l-3.39 4.49c-.26.37-.63.5-1.04.37-.37-.1-.63-.46-.63-.91V8.94c0-.65.29-1 .91-1Z"></path></g></symbol>
+<symbol id="t-walk" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.08 9.33c.05-.93.89-1.46 1.63-.99l2.39 1.42c.75.45 1.4.44 1.93-.07l2.12-2.13c.48-.48 1.22-.43 1.67.05l2.15 2.37-1.54 1.16a.69.69 0 0 0 .8 1.12l1.71-1.15 1.16 1.09-1.35.98c-.73.51-.06 1.56.7 1.16l1.8-.99 3.44 1.55c1.07.49 1.75 1.31 1.76 2.29-2.43.8-5.48 1.11-8.34.87L2.05 15.93Zm-.19 8.19 11.43 1.56c3.0.37 6.22.15 9.22-.68l-.25.91c-.21.71-.64 1.13-1.43 1.31-2.54.54-4.91.62-7.78.24L2.84 19.54c-.67-.09-1.05-.6-1.01-1.24Z"></path></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between">
+<a href="RoutineList.dc.html" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Routines</a>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<h1 class="sg" style="margin: 4px 0 0; padding: 0 12px; font-size: 29px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">{{ name }}</h1>
+
+<div style="margin-top: 6px; padding: 0 12px; display: flex; gap: 18px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums">
+<span style="display: flex; align-items: center; gap: 6px"><svg width="22" height="22" aria-hidden="true" style="display: {{ icRounds }}"><use href="#t-rounds"></use></svg><svg width="22" height="22" aria-hidden="true" style="display: {{ icEmom }}"><use href="#t-emom"></use></svg>{{ pillA }}</span>
+<span style="display: {{ pillBD }}; align-items: center; gap: 6px"><svg width="22" height="22" aria-hidden="true" style="display: {{ icTime }}"><use href="#t-time"></use></svg><svg width="22" height="22" aria-hidden="true" style="display: {{ icWalk }}"><use href="#t-walk"></use></svg>{{ pillB }}</span>
+</div>
+
+<div style="margin-top: 10px; padding: 0 12px; display: flex; gap: 6px; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums">
+<a href="RoutineWeight.dc.html" onClick="{{ toW0 }}" aria-label="{{ w0Label }}" style="flex: 1; min-width: 0; margin: -8px 0; padding: 8px 0; display: {{ w0D }}; flex-direction: column; gap: 6px; color: #FFFFFF; text-decoration: none"><span style="height: 12px; border-radius: 4px; background: {{ b0 }}; box-shadow: {{ b0S }}"></span><span style="height: 36px; border-radius: 8px; background: var(--panel); display: flex; align-items: center; justify-content: center">{{ w0 }}</span></a>
+<a href="RoutineWeight.dc.html" onClick="{{ toW1 }}" aria-label="{{ w1Label }}" style="flex: 1; min-width: 0; margin: -8px 0; padding: 8px 0; display: {{ w1D }}; flex-direction: column; gap: 6px; color: #FFFFFF; text-decoration: none"><span style="height: 12px; border-radius: 4px; background: {{ b1 }}; box-shadow: {{ b1S }}"></span><span style="height: 36px; border-radius: 8px; background: var(--panel); display: flex; align-items: center; justify-content: center">{{ w1 }}</span></a>
+<a href="RoutineWeight.dc.html" onClick="{{ toW2 }}" aria-label="{{ w2Label }}" style="flex: 1; min-width: 0; margin: -8px 0; padding: 8px 0; display: {{ w2D }}; flex-direction: column; gap: 6px; color: #FFFFFF; text-decoration: none"><span style="height: 12px; border-radius: 4px; background: {{ b2 }}; box-shadow: {{ b2S }}"></span><span style="height: 36px; border-radius: 8px; background: var(--panel); display: flex; align-items: center; justify-content: center">{{ w2 }}</span></a>
+</div>
+
+<div style="margin-top: 10px; padding: 8px 14px; border-radius: 12px; background: var(--panel); font-size: 24px; line-height: 30px; font-weight: 600">{{ moves }}</div>
+
+<div style="margin-top: 8px; height: 40px; padding: 0 4px; display: flex; align-items: center; gap: 10px">
+<span style="height: 40px; padding: 0 12px; border-radius: 8px; background: #FFFFFF; color: #3E7A54; display: {{ chipD }}; align-items: center; gap: 6px; font-size: 24px; line-height: 28px; font-weight: 700; white-space: nowrap"><svg width="22" height="22" aria-hidden="true"><use href="#t-up"></use></svg>Raise ready</span>
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums">{{ chipNote }}</span>
+</div>
+
+<a href="Countdown.dc.html" onClick="{{ toStart }}" class="sg" style="margin: 8px 14px 0; flex: none; height: 76px; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#8C2F51" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"></path></svg>Start</a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return; /* a wrapper's copy never listens */
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Routine.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+/* back from the weight sheet: keep what was dialled. Opened from the list: today's weights start over,
+   as on today's watch, where a dialled weight is kept only once Start is pressed. */
+if (h.from === 'weight' && h.weights) this.setState({ routine: h.routine || 'rounds', weights: h.weights });
+else this.setState({ routine: h.routine || 'rounds', weights: null });
+}
+renderVals() {
+const s = this.state || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const sets = {
+rounds: { name: 'Three rounds, heavier', kind: 'rounds', pillA: '3 rounds', pillB: '32 min', kg: [16, 20, 24], each: ['Round 1', 'Round 2', 'Round 3'], moves: 'Goblet squat · Clean and press · Row · Halo · Swing', chip: true, note: '2 lifts', to: 'Live.dc.html', pages: ['Live.dc.html', 'Controls.dc.html'] },
+emom: { name: 'EMOM 20, then a walk', kind: 'emom', pillA: '20 min', pillB: '20 min', kg: [20], each: ['Every minute'], moves: 'Swing · Goblet squat · Press · Row', chip: false, note: '10 reps each minute', to: 'Emom.dc.html', pages: ['Emom.dc.html', 'Controls.dc.html'] },
+bar: { name: 'Bench and row', kind: 'rounds', pillA: '3 rounds', pillB: '', kg: [50, 55, 60], each: ['Round 1', 'Round 2', 'Round 3'], moves: 'Bench press · Bent-over row · Dip', chip: false, note: '3 moves a round', to: 'Live.dc.html', pages: ['Live.dc.html', 'Controls.dc.html'] }
+};
+const id = sets[s.routine] ? s.routine : 'rounds';
+const r = sets[id];
+const kg = (s.weights && s.weights.length === r.kg.length) ? s.weights : r.kg;
+const show = (n) => (n < kg.length ? 'flex' : 'none');
+const text = (n) => (n < kg.length ? kg[n] + ' kg' : '');
+const label = (n) => (n < kg.length ? r.each[n] + ', ' + kg[n] + ' kilograms. Change the weight' : '');
+const ink = (n) => (kg.length === 1 || n === 2 ? '#FFFFFF' : (n === 1 ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.5)'));
+const lit = (n) => (kg.length === 3 && n === 2 ? '0 0 10px rgba(255,255,255,0.8)' : 'none');
+const toW = (n) => pass('RoutineWeight.dc.html', { from: 'routine', routine: id, weights: kg, round: n + 1, label: r.each[Math.min(n, r.each.length - 1)] });
+return {
+name: r.name,
+icRounds: r.kind === 'rounds' ? 'block' : 'none',
+icEmom: r.kind === 'emom' ? 'block' : 'none',
+pillA: r.pillA,
+pillBD: r.pillB ? 'flex' : 'none',
+icTime: r.kind === 'emom' ? 'none' : 'block',
+icWalk: r.kind === 'emom' ? 'block' : 'none',
+pillB: r.pillB,
+w0D: show(0), w1D: show(1), w2D: show(2),
+w0: text(0), w1: text(1), w2: text(2),
+w0Label: label(0), w1Label: label(1), w2Label: label(2),
+b0: ink(0), b1: ink(1), b2: ink(2),
+b0S: lit(0), b1S: lit(1), b2S: lit(2),
+toW0: toW(0), toW1: toW(1), toW2: toW(2),
+moves: r.moves,
+chipD: r.chip ? 'flex' : 'none',
+chipNote: r.note,
+toStart: pass('Countdown.dc.html', { from: 'routine', to: r.to, kind: r.kind, pages: r.pages, paused: false, routine: id, weights: kg })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, finished: save or discard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-origin:center;animation:spin 0.9s linear infinite}
+@keyframes shk{0%,9%,100%{transform:translateX(0)}1.5%,4.5%,7.5%{transform:translateX(-6px)}3%,6%{transform:translateX(6px)}}
+.shk{animation:shk 3s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="fn-done" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-done-fin" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round" d="m7.04 12.34 3.3 3.37 6.81-7.18"></path></g></mask></defs><g mask="url(#pitaya-done-fin)"><circle cx="12" cy="12" r="9.95"></circle></g></g></symbol>
+<symbol id="fn-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+<symbol id="fn-heart" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-heart-fin" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round" d="M1.8 12.0h4.94l2.08-3.46 3.09 7.02 2.72-5.25 1.3 1.74h2.96"></path></g></mask></defs><g mask="url(#pitaya-heart-fin)"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></g></symbol>
+<symbol id="fn-walk" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.08 9.33c.05-.93.89-1.46 1.63-.99l2.39 1.42c.75.45 1.4.44 1.93-.07l2.12-2.13c.48-.48 1.22-.43 1.67.05l2.15 2.37-1.54 1.16a.69.69 0 0 0 .8 1.12l1.71-1.15 1.16 1.09-1.35.98c-.73.51-.06 1.56.7 1.16l1.8-.99 3.44 1.55c1.07.49 1.75 1.31 1.76 2.29-2.43.8-5.48 1.11-8.34.87L2.05 15.93Zm-.19 8.19 11.43 1.56c3.0.37 6.22.15 9.22-.68l-.25.91c-.21.71-.64 1.13-1.43 1.31-2.54.54-4.91.62-7.78.24L2.84 19.54c-.67-.09-1.05-.6-1.01-1.24Z"></path></g></symbol>
+<symbol id="fn-rounds" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+</defs></svg>
+
+<div style="height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span aria-live="polite" style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display: {{ openIcon }}"><circle cx="12" cy="12" r="9.1" stroke="currentColor" stroke-width="2.2"></circle><path d="m7.6 12.3 3 3.1 5.8-6.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg width="26" height="26" aria-hidden="true" style="display: {{ doneIcon }}"><use href="#fn-done"></use></svg>{{ head }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div aria-live="polite" style="height: 36px; padding: 0 16px; display: {{ subRow }}; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap"><svg class="spin" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display: {{ spinIcon }}"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="3"></circle><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>{{ sub }}</div>
+<div role="alert" style="height: 36px; box-sizing: border-box; margin: 0 4px; padding: 0 12px; border-radius: 8px; background: #FFFFFF; color: #A82A3A; display: {{ failRow }}; align-items: center; justify-content: center; font-size: 24px; line-height: 28px; font-weight: 700; white-space: nowrap">! couldn't save, try again</div>
+
+<div style="margin-top: {{ gapA }}; height: 140px; display: flex; align-items: center; gap: 14px">
+<div style="position: relative; width: 140px; height: 140px; flex: none">
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" role="img" aria-label="34 minutes: 18 hard, 16 easy" style="transform: rotate(-90deg); overflow: visible"><circle cx="70" cy="70" r="59" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="13"></circle><circle cx="70" cy="70" r="59" stroke="#FFC4B5" stroke-width="13" stroke-linecap="round" stroke-dasharray="153.2 370.7" stroke-dashoffset="-207"></circle><circle cx="70" cy="70" r="59" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-dasharray="175.5 370.7" stroke-dashoffset="-10.5" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.85))"></circle></svg>
+<div style="position: absolute; left: 0; top: 0; width: 140px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span class="sg" style="font-size: 58px; line-height: 52px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">34</span>
+<span style="font-size: 24px; line-height: 26px; font-weight: 600">min</span>
+</div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="height: 42px; border-radius: 10px; background: var(--panel); display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="22" height="22" role="img" aria-label="Calories burned"><use href="#fn-flame"></use></svg><b class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">390</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">kcal</span></div>
+<div style="height: 42px; border-radius: 10px; background: var(--panel); display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="22" height="22" role="img" aria-label="Average heart rate"><use href="#fn-heart"></use></svg><b class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">156</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">avg</span></div>
+<div style="height: 42px; border-radius: 10px; background: var(--panel); display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="22" height="22" role="img" aria-label="Steps" style="display: {{ stepIcon }}"><use href="#fn-walk"></use></svg><svg width="22" height="22" role="img" aria-label="Rounds" style="display: {{ roundIcon }}"><use href="#fn-rounds"></use></svg><b class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">{{ thirdVal }}</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">{{ thirdLabel }}</span></div>
+</div>
+</div>
+
+<div style="margin-top: 8px; height: 40px; padding: 0 4px; display: {{ liftRow }}; align-items: center; gap: 10px">
+<span style="height: 40px; padding: 0 12px; border-radius: 8px; background: #FFFFFF; color: #3E7A54; display: flex; align-items: center; font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">+6%</span>
+<span style="font-size: 24px; line-height: 28px; font-weight: 600; white-space: nowrap">lifted vs last week</span>
+</div>
+
+<button type="button" class="sg {{ shake }}" onClick="{{ save }}" style="display: {{ saveBtn }}; flex: none; margin: {{ gapS }} 14px 0; height: 76px; border: 0; padding: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; align-items: center; justify-content: center; font-size: 32px; line-height: 36px; font-weight: 700; box-shadow: 0 8px 20px rgba(46,12,44,0.35); cursor: pointer">Save workout</button>
+<a data-go="{{ goName }}" ref="{{ goRef }}" href="Recovery.dc.html" onClick="{{ toRecovery }}" class="sg" style="display: {{ savingBtn }}; flex: none; margin: {{ gapS }} 14px 0; height: 76px; border-radius: 12px; background: var(--panel); color: #FFFFFF; opacity: 0.65; align-items: center; justify-content: center; gap: 12px; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none"><svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="3"></circle><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>Saving…</a>
+<button type="button" onClick="{{ askDiscard }}" style="display: {{ discardBtn }}; flex: none; align-self: center; height: 76px; border: 0; padding: 0 28px; background: none; color: #FFFFFF; align-items: center; font-family: 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 28px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Discard</button>
+
+<div role="dialog" aria-label="Discard this workout?" style="display: {{ dlg }}; position: absolute; left: 0; top: 0; width: 396px; height: 484px; box-sizing: border-box; padding: 104px 34px 0; background: rgba(36,10,34,0.9); flex-direction: column; align-items: stretch">
+<h1 class="sg" style="margin: 0 0 18px; font-size: 30px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; text-align: center">Discard this workout?</h1>
+<a href="Main.dc.html" onClick="{{ toHome }}" class="sg" style="height: 76px; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 34px; font-weight: 700; text-decoration: none">Discard</a>
+<button type="button" class="sg" onClick="{{ keep }}" style="margin-top: 10px; height: 76px; border: 0; padding: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; font-size: 32px; line-height: 36px; font-weight: 700; box-shadow: 0 8px 20px rgba(46,12,44,0.35); cursor: pointer">Keep</button>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"saving":{"editor":"boolean","default":false},"failed":{"editor":"boolean","default":false},"discard":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearTimeout(this.tm);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Finish.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+clearTimeout(this.tm);
+this.setState({ st: 'review', at: h.t });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const variant = !!(p.saving || p.failed || p.discard);
+const st = s.st || (p.saving ? 'saving' : p.failed ? 'failed' : p.discard ? 'discard' : 'review');
+const saving = st === 'saving';
+const failed = st === 'failed';
+const kind = hand.kind || 'rounds';
+const lift = ['rounds', 'emom', 'weights'].indexOf(kind) >= 0;
+const rope = kind === 'rope';
+const save = (e) => {
+const root = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.wb') : null;
+clearTimeout(this.tm);
+this.setState({ st: 'saving' });
+this.tm = setTimeout(() => {
+const a = this.goEl || (root && root.querySelector('a[data-go]')) || document.querySelector('a[data-go="finish"]');
+if (a) a.click();
+}, 700);
+};
+return {
+head: saving ? 'Saved' : 'Finished',
+openIcon: saving ? 'none' : 'block',
+doneIcon: saving ? 'block' : 'none',
+subRow: failed ? 'none' : 'flex',
+failRow: failed ? 'flex' : 'none',
+spinIcon: saving ? 'block' : 'none',
+sub: saving ? 'syncing to Pitaya' : 'review · save or discard',
+gapA: lift ? '4px' : '16px',
+gapS: lift ? '8px' : '22px',
+liftRow: lift ? 'flex' : 'none',
+stepIcon: rope ? 'none' : 'block',
+roundIcon: rope ? 'block' : 'none',
+thirdVal: rope ? '8/8' : '2,140',
+thirdLabel: rope ? 'rounds' : 'steps',
+shake: failed ? 'shk' : '',
+saveBtn: saving ? 'none' : 'flex',
+savingBtn: saving ? 'flex' : 'none',
+discardBtn: saving ? 'none' : 'flex',
+dlg: st === 'discard' ? 'flex' : 'none',
+goName: variant ? 'finish-copy' : 'finish',
+goRef: (el) => { this.goEl = el; },
+save: save,
+askDiscard: () => this.setState({ st: 'discard' }),
+keep: () => this.setState({ st: 'review' }),
+toRecovery: pass('Recovery.dc.html', {}),
+toHome: pass('Main.dc.html', {})
+};
+}
+}
+</script>
+</body>
+</html>

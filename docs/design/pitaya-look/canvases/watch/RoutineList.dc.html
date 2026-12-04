@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, the routine list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.rr{margin-top:8px;padding:10px 12px 12px;border-radius:12px;background:var(--panel);flex-direction:column;gap:4px;text-decoration:none;color:#FFFFFF}
+.rt{display:flex;align-items:flex-start;gap:8px}
+.rn{flex:1;min-width:0;font-size:28px;line-height:32px;font-weight:700;letter-spacing:-0.02em}
+.rp{flex:none;height:32px;padding:0 9px;border-radius:8px;background:rgba(255,255,255,0.16);display:flex;align-items:center;font-size:24px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc{font-size:24px;line-height:28px;font-weight:500}
+.sc{scrollbar-width:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 572px;mask-size:100% 572px}
+.sc::-webkit-scrollbar{display:none}
+@keyframes hm{to{-webkit-mask-position:0px 0px;mask-position:0px 0px}}
+@supports (animation-timeline: scroll()){.sc{animation:hm linear both;animation-timeline:scroll(self);animation-range:0px 56px}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg)">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="l-rounds" viewBox="0 0 24 24"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M4.05 10.59a8.22 8.22 0 0 1 13.97-4.77l1.56 1.59M19.92 13.41a8.22 8.22 0 0 1-13.97 4.77l-1.56-1.59"></path><path d="M20.64 3.58v5.37c0 .49-.35.83-.85.83h-5.4c-.65 0-.92-.79-.46-1.26l5.45-5.43c.48-.46 1.26-.15 1.26.49ZM3.36 20.42v-5.37c0-.49.35-.83.85-.83h5.4c.65 0 .92.79.46 1.26l-5.45 5.43c-.48.46-1.26.15-1.26-.49Z"></path></g></symbol>
+<symbol id="l-emom" viewBox="0 0 24 24"><g fill="currentColor"><rect x="8.86" y="1.28" width="6.28" height="2.22" rx="0.85"></rect><rect x="10.97" y="2.53" width="2.06" height="2.93" rx="0.35"></rect><path fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="m18.04 6.97 1.63-1.56"></path><circle cx="12" cy="13.58" r="7.71" fill="none" stroke="currentColor" stroke-width="2.51"></circle><path d="M11.93 7.94c1.68 0 3.11.6 4.15 1.69l-3.39 4.49c-.26.37-.63.5-1.04.37-.37-.1-.63-.46-.63-.91V8.94c0-.65.29-1 .91-1Z"></path></g></symbol>
+</defs></svg>
+
+<div class="sc" style="position: absolute; left: 0; top: 0; width: 396px; height: 484px; box-sizing: border-box; padding: 26px 20px 44px; overflow-x: hidden; overflow-y: {{ flow }}; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 40px, #000 88px); mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 40px, #000 88px); -webkit-mask-position: {{ mpos }}; mask-position: {{ mpos }}">
+
+<div style="margin-top: {{ shift }}; height: 40px; padding: 0 12px 0 10px; display: flex; align-items: center">
+<a href="Main.dc.html" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Train</a>
+</div>
+
+<h1 class="sg" style="margin: 4px 0 0; padding: 0 12px; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em">Routines</h1>
+
+<a href="Routine.dc.html" onClick="{{ toA }}" class="rr" style="display: {{ rowD }}">
+<span class="rt"><svg width="28" height="28" aria-hidden="true" style="flex: none; margin-top: 2px"><use href="#l-rounds"></use></svg><span class="sg rn">Three rounds, heavier</span><span class="rp">32:00</span></span>
+<span class="rc">10 goblet squat · 5 clean and press · circuit</span>
+</a>
+<a href="Routine.dc.html" onClick="{{ toB }}" class="rr" style="display: {{ rowD }}">
+<span class="rt"><svg width="28" height="28" aria-hidden="true" style="flex: none; margin-top: 2px"><use href="#l-emom"></use></svg><span class="sg rn">EMOM 20, then a walk</span><span class="rp">40:00</span></span>
+<span class="rc">10 swing · 10 goblet squat · every :60</span>
+</a>
+<a href="Routine.dc.html" onClick="{{ toC }}" class="rr" style="display: {{ rowD }}">
+<span class="rt"><svg width="28" height="28" aria-hidden="true" style="flex: none; margin-top: 2px"><use href="#l-rounds"></use></svg><span class="sg rn">Bench and row</span><span class="rp">open</span></span>
+<span class="rc">5 bench press · 8 bent-over row · straight</span>
+</a>
+<div style="margin-top: {{ hintTop }}; padding: 0 12px; font-size: 24px; line-height: 30px; font-weight: 500">{{ hint }}</div>
+
+</div>
+
+<span style="position: absolute; right: 32px; top: 29px; font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"empty":{"editor":"boolean","default":false},"more":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const open = (id) => pass('Routine.dc.html', { from: 'list', routine: id, weights: null });
+return {
+hint: p.empty ? 'Build a routine in Pitaya chat' : 'Built in Pitaya on iPhone',
+rowD: p.empty ? 'none' : 'flex',
+hintTop: p.empty ? '4px' : '12px',
+flow: p.more ? 'hidden' : 'auto',
+shift: p.more ? '-140px' : '0px',
+mpos: p.more ? '0px 0px' : '0px -88px',
+toA: open('rounds'),
+toB: open('emom'),
+toC: open('bar')
+};
+}
+}
+</script>
+</body>
+</html>

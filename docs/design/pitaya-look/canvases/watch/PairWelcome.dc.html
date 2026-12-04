@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, pair this watch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column; align-items: center">
+
+<div style="align-self: stretch; height: 40px; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: flex-end">
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<svg width="78" height="88" viewBox="9 6 30 34" role="img" aria-label="Pitaya" style="flex: none; margin-top: -6px"><circle cx="24" cy="26" r="12.5" fill="#FFFFFF"></circle><circle cx="20" cy="23" r="1.4" fill="#A63D63"></circle><circle cx="27" cy="27" r="1.4" fill="#A63D63"></circle><circle cx="22" cy="30" r="1.4" fill="#A63D63"></circle><circle cx="28" cy="21.5" r="1.4" fill="#A63D63"></circle><path d="M28 12 Q31 8 36 9 Q34 14 30 14.5 Z" fill="#FFFFFF" opacity="0.9"></path><path d="M18 13 Q14 10 10.5 12 Q13 16 17 15.5 Z" fill="#FFFFFF" opacity="0.7"></path></svg>
+<div class="sg" style="font-size: 46px; line-height: 50px; font-weight: 700; letter-spacing: -0.02em">Pitaya</div>
+<p style="margin: 4px 0 0; text-align: center; font-size: 24px; line-height: 28px; font-weight: 500">Your training,<br>on your wrist.</p>
+
+<a href="PairPin.dc.html" onClick="{{ toPin }}" class="sg" style="align-self: stretch; margin: 12px 14px 0; flex: none; height: 76px; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(46,12,44,0.35)">Pair</a>
+<div style="margin-top: 10px; font-size: 24px; line-height: 28px; font-weight: 500; white-space: nowrap">Enter your Pitaya PIN</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+renderVals() {
+const hand = {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+return {
+toPin: pass('PairPin.dc.html', {})
+};
+}
+}
+</script>
+</body>
+</html>

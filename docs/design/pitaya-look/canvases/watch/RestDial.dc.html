@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, settings, rest fallback</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: var(--wbg); padding: 26px 20px 0; display: flex; flex-direction: column">
+
+<div style="height: 40px; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between">
+<a href="Settings.dc.html" onClick="{{ toBack }}" style="height: 64px; margin: -12px 0; padding-right: 16px; display: flex; align-items: center; gap: 4px; font-size: 24px; line-height: 28px; font-weight: 600; color: #FFFFFF; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Settings</a>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<h1 class="sg" style="margin: 4px 0 0; padding: 0 12px; font-size: 29px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">Rest fallback</h1>
+
+<div onWheel="{{ dial }}" style="position: relative; margin-top: 6px; height: 132px; flex: none; display: flex; flex-direction: column; align-items: center; font-variant-numeric: tabular-nums">
+<span class="sg" style="height: 28px; font-size: 24px; line-height: 28px; font-weight: 500">{{ prev }}</span>
+<span role="img" aria-label="{{ dialLabel }}" style="width: 220px; height: 76px; box-sizing: border-box; border-top: 2px solid rgba(255,255,255,0.4); border-bottom: 2px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center"><span class="sg" style="font-size: 64px; line-height: 68px; font-weight: 700; letter-spacing: -0.03em">{{ now }}</span></span>
+<span class="sg" style="height: 28px; font-size: 24px; line-height: 28px; font-weight: 500">{{ next }}</span>
+<button type="button" aria-label="Fifteen seconds less. On the watch, turn the crown" onClick="{{ less }}" style="position: absolute; left: 0; top: 0; width: 100%; height: 66px; border: 0; background: none; padding: 0; cursor: pointer"></button>
+<button type="button" aria-label="Fifteen seconds more. On the watch, turn the crown" onClick="{{ more }}" style="position: absolute; left: 0; top: 66px; width: 100%; height: 66px; border: 0; background: none; padding: 0; cursor: pointer"></button>
+</div>
+
+<div style="text-align: center; font-size: 24px; line-height: 28px; font-weight: 600">seconds · crown</div>
+<p style="margin: 4px 0 0; padding: 0 10px; text-align: center; font-size: 24px; line-height: 28px; font-weight: 500">used when a routine has no rest of its own</p>
+
+<a href="Settings.dc.html" onClick="{{ done }}" class="sg" style="margin: 10px 14px 0; flex: none; height: 76px; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 32px; line-height: 36px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(46,12,44,0.35)">Done</a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'RestDial.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+this.landed(h);
+}
+landed(h) {
+this.setState({ v: undefined, seen: h.t });
+}
+renderVals() {
+const s = this.state || {};
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { dest: dest, t: Date.now() }))); } catch (e) {} };
+const variant = false;
+let prefs = {};
+if (!variant) { try { prefs = JSON.parse(sessionStorage.getItem('pitaya.prefs') || '{}') || {}; } catch (e) {} }
+const keep = (o) => { if (variant) return; try { sessionStorage.setItem('pitaya.prefs', JSON.stringify(Object.assign({}, prefs, o))); } catch (e) {} };
+const saved = prefs.rest === undefined ? 60 : prefs.rest;
+const v = s.v === undefined ? saved : s.v;
+const turn = (d) => { const n = Math.max(0, Math.min(180, v + d * 15)); if (n !== v) this.setState({ v: n }); };
+const home = pass('Settings.dc.html', { keep: true });
+return {
+prev: v > 0 ? ':' + (v - 15) : '',
+now: ':' + v,
+next: v < 180 ? ':' + (v + 15) : '',
+dialLabel: v + ' seconds. Turn the crown to change it',
+less: () => turn(-1),
+more: () => turn(1),
+dial: (e) => {
+this.acc = (this.acc || 0) + e.deltaY;
+if (Math.abs(this.acc) >= 40) { turn(this.acc > 0 ? 1 : -1); this.acc = 0; }
+},
+toBack: home,
+done: () => { keep({ rest: v }); home(); }
+};
+}
+}
+</script>
+</body>
+</html>

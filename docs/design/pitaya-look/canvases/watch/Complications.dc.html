@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch face, the Pitaya complication in its four sizes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #D9D7DC">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: #000000">
+
+<div role="img" aria-label="{{ inlineSay }}" style="position: absolute; left: 0; top: 28px; width: 396px; height: 28px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap"><svg width="24" height="24" viewBox="9 6 30 34" aria-hidden="true" style="flex: none"><circle cx="24" cy="26" r="12.5" fill="#D66A93"></circle><circle cx="20" cy="23" r="1.4" fill="#000000"></circle><circle cx="27" cy="27" r="1.4" fill="#000000"></circle><circle cx="22" cy="30" r="1.4" fill="#000000"></circle><circle cx="28" cy="21.5" r="1.4" fill="#000000"></circle><path d="M28 12 Q31 8 36 9 Q34 14 30 14.5 Z" fill="#D66A93" opacity="0.9"></path><path d="M18 13 Q14 10 10.5 12 Q13 16 17 15.5 Z" fill="#D66A93" opacity="0.7"></path></svg>{{ inline }}</div>
+
+<div role="img" aria-label="23 day streak" style="position: absolute; left: 34px; top: 70px; width: 100px; height: 100px; border-radius: 50px; background: #2A292E; display: flex; flex-direction: column; align-items: center"><svg width="16" height="18" viewBox="9 6 30 34" aria-hidden="true" style="flex: none; margin-top: 7px"><circle cx="24" cy="26" r="12.5" fill="#D66A93"></circle><circle cx="20" cy="23" r="1.4" fill="#2A292E"></circle><circle cx="27" cy="27" r="1.4" fill="#2A292E"></circle><circle cx="22" cy="30" r="1.4" fill="#2A292E"></circle><circle cx="28" cy="21.5" r="1.4" fill="#2A292E"></circle><path d="M28 12 Q31 8 36 9 Q34 14 30 14.5 Z" fill="#D66A93" opacity="0.9"></path><path d="M18 13 Q14 10 10.5 12 Q13 16 17 15.5 Z" fill="#D66A93" opacity="0.7"></path></svg><span class="sg" style="font-size: 36px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">23</span><span style="font-size: 24px; line-height: 24px; font-weight: 600; color: #B9B7BE">days</span></div>
+
+<span class="sg" aria-hidden="true" style="position: absolute; right: 30px; top: 72px; font-size: 88px; line-height: 96px; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">9:41</span>
+
+<div style="position: absolute; left: 26px; top: 184px; width: 344px; height: 132px; display: {{ dueShow }}; flex-direction: column">
+<div style="display: flex; align-items: flex-start; justify-content: space-between">
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 24px; line-height: 28px; font-weight: 700; color: #D66A93">Due today</span><span class="sg" style="font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; color: #F2F1F2; white-space: nowrap">KB Block A</span></span>
+<span role="img" aria-label="4 of 5 days trained this week" style="position: relative; width: 64px; height: 64px; flex: none"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="transform: rotate(-90deg)"><circle cx="32" cy="32" r="28" stroke="#2A292E" stroke-width="7"></circle><circle cx="32" cy="32" r="28" stroke="#D66A93" stroke-width="7" stroke-linecap="round" stroke-dasharray="140.7 175.9"></circle></svg><span class="sg" style="position: absolute; left: 0; top: 0; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">4/5</span></span>
+</div>
+<span style="margin-top: 2px; display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 30px; font-weight: 500; color: #B9B7BE; font-variant-numeric: tabular-nums; white-space: nowrap"><svg width="22" height="22" viewBox="9 6 30 34" aria-hidden="true" style="flex: none"><circle cx="24" cy="26" r="12.5" fill="#B9B7BE"></circle><circle cx="20" cy="23" r="1.4" fill="#000000"></circle><circle cx="27" cy="27" r="1.4" fill="#000000"></circle><circle cx="22" cy="30" r="1.4" fill="#000000"></circle><circle cx="28" cy="21.5" r="1.4" fill="#000000"></circle><path d="M28 12 Q31 8 36 9 Q34 14 30 14.5 Z" fill="#B9B7BE" opacity="0.9"></path><path d="M18 13 Q14 10 10.5 12 Q13 16 17 15.5 Z" fill="#B9B7BE" opacity="0.7"></path></svg>23d · 78.4 kg ↘</span>
+<span style="font-size: 24px; line-height: 30px; font-weight: 500; color: #B9B7BE; font-variant-numeric: tabular-nums; white-space: nowrap">Z2 142 min</span>
+</div>
+
+<div style="position: absolute; left: 26px; top: 184px; width: 344px; height: 132px; display: {{ doneShow }}; flex-direction: column">
+<span style="font-size: 24px; line-height: 28px; font-weight: 700; color: #8FBF9C; font-variant-numeric: tabular-nums">Trained ✓ 7:12am</span>
+<span class="sg" style="font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; color: #F2F1F2; white-space: nowrap">KB Block A done</span>
+<span style="margin-top: 2px; font-size: 24px; line-height: 30px; font-weight: 500; color: #B9B7BE; font-variant-numeric: tabular-nums">12,480 kg this week · 1 PR</span>
+</div>
+
+<div role="img" aria-label="142 minutes in zone 2 this week, of 200" style="position: absolute; left: 0; top: 320px; width: 220px; height: 164px"><svg width="220" height="164" viewBox="0 320 220 164" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M18 400 A66 66 0 0 0 84 466" stroke="#2A292E" stroke-width="9" stroke-linecap="round"></path><path d="M18 400 A66 66 0 0 0 84 466" stroke="#8FBF9C" stroke-width="9" stroke-linecap="round" stroke-dasharray="73.6 200"></path></svg><span class="sg" style="position: absolute; left: 44px; top: 10px; font-size: 40px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">142</span><span style="position: absolute; left: 44px; top: 50px; font-size: 24px; line-height: 26px; font-weight: 600; color: #B9B7BE; white-space: nowrap">Z2 min</span><span style="position: absolute; left: 100px; top: 122px; font-size: 24px; line-height: 28px; font-weight: 700; color: #8FBF9C">Z2</span></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"trained":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+renderVals() {
+const done = !!this.props.trained;
+return {
+inline: done ? '23d · trained ✓' : '23d · KB Block A due',
+inlineSay: done ? '23 day streak, trained today' : '23 day streak, KB Block A is due',
+dueShow: done ? 'none' : 'flex',
+doneShow: done ? 'flex' : 'none'
+};
+}
+}
+</script>
+</body>
+</html>

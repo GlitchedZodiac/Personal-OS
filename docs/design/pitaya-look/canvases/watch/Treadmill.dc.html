@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch, the treadmill</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wb{--wbg:radial-gradient(120% 80% at 0% 0%, #BC4A74 0%, rgba(188,74,116,0) 60%), radial-gradient(110% 90% at 100% 100%, #6A2F86 0%, rgba(106,47,134,0) 65%), #A63D63;--panel:rgba(46,12,44,0.3)}
+.sg{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
+.oc{flex:1;min-width:0;height:72px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.oc b{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:28px;line-height:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.oc span{font-size:24px;line-height:28px;font-weight:600}
+.hc{box-sizing:border-box;padding:0 10px;align-items:stretch}
+@keyframes hb{0%{transform:scale(1)}18%{transform:scale(1.24)}42%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes ecm{to{transform:translateX(-33px)}}
+@keyframes belt{to{transform:translateY(140px)}}
+@keyframes ft{0%{opacity:0;transform:translateY(0)}6%{opacity:0.95;transform:translateY(17px)}50%{opacity:0.4;transform:translateY(140px)}100%{opacity:0;transform:translateY(280px)}}
+.hb{transform-origin:center;animation:hb 0.496s ease-out infinite;filter:drop-shadow(0 0 5px rgba(255,255,255,0.75))}
+.ecm{animation:ecm 0.496s linear infinite}
+.bm{animation:belt 0.536s linear infinite}
+.ft{position:absolute;top:760px;width:84px;height:170px;border-radius:42px;background:#FFFFFF;box-shadow:0 0 34px rgba(255,255,255,0.9);opacity:0;animation:ft 1.072s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="wb" style="width: 436px; height: 524px; box-sizing: border-box; padding: 20px; background: #17161A; border-radius: 104px; font-family: 'Inter', system-ui, sans-serif; color: #FFFFFF">
+<div style="position: relative; width: 396px; height: 484px; box-sizing: border-box; border-radius: 84px; overflow: hidden; background: {{ bg }}">
+<a href="{{ nextHref }}" onClick="{{ toNext }}" aria-label="Next page" style="position: absolute; z-index: 5; right: 0; top: 182px; width: 26px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><i style="display: {{ d0 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c0 }}"></i><i style="display: {{ d1 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c1 }}"></i><i style="display: {{ d2 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c2 }}"></i><i style="display: {{ d3 }}; width: 8px; height: 8px; border-radius: 4px; background: {{ c3 }}"></i></a>
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<symbol id="t-tread" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="m3.2 16.8 15.27-1.34c2.1-.19 3.65.94 3.72 2.74.07 1.80-1.15 3.11-3.08 3.11H3.69C2.05 21.31.9 20.43.9 19.1c0-1.22.82-2.18 2.3-2.3Zm15.75.49a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Z"></path><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m13.57 16.51 3.92-10.37M16.27 9.5h-4.93l-1.8-1.22"></path><path d="M16.5 3.25h5.4c.76 0 1.15.81.66 1.4l-1.12 1.38c-.26.32-.60.48-.98.48h-4.24c-.61 0-1.04-.62-.79-1.17l.65-1.43c.26-.5.35-.66.42-.66Z"></path></g></symbol>
+<symbol id="t-heart" viewBox="0 0 24 24"><g fill="currentColor"><defs><mask id="pitaya-heart-tread" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"></rect><g fill="black"><path fill="none" stroke="black" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round" d="M1.8 12.0h4.94l2.08-3.46 3.09 7.02 2.72-5.25 1.3 1.74h2.96"></path></g></mask></defs><g mask="url(#pitaya-heart-tread)"><path d="M12 21.2c-.3 0-.6-.11-.92-.35C4 15.8 1.43 12.04 1.43 8.34c0-3.17 2.47-5.62 5.69-5.62 2.09 0 3.72 1.03 4.88 2.66 1.16-1.63 2.79-2.66 4.88-2.66 3.22 0 5.69 2.45 5.69 5.62 0 3.7-2.57 7.46-9.65 12.51-.31.24-.62.35-.92.35Z"></path></g></g></symbol>
+<symbol id="t-flame" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.31 1.71c.17-.34.58-.4.86-.12 3.87 3.67 4.67 6.8 4.28 10.01 1.06-.64 1.72-1.63 2.06-2.86.12-.43.6-.5.83-.13 1.13 1.8 1.63 3.62 1.43 5.51-.45 4.58-4.03 8.21-9.13 8.21-4.9 0-8.55-3.22-8.55-7.77 0-3.05 1.29-5.52 3.47-7.98.24-.28.62-.15.66.22.12 1.25.53 2.12 1.14 2.76.23-3.44 1.75-5.54 2.95-7.85Zm.05 11.02c-.94 2.01-2.86 3.42-2.86 5.07 0 1.41.99 2.45 2.56 2.45 1.53 0 2.78-1.26 2.78-2.93 0-1.17-.49-2.15-1.29-3.2-.31 1.04-.61 1.46-1.08 1.82.15-1.19.13-2.18-.11-3.21Z"></path></g></symbol>
+</defs></svg>
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 60px; width: 396px; height: 150px; background: radial-gradient(46% 60% at 50% 46%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%); opacity: {{ beltO }}"></div>
+
+<div role="img" aria-label="{{ beltLabel }}" style="position: absolute; left: 0; top: 0; width: 396px; height: 340px; perspective: 700px; perspective-origin: 50% 100%; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 104px, #000 156px, #000 246px, rgba(0,0,0,0) 292px); mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 104px, #000 156px, #000 246px, rgba(0,0,0,0) 292px); opacity: {{ beltO }}">
+<div style="position: absolute; left: 18px; top: -1060px; width: 360px; height: 1400px; box-sizing: border-box; overflow: hidden; transform: rotateX(62deg); transform-origin: 50% 100%; background: rgba(46,12,44,0.62); border-left: 7px solid rgba(255,255,255,0.7); border-right: 7px solid rgba(255,255,255,0.7)">
+<div class="{{ bmClass }}" style="position: absolute; left: 0; top: -140px; width: 346px; height: 1540px; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.3) 0px, rgba(255,255,255,0.3) 9px, rgba(255,255,255,0) 9px, rgba(255,255,255,0) 140px)"></div>
+<i class="ft" style="left: 62px; display: {{ ftDisplay }}"></i>
+<i class="ft" style="left: 200px; animation-delay: -0.536s; display: {{ ftDisplay }}"></i>
+</div>
+</div>
+
+<div style="position: absolute; left: 20px; top: 26px; width: 356px; height: 40px; box-sizing: border-box; padding: 0 12px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="24" height="24" aria-hidden="true" style="display: {{ kindIcon }}"><use href="#t-tread"></use></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: {{ pauseIcon }}"><rect x="5.2" y="4" width="5" height="16" rx="1.8"></rect><rect x="13.8" y="4" width="5" height="16" rx="1.8"></rect></svg>{{ head }}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums">9:41</span>
+</div>
+
+<div style="position: absolute; left: 20px; top: 74px; width: 356px; display: {{ capDisplay }}; align-items: baseline; justify-content: center; gap: 8px; white-space: nowrap">
+<b class="sg" style="font-size: 30px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{ spm }}</b><span style="font-size: 24px; line-height: 28px; font-weight: 600">steps a minute</span>
+</div>
+
+<button type="button" class="sg" onClick="{{ resume }}" style="position: absolute; left: 88px; top: 208px; width: 220px; height: 76px; border: 0; border-radius: 12px; background: #FFFFFF; color: #8C2F51; display: {{ resumeDisplay }}; align-items: center; justify-content: center; gap: 8px; font-size: 32px; line-height: 36px; font-weight: 700; padding: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(46,12,44,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.4 5.3v13.4a1.3 1.3 0 0 0 2 1.1l10.3-6.7a1.3 1.3 0 0 0 0-2.2L9.4 4.2a1.3 1.3 0 0 0-2 1.1Z"></path></svg>Resume</button>
+
+<div style="position: absolute; left: 20px; top: 290px; width: 356px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: flex-end; justify-content: space-between; opacity: {{ heldO }}">
+<span style="display: flex; align-items: baseline; gap: 6px"><b class="sg" style="font-size: 64px; line-height: 62px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{ km }}</b><span style="font-size: 24px; line-height: 28px; font-weight: 600; display: {{ kmPlain }}">km</span><span style="align-self: flex-end; padding-bottom: 5px; flex-direction: column; font-size: 24px; line-height: 25px; font-weight: 600; display: {{ kmHeld }}"><span>km</span><span>held</span></span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end"><b class="sg" style="font-size: 28px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">{{ clock }}</b><span style="display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 28px; font-weight: 600"><svg width="20" height="20" role="img" aria-label="Calories burned"><use href="#t-flame"></use></svg><b class="sg" style="font-size: 26px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{ kcal }}</b>kcal</span></span>
+</div>
+
+<div style="position: absolute; left: 24px; top: 360px; width: 348px; display: flex; gap: 8px">
+<span class="oc" style="opacity: {{ heldO }}"><b>{{ pace }}</b><span>/km</span></span>
+<span class="oc" style="opacity: {{ heldO }}"><b>{{ steps }}</b><span>steps</span></span>
+<span class="oc hc"><span style="display: flex; align-items: center; justify-content: center; gap: 6px"><svg class="hb" width="22" height="22" role="img" aria-label="Heart rate, beating in time" style="animation-duration: {{ beatS }}"><use href="#t-heart"></use></svg><b>{{ bpm }}</b></span><span style="display: flex; align-items: center; gap: 5px"><svg height="24" aria-hidden="true" style="flex: 1 1 0; width: 0; min-width: 0; height: 24px; overflow: hidden"><path class="ecm" d="{{ ecg }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-duration: {{ beatS }}"></path></svg>{{ zone }}</span></span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paused":{"editor":"boolean","default":false},"$preview":{"width":436,"height":524}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.nav = setInterval(() => this.arrive(), 100);
+this.arrive();
+if (this.props.paused) return;
+this.tick();
+}
+componentWillUnmount() {
+clearInterval(this.nav);
+clearInterval(this.timer);
+}
+tick() {
+clearInterval(this.timer);
+this.timer = setInterval(() => {
+const s = this.state || {};
+this.setState({ t: ((s.t || 0) + 1) % 600 });
+}, 1000);
+}
+arrive() {
+const p = this.props || {};
+if (Object.keys(p).some((k) => k.charAt(0) !== '$' && p[k] === true)) return;
+let h = null;
+try { h = JSON.parse(sessionStorage.getItem('pitaya.hand') || 'null'); } catch (e) {}
+if (!h || h.dest !== 'Treadmill.dc.html' || h.t === this.seenT || Date.now() - h.t > 4000) return;
+this.seenT = h.t;
+this.hand = h;
+/* the viewer may rebuild a board while another page is up: pick the session up where it was left */
+const sn = (!this.woke && !h.fresh && h.snaps) ? h.snaps['Treadmill.dc.html'] : null;
+this.woke = true;
+if (sn) { this.setState(sn); clearTimeout(this.wakeT); this.wakeT = setTimeout(() => this.landed(h), 40); return; }
+this.landed(h);
+}
+landed(h) {
+const s = this.state || {};
+this.tick();
+this.setState({ paused: !!h.paused, resumed: false, t: h.fresh ? 0 : (s.t || 0) });
+}
+renderVals() {
+const s = this.state || {};
+const p = this.props;
+const paused = s.paused === undefined ? !!p.paused : s.paused;
+const hand = this.hand || {};
+const pass = (dest, o) => () => { try { sessionStorage.setItem('pitaya.hand', JSON.stringify(Object.assign({}, hand, { fresh: false }, o || {}, { snaps: Object.assign({}, hand.snaps, { 'Treadmill.dc.html': this.state || {} }), dest: dest, t: Date.now() }))); } catch (e) {} };
+const SELF = 'Treadmill.dc.html';
+const mine = ['Treadmill.dc.html', 'Heart.dc.html', 'Controls.dc.html'];
+const pages = (hand.pages && hand.pages.indexOf(SELF) >= 0) ? hand.pages : mine;
+const at = pages.indexOf(SELF);
+const nextHref = pages[(at + 1) % pages.length];
+const dotOn = (i) => (i < pages.length ? 'block' : 'none');
+const dotInk = (i) => (i === at ? '#FFFFFF' : 'rgba(255,255,255,0.4)');
+const resume = () => {
+clearInterval(this.timer);
+this.timer = setInterval(() => {
+const q = this.state || {};
+this.setState({ t: ((q.t || 0) + 1) % 600 });
+}, 1000);
+this.setState({ paused: false, resumed: true, t: 0 });
+};
+const t = paused ? 0 : (s.t || 0);
+const drained = 'radial-gradient(120% 80% at 0% 0%, #5C474F 0%, rgba(92,71,79,0) 60%), radial-gradient(110% 90% at 100% 100%, #392E3E 0%, rgba(57,46,62,0) 65%), #503C43';
+const total = 1325 + t;
+const m = Math.floor(total / 60);
+const sec = total % 60;
+const steps = 2470 + Math.round(t * 112 / 60);
+const wobble = [0, 1, 1, 0, -1, -2, -1, 0];
+const drift = [0, 0, 1, 1, 0, 0, -1, -1];
+const paceS = 642 + drift[Math.floor(t / 3) % 8] * 2;
+const beat = ' l6 0 q2 -3.5 4 0 l3 0 l1.5 3 l2.5 -13 l3 17 l2.5 -7 l3.5 0 q3 -5 6 0 l1 0';
+const bpm = paused ? 108 : (s.resumed ? Math.min(121, 108 + t * 2) : 121) + wobble[t % 8];
+return {
+nextHref: nextHref,
+d0: dotOn(0), d1: dotOn(1), d2: dotOn(2), d3: dotOn(3),
+c0: dotInk(0), c1: dotInk(1), c2: dotInk(2), c3: dotInk(3),
+toNext: pass(nextHref, { pages: pages, paused: paused, kind: 'treadmill' }),
+bg: paused ? drained : 'var(--wbg)',
+kindIcon: paused ? 'none' : 'block',
+pauseIcon: paused ? 'block' : 'none',
+heldO: paused ? 0.65 : 1,
+resumeDisplay: paused ? 'flex' : 'none',
+resume: resume,
+head: paused ? 'Paused' : 'Treadmill',
+beltO: paused ? 0.45 : 1,
+beltLabel: paused ? 'The belt, still while you are paused' : 'The belt, moving towards you at your pace, with a mark for each footfall',
+bmClass: paused ? '' : 'bm',
+ftDisplay: paused ? 'none' : 'block',
+capDisplay: paused ? 'none' : 'flex',
+kmPlain: paused ? 'none' : 'inline',
+kmHeld: paused ? 'flex' : 'none',
+zone: bpm >= 116 ? 'Z2' : 'Z1',
+beatS: (Math.round(6000 / bpm) / 100).toFixed(2) + 's',
+km: (2.06 + t * 0.00156).toFixed(2),
+clock: m + ':' + (sec < 10 ? '0' : '') + sec,
+steps: Math.floor(steps / 1000) + ',' + String(steps % 1000).padStart(3, '0'),
+spm: 112 + drift[Math.floor(t / 2) % 8],
+pace: paused ? '–:––' : Math.floor(paceS / 60) + ':' + String(paceS % 60).padStart(2, '0'),
+bpm: bpm,
+kcal: 148 + Math.floor(t / 9),
+ecg: 'M0 13' + beat + beat + beat + beat + beat + beat
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-13T23:10:00Z"
+  },
+  "title": "Pitaya Look — Train",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Train · highlights",
+      "is_interactive": true
+    },
+    "TrainHiNight.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Train · highlights · Night",
+      "is_interactive": true
+    },
+    "Records.dc.html": {
+      "x": 0,
+      "y": 1264,
+      "w": 390,
+      "h": 1300,
+      "title": "Tap Your bell → All records",
+      "is_interactive": true
+    },
+    "JumpRope.dc.html": {
+      "x": 470,
+      "y": 1264,
+      "w": 390,
+      "h": 1340,
+      "title": "Inside 8 weeks → Jump rope",
+      "is_interactive": true
+    },
+    "Routines.dc.html": {
+      "x": 940,
+      "y": 1264,
+      "w": 390,
+      "h": 880,
+      "title": "Tap Routines → the library on your phone"
+    },
+    "MomentsPop.dc.html": {
+      "x": 0,
+      "y": 3024,
+      "w": 390,
+      "h": 780,
+      "title": "A record · a save · a target reached",
+      "is_interactive": true
+    },
+    "TrainNight.dc.html": {
+      "x": 0,
+      "y": 4184,
+      "w": 390,
+      "h": 1820,
+      "title": "First version · Night"
+    },
+    "TrainStates.dc.html": {
+      "x": 470,
+      "y": 4184,
+      "w": 390,
+      "h": 980,
+      "title": "First version · states"
+    },
+    "TrainEmpty.dc.html": {
+      "x": 940,
+      "y": 4184,
+      "w": 390,
+      "h": 844,
+      "title": "First version · empty week"
+    },
+    "Session.dc.html": {
+      "x": 1880,
+      "y": 1264,
+      "w": 390,
+      "h": 1140,
+      "title": "Tap a workout → the session",
+      "is_interactive": true
+    },
+    "TrainLive.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Train · while a workout runs on the watch",
+      "is_interactive": true
+    },
+    "LiveMirror.dc.html": {
+      "x": 2350,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Tap On your watch now → live from the watch",
+      "is_interactive": true
+    },
+    "Routine.dc.html": {
+      "x": 1410,
+      "y": 1264,
+      "w": 390,
+      "h": 1200,
+      "title": "Tap a routine → its own page",
+      "is_interactive": true
+    },
+    "Icons.dc.html": {
+      "x": 0,
+      "y": -1900,
+      "w": 1280,
+      "h": 1160,
+      "title": "Icon library · adopted 1 December 2026"
+    }
+  },
+  "order": [
+    "Icons.dc.html",
+    "Main.dc.html",
+    "TrainHiNight.dc.html",
+    "TrainLive.dc.html",
+    "Records.dc.html",
+    "JumpRope.dc.html",
+    "Routines.dc.html",
+    "Routine.dc.html",
+    "Session.dc.html",
+    "LiveMirror.dc.html",
+    "MomentsPop.dc.html",
+    "TrainNight.dc.html",
+    "TrainStates.dc.html",
+    "TrainEmpty.dc.html"
+  ],
+  "notes": {
+    "row-train": {
+      "x": 0,
+      "y": -300,
+      "text": "Train · five highlights",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "row-pages": {
+      "x": 0,
+      "y": 964,
+      "text": "Where the taps lead",
+      "kind": "title1",
+      "maxW": 2800
+    },
+    "row-moments": {
+      "x": 0,
+      "y": 2724,
+      "text": "The three moments that pop",
+      "kind": "title1",
+      "maxW": 860
+    },
+    "row-v1": {
+      "x": 0,
+      "y": 3884,
+      "text": "First version (too much text)",
+      "kind": "title1",
+      "maxW": 1330
+    },
+    "row-icons": {
+      "x": 0,
+      "y": -2200,
+      "text": "Icon library",
+      "kind": "title1",
+      "maxW": 1280
+    }
+  },
+  "designSystems": []
+}
