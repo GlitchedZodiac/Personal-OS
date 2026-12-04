@@ -34,6 +34,12 @@
 		<string>Fonts/InstrumentSans-Regular.ttf</string>
 		<string>Fonts/InstrumentSans-Medium.ttf</string>
 		<string>Fonts/InstrumentSans-SemiBold.ttf</string>
+		<string>Fonts/SpaceGrotesk-Medium.ttf</string>
+		<string>Fonts/SpaceGrotesk-SemiBold.ttf</string>
+		<string>Fonts/SpaceGrotesk-Bold.ttf</string>
+		<string>Fonts/Inter-Medium.ttf</string>
+		<string>Fonts/Inter-SemiBold.ttf</string>
+		<string>Fonts/Inter-Bold.ttf</string>
 	</array>
 </dict>
 </plist>

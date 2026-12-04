@@ -55,6 +55,11 @@ final class Readiness: ObservableObject {
 
     private let store = HKHealthStore()
 
+    #if DEBUG
+    /// The look check only (AppModel.debugShowLook).
+    func debugSet(verdict: Verdict) { self.verdict = verdict }
+    #endif
+
     func refresh() async {
         let hrvType = HKQuantityType(.heartRateVariabilitySDNN)
         let rhrType = HKQuantityType(.restingHeartRate)

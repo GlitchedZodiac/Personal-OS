@@ -43,6 +43,14 @@ enum Smoke {
         #if DEBUG
         let env = ProcessInfo.processInfo.environment
 
+        // The look check: a ported screen with its board's invented figures,
+        // for a screenshot beside the board (.github/workflows/watch-look.yml).
+        if let look = env["PITAYA_LOOK"] {
+            model.debugShowLook(look)
+            log("look: \(look) — phase=\(String(describing: model.phase))")
+            return
+        }
+
         // Pair without a PIN ever being typed: a device session minted
         // locally for this run (the wrist twin of the browser smoke's minted
         // cookie). The session is revoked when the smoke is done.
@@ -471,7 +479,7 @@ enum Smoke {
         #endif
     }
 
-    private static func log(_ message: String) {
+    static func log(_ message: String) {
         print("PITAYA-SMOKE: \(message)")
     }
 }
