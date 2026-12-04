@@ -1134,7 +1134,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
 67. The summary's zone bar uses the look's one white ramp, where today it
     has colours of its own. Recommended: as drawn. **Ruled 4 December: as recommended.**
 68. **His call.** Freestyle gets End, Pause and Lock, and a paused face.
-    Today it has End and nothing else. Recommended: yes.
+    Today it has End and nothing else. Recommended: yes. **Ruled 4 December: yes, as drawn.**
 69. Jump rope never asks "Still training?"; a walk asks whenever his heart
     rate stays under 95. Recommended: keep for the rope; for walks, his
     call (now item 87). **Ruled 4 December: as recommended.**
