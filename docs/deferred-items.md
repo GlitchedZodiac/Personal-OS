@@ -4,7 +4,7 @@ Cross-session queue. Format:
 `- **[YYYY-MM-DD] [source]** — what | why deferred | where to pick it up`
 Newest at top. Annotate `[resolved by X, date]` instead of deleting.
 
-- **[2026-12-04] [main — multi-user phase 2: accounts + admin screen]** — Michael asked for a small admin view of the people using Pitaya: created, last login, watch connected yes/no, last use. It needs the `User` table, so it lands with phase 2 (plan: https://claude.ai/artifact/4GwTjuugRgUdRgxsmu6SDU) | depends on accounts | `DeviceSession` (platform, lastSeenAt), `OAuthCode`/connector tokens, and `ai_usage_events` give the columns once each carries a user
+- **[2026-12-04] [main — multi-user phase 2: accounts + admin screen]** [admin screen shipped on claude/project-thread-rzsge6 for the owner, 2026-12-04; members appear once accounts exist] — Michael asked for a small admin view of the people using Pitaya: created, last login, watch connected yes/no, last use. It needs the `User` table, so it lands with phase 2 (plan: https://claude.ai/artifact/4GwTjuugRgUdRgxsmu6SDU) | depends on accounts | `DeviceSession` (platform, lastSeenAt), `OAuthCode`/connector tokens, and `ai_usage_events` give the columns once each carries a user
 
 - **[2026-12-04] [main — first real Claude answer]** — phase 1 was smoked against the real Anthropic API with a fake key only. Add `ANTHROPIC_API_KEY` to the Vercel preview, switch Settings → AI engine to Claude, then log a meal by text and by photo, scan a label, and ask a data question | needs his key | Settings → AI status shows the engine and connection
 

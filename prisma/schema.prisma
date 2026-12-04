@@ -393,8 +393,34 @@ model AuthCredential {
   @@map("auth_credentials")
 }
 
+/// A person who uses Pitaya (multi-user phase 2, 2026-12). Michael is the
+/// first row, role "owner". Until every personal table carries userId, the
+/// app still has exactly one owner and every device token is stamped with
+/// that owner (lib/users.ts).
+model User {
+  id          String    @id @default(uuid())
+  email       String?   @unique
+  displayName String    @default("")
+  /// "owner" (sees the admin screen) | "member"
+  role        String    @default("member")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  /// Last sign-in through the web login (PIN today, accounts later).
+  lastLoginAt DateTime?
+  disabledAt  DateTime?
+
+  deviceSessions DeviceSession[]
+
+  @@index([role])
+  @@map("users")
+}
+
 model DeviceSession {
   id               String    @id @default(uuid())
+  /// Whose device or connector this is. Nullable until the owner stamp has
+  /// run everywhere (scripts/multi-user/stamp-owner.mjs).
+  userId           String?
+  user             User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
   deviceLabel      String
   platform         String?
   deviceType       String?
@@ -415,6 +441,7 @@ model DeviceSession {
   @@index([expiresAt])
   @@index([refreshExpiresAt])
   @@index([revokedAt])
+  @@index([userId])
   @@map("device_sessions")
 }
 
@@ -1247,6 +1274,8 @@ model ExchangeRateSnapshot {
 model AIUsageEvent {
   id           String   @id @default(uuid())
   createdAt    DateTime @default(now())
+  /// Who the call was for (phase 2); null = before accounts.
+  userId       String?
   surface      String
   model        String
   inputTokens  Int      @default(0)
@@ -1255,6 +1284,7 @@ model AIUsageEvent {
   costUsd      Decimal  @db.Decimal(10, 6)
 
   @@index([createdAt])
+  @@index([userId, createdAt])
   @@map("ai_usage_events")
 }
 

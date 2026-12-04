@@ -5,6 +5,20 @@ first. Update the top of this file whenever a session ships.
 
 ---
 
+**Multi-user phase 2, first slice: a users table, owner stamping, and the People screen (2026-12-04). Same branch and PR as phase 1; NOT merged.**
+- New `users` table (`role` owner|member, `lastLoginAt`; one owner at most via a partial unique index). `device_sessions.userId` and `ai_usage_events.userId` are new, nullable columns. Migration `20261204154531_users_foundation` is additive only.
+- `lib/users.ts`: `ensureOwnerUser()`. PIN login records `lastLoginAt`. New device and connector tokens and new AI usage rows are stamped with the owner.
+- `scripts/multi-user/stamp-owner.sql` stamps existing rows. It is idempotent, prints counts before and after, and was run twice locally (3 → 0 unstamped, then a no-op).
+- **People screen** (Settings → System → People using Pitaya, `/settings/people`; API `/api/admin/users`, cookie-gated). Per person it shows: joined, last login, last use, watch / iPhone / Claude connected (live, unrevoked token), and AI spend this month.
+- **Verified:** 1,831 tests (+4). Build passes. Self-smoke on `next start` with a local Postgres:
+  - A PIN login set `lastLoginAt`.
+  - Watch pairing created a token stamped with the owner, and the API showed watch connected = yes.
+  - The API returns 401 without the cookie.
+  - The page renders behind the PIN gate (screenshot taken).
+- **Next in phase 2:** real accounts (Supabase Auth: sign-up, login, Apple), then `userId` on every personal table plus the owner stamp for each.
+
+---
+
 **Multi-user phase 1: Claude as an AI engine, plus a monthly spending cap (2026-12-04). Branch `claude/project-thread-rzsge6`, draft PR; NOT merged, production unchanged.** First phase of the multi-user plan (accounts for a friend pilot, then open sign-up). `ios/**` untouched.
 
 **Shipped on the branch:**

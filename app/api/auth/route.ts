@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { recordOwnerLogin } from "@/lib/users";
 import { secretErrorResponse } from "@/lib/secret-errors";
 import {
   authSecretProblems,
@@ -56,6 +57,7 @@ export async function POST(request: NextRequest) {
       );
     }
     if (attempt.status === "ok") {
+      await recordOwnerLogin();
       const response = NextResponse.json({ success: true });
       setAuthCookie(response);
       setKnownDeviceCookie(response, await getMarkerGeneration());

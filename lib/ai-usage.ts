@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { ownerIdOrNull } from "@/lib/users";
 
 // Published OpenAI prices per 1M tokens (input, output) — July 2026 rates.
 // Unknown models fall back to terra rates and are flagged as estimates.
@@ -60,10 +61,12 @@ export function recordAIUsage({
           : TRANSCRIBE_FLAT_ESTIMATE_USD
         : estimateChatCostUsd(model, inputTokens, outputTokens);
 
-    void prisma.aIUsageEvent
-      .create({
-        data: { surface, model, inputTokens, outputTokens, audioSeconds, costUsd },
-      })
+    void ownerIdOrNull()
+      .then((userId) =>
+        prisma.aIUsageEvent.create({
+          data: { surface, model, inputTokens, outputTokens, audioSeconds, costUsd, ...(userId ? { userId } : {}) },
+        })
+      )
       .catch((error: Error) => {
         console.warn("[ai-usage] failed to record usage:", error.message);
       });

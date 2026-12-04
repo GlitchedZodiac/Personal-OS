@@ -542,6 +542,14 @@ export default function SettingsPage() {
 
       {/* SYSTEM — AI connection + spend (kept after the prod outage) */}
       <p className="micro-label mb-2 mt-[18px]">System</p>
+      {/* People (2026-12, multi-user): the owner's admin view. */}
+      <Link
+        href="/settings/people"
+        className="mb-2 flex items-center justify-between rounded-[12px] bg-card px-3.5 py-3"
+      >
+        <span className="text-[12.5px] text-foreground/85">People using Pitaya</span>
+        <span className="text-xs font-semibold text-foreground">›</span>
+      </Link>
       <AIStatusCard />
     </div>
   );
