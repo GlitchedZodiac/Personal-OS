@@ -1082,7 +1082,7 @@ Still open: his calls 23, 28, 32, 36, 44, 48, 68, 70, 73, 74, 75, 78, 82,
 48. **His call.** "A routine by voice" is drawn as: say it, read it back,
     Start. Is that what he meant, or starting a saved routine by name, or
     naming a Freestyle afterwards? Recommended: keep this card for a
-    routine that is not saved, and let the list handle the saved ones.
+    routine that is not saved, and let the list handle the saved ones. **Ruled 4 December: as drawn.** The card is for a routine that is not saved; saved routines start from the list.
 49. Not in today's watch and not drawn: a mic on Home, his words appearing
     while he speaks, a confirm card before a spoken set is logged.
     Recommended: none; logging at once with Undo is faster mid-set. **Ruled 4 December: as recommended.**
